@@ -78,8 +78,8 @@ export default function Hero() {
           ))}
           <span className="nav__divider" aria-hidden />
           <a className="btn-resume" href="#">
-            <span className="btn-resume__full">Resume (PDF) ↓</span>
-            <span className="btn-resume__short" aria-hidden>CV ↓</span>
+            <span className="btn-resume__full">Download Resume</span>
+            <span className="btn-resume__short" aria-hidden>Resume ↓</span>
           </a>
           <button
             type="button"
@@ -127,27 +127,20 @@ export default function Hero() {
       <p className="hero__scroll">Scroll ↓</p>
 
       <h1 className="headline">
-        <span className="headline__a">UX/UI</span>
-        <span className="headline__b">Portfolio</span>
-        <span className="headline__c">Design</span>
-        <span className="headline__d">2026</span>
+        UX/UI Designer for <span className="headline__accent">Startups &amp; Small Businesses</span>
       </h1>
 
       <section className="intro">
-        <div>
-          <p className="intro__lead">Never too late to design.</p>
-          <p className="intro__body">
-            After 20+ years in international trade, I followed my lifelong love of design — from
-            interiors and gardens to crafts and drawing — into UI/UX.{" "}
-            <span className="intro__more">Let&apos;s discover the art of design together.</span>
-          </p>
-        </div>
+        <p className="intro__sub">
+          Transforming user research into intuitive mobile and web experiences that are ready for
+          development.
+        </p>
         <div className="intro__buttons">
           <a className="btn btn--primary" href="#projects">
-            <span>View projects</span>
+            <span>View Projects</span>
             <span className="btn__arrow">→</span>
           </a>
-          <a className="btn btn--secondary" href="#contact">Contact me</a>
+          <a className="btn btn--secondary" href="#contact">Contact Me</a>
         </div>
       </section>
 

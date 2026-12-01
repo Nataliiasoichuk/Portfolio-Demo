@@ -57,26 +57,21 @@
 
 /* Headline */
 .headline {
-  left: 202px; top: 144px; width: 1142px; height: 184px;
-  font-family: var(--font-display); font-weight: 700; font-size: 84px;
-  line-height: 1.1; letter-spacing: -0.84px; white-space: nowrap;
+  left: 202px; top: 144px; width: 1142px;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-title);
+  line-height: 1.1; letter-spacing: var(--text-title--letter-spacing);
 }
-.headline span { position: absolute; }
-.headline__a { left: -5.2px; top: 0; }
-.headline__b { left: 533.3px; top: 0; }
-.headline__c { left: 192.8px; top: 92px; }
-.headline__d { left: 730.3px; top: 92px; color: var(--color-accent); }
+.headline__accent { display: block; color: var(--color-accent); }
 
 /* Intro + CTA */
 .intro {
   left: 202px; top: 376px; width: 294px; height: 432px;
   display: flex; flex-direction: column; justify-content: space-between;
 }
-.intro__lead {
-  font-family: var(--font-display); font-weight: 500; font-size: 26px;
-  line-height: 1.25; letter-spacing: -0.26px; margin-bottom: 12px;
+.intro__sub {
+  font-family: var(--font-display); font-weight: 500; font-size: var(--text-lead);
+  line-height: 1.25; letter-spacing: var(--text-lead--letter-spacing);
 }
-.intro__body { font-size: 15px; line-height: 1.55; }
 .intro__buttons { display: flex; flex-direction: column; gap: 12px; }
 .btn {
   display: flex; align-items: center; justify-content: space-between;
@@ -129,7 +124,6 @@
 .location__row { display: contents; }
 .sep-narrow { display: none; }
 .btn-resume__short { display: none; }
-.intro__more { display: inline; }
 
 .nav__burger {
   position: relative; display: none; flex-direction: column; justify-content: space-between;
@@ -173,14 +167,9 @@
   .location { left: 40px; top: 120px; width: 70px; }
   .hero__scroll { left: 40px; top: 648px; }
 
-  .headline { left: 152px; top: 120px; width: 576px; height: 124px; font-size: 56px; letter-spacing: -0.56px; }
-  .headline__a { left: 0; top: 0; }
-  .headline__b { left: 270px; top: 0; }
-  .headline__c { left: 97px; top: 62px; }
-  .headline__d { left: 372px; top: 62px; }
+  .headline { left: 152px; top: 120px; width: 576px; font-size: 48px; letter-spacing: -0.01em; }
 
   .intro { left: 152px; top: 316px; width: 352px; height: 350px; }
-  .intro__more { display: block; margin-top: 1.55em; }
   .portrait { left: 540px; top: 316px; }
 
   .hero__footer-line { left: 40px; top: 730px; width: 688px; }
@@ -224,19 +213,17 @@
   .sep-wide { display: none; }
   .sep-narrow { display: inline; }
 
-  .headline { left: 20px; top: 196px; width: 350px; height: 225px; font-size: 52px; letter-spacing: -0.52px; }
-  .headline__a { left: 0; top: 0; }
-  .headline__c { left: 90px; top: 56px; }
-  .headline__b { left: 0; top: 112px; }
-  .headline__d { left: 223px; top: 168px; }
+  .headline { left: 20px; top: 196px; width: 350px; font-size: 38px; letter-spacing: -0.01em; }
 
-  .intro { left: 20px; top: 449px; width: 350px; height: 455px; }
-  .intro__lead { font-size: 24px; letter-spacing: -0.24px; text-align: center; margin-bottom: 16px; }
-  .intro__body { width: 190px; }
+  .intro { left: 20px; top: 400px; width: 350px; height: 504px; }
+  .intro__sub {
+    width: 190px; font-family: var(--font-body); font-weight: 400; font-size: 15px;
+    line-height: 1.55; letter-spacing: 0;
+  }
   .btn { padding: 17px 24px; }
   .btn--secondary { padding: 15.5px 24px; }
 
-  .portrait { left: 230px; top: 495px; width: 140px; height: 261px; }
+  .portrait { left: 230px; top: 400px; width: 140px; height: 261px; }
   .portrait__glass { border-radius: var(--radius-card); }
   .portrait__img, .portrait__shade, .portrait__sheen {
     left: 7px; top: 7px; width: 125px; height: 246px; border-radius: var(--radius-card);
