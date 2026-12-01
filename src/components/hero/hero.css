@@ -39,7 +39,7 @@
 .brand__role { font-size: 13px; color: var(--color-ink-muted); }
 
 .nav { display: flex; align-items: center; gap: 40px; font-weight: 500; font-size: 15px; }
-.nav__link--active { color: var(--color-accent); text-decoration: underline; }
+.nav__link:hover { color: var(--color-accent); }
 .nav__divider { width: 1px; height: 16px; background: var(--color-line); }
 .btn-resume {
   border: 1.5px solid var(--color-ink-muted); color: var(--color-accent); border-radius: var(--radius-control);
@@ -125,27 +125,9 @@
 .sep-narrow { display: none; }
 .btn-resume__short { display: none; }
 
-.nav__burger {
-  position: relative; display: none; flex-direction: column; justify-content: space-between;
-  width: 24px; height: 16px; background: none; border: 0; cursor: pointer;
-}
-.nav__burger::after { content: ""; position: absolute; inset: -14px -10px; } /* larger tap target */
-.nav__burger span { display: block; height: 2px; border-radius: 1px; background: var(--color-ink); }
-.nav__burger:focus-visible, .btn:focus-visible, .btn-resume:focus-visible, .menu__link:focus-visible {
+.btn:focus-visible, .btn-resume:focus-visible, .nav__link:focus-visible {
   outline: 2px solid var(--color-accent); outline-offset: 4px;
 }
-
-.menu {
-  z-index: 5; top: 88px; right: 40px; min-width: 220px;
-  display: flex; flex-direction: column; gap: 2px; padding: 10px;
-  background: var(--color-canvas); border: 1px solid var(--color-line); border-radius: var(--radius-card);
-  box-shadow: 0 16px 40px rgba(4, 20, 22, 0.5);
-}
-.menu[hidden] { display: none; }
-.menu__link { padding: 12px 14px; border-radius: var(--radius-control); font-weight: 500; font-size: 16px; }
-.menu__link:hover { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
-.menu__link--active { color: var(--color-accent); }
-@media (min-width: 1024px) { .menu { display: none; } }
 
 /* ---------- Tablet artboard: 768 × 834 (Figma "Screen 1 — Hero (C2) · Tablet 768") ---------- */
 @media (max-width: 1023px) {
@@ -160,8 +142,6 @@
   .hero__header { left: 40px; top: 32px; width: 688px; height: 41px; }
   .brand { gap: 50px; }
   .nav { gap: 24px; }
-  .nav__link, .nav__divider { display: none; }
-  .nav__burger { display: flex; }
 
   .hero__rail { left: 120px; top: 120px; height: 546px; }
   .location { left: 40px; top: 120px; width: 70px; }
@@ -202,7 +182,7 @@
   .btn-resume { padding: 8px 12px; font-size: 13px; }
   .btn-resume__full { display: none; }
   .btn-resume__short { display: inline; }
-  .menu { top: 64px; right: 20px; }
+  .nav__divider { display: none; }
 
   .location { left: 20px; top: 94px; width: 350px; gap: 14px; }
   .location__row { display: flex; align-items: center; gap: 6px; }

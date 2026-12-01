@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 import Image from "next/image";
 import leafStrip from "./assets/leaf-strip.png";
 import portrait from "./assets/portrait.png";
@@ -14,12 +14,9 @@ const contacts = [
   { label: "Facebook", href: "https://facebook.com/nataliia.soichuk" },
 ];
 
-const navLinks = [
-  { label: "Projects", href: "#projects", active: true },
-  { label: "How I think", href: "#how-i-think" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+// Projects, How I think and Contact are the buttons under the headline, so the menu
+// keeps only what has no button.
+const navLinks = [{ label: "About", href: "#about" }];
 
 // The first screen is laid out on three fixed artboards from Figma
 // (desktop 1440, tablet 768, phone 390) and scaled to the window width.
@@ -44,14 +41,6 @@ function useArtboardZoom() {
 
 export default function Hero() {
   useArtboardZoom();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
 
   return (
     <div className="hero">
@@ -72,7 +61,7 @@ export default function Hero() {
         </div>
         <nav className="nav" aria-label="Main">
           {navLinks.map((l) => (
-            <a key={l.href} className={`nav__link${l.active ? " nav__link--active" : ""}`} href={l.href}>
+            <a key={l.href} className="nav__link" href={l.href}>
               {l.label}
             </a>
           ))}
@@ -81,33 +70,8 @@ export default function Hero() {
             <span className="btn-resume__full">Download Resume</span>
             <span className="btn-resume__short" aria-hidden>Resume ↓</span>
           </a>
-          <button
-            type="button"
-            className="nav__burger"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
         </nav>
       </header>
-
-      <nav id="mobile-menu" className="menu" aria-label="Main" hidden={!menuOpen}>
-        {navLinks.map((l) => (
-          <a
-            key={l.href}
-            className={`menu__link${l.active ? " menu__link--active" : ""}`}
-            href={l.href}
-            onClick={() => setMenuOpen(false)}
-          >
-            {l.label}
-          </a>
-        ))}
-      </nav>
 
       <div className="hero__rail" aria-hidden />
       <aside className="location">
