@@ -140,6 +140,7 @@ export default function Hero() {
             <span>View Projects</span>
             <span className="btn__arrow">→</span>
           </a>
+          <a className="btn btn--secondary" href="#how-i-think">How I think</a>
           <a className="btn btn--secondary" href="#contact">Contact Me</a>
         </div>
       </section>
