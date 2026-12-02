@@ -117,7 +117,7 @@ export default function Hero() {
       </div>
 
       <div className="hero__footer-line" aria-hidden />
-      <footer className="contacts" id="contact">
+      <footer className="contacts">
         <a className="contacts__email" href="mailto:nataliiasoichuk@gmail.com">
           nataliiasoichuk@gmail.com
         </a>
