@@ -1,6 +1,6 @@
 /**
- * "About me" block of the home page: a short story in a few sentences, text only
- * (the portrait is already on the first screen). Draft copy from the site plan.
+ * "About me" block of the home page: a short story in a few paragraphs, text only
+ * (the portrait is already on the first screen).
  */
 export function AboutSection() {
   return (
@@ -10,13 +10,19 @@ export function AboutSection() {
         <h2 className="font-display text-title text-ink">About me</h2>
         <div className="flex flex-col gap-4 sm:w-4/5 lg:w-2/3">
           <p className="font-display text-lead text-ink">
-            I spent more than 20 years at a grain trading company in Ukraine, as deputy head of the export contracts
-            department.
+            I’m a UX/UI Designer based in England with a background in international trade, Montessori education, and
+            digital design.
           </p>
           <p className="font-body text-body text-ink-muted">
-            After moving to England I earned an MMI diploma and worked as a Montessori teacher. My lifelong love of
-            design — interiors, gardens, crafts and drawing — led me to UX/UI, and I completed the GoIT UX/UI design
-            course. Now I am looking for a full-time junior role, remote.
+            Over 20 years in export operations taught me to work within established standards, manage complex
+            processes, communicate effectively across teams, and maintain a high level of accuracy and attention to
+            detail. Through Montessori teacher training and experience working with children aged 3–6, I developed
+            strong observation skills and learned to create learning materials that support individual needs and
+            encourage engagement through hands-on exploration.
+          </p>
+          <p className="font-body text-body text-ink-muted">
+            Today, I apply these strengths to designing web and mobile experiences with clear navigation, structured
+            information, and purposeful user journeys.
           </p>
         </div>
       </div>
