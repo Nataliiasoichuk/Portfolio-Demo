@@ -16,7 +16,10 @@ export function ContactSection() {
         <div className="flex flex-col gap-4 sm:w-4/5 lg:col-span-5 lg:w-auto">
           <p className="font-body text-caption font-semibold uppercase tracking-widest text-accent">05 — Contact</p>
           <h2 className="font-display text-title text-ink">Get in touch</h2>
-          <p className="mt-2 font-body text-body text-ink-muted">
+          <p className="mt-2 font-body text-body font-semibold text-ink">
+            Currently open to Junior UX/UI Designer opportunities, internships, and freelance collaborations.
+          </p>
+          <p className="font-body text-body text-ink-muted">
             Looking for a junior UX/UI designer, or want to talk about a project? Leave a message and I’ll reply
             within two working days.
           </p>
