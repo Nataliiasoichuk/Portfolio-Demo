@@ -1,16 +1,15 @@
-// Draft copy, written from the site plan (directions B + C). Nataliia will replace it with her own words.
 const strengths = [
   {
-    title: "Agreeing across many sides",
-    text: "For over 20 years I coordinated export shipments between departments, freight forwarders, surveyors, the port and fumigation companies. In design, that is stakeholder work: everyone needs the same clear picture.",
+    title: "International Trade",
+    text: "20+ years working within established processes, standards, and stakeholder expectations.",
   },
   {
-    title: "Precise wording in two languages",
-    text: "I translated and checked export contracts in English and Ukrainian, where one word changes the deal. I bring the same care to interface copy and labels.",
+    title: "Montessori Education",
+    text: "Observation, adaptability, and creating materials tailored to individual learning needs.",
   },
   {
-    title: "Learning from zero, twice",
-    text: "After moving to England I retrained as a Montessori teacher, then studied UX/UI design with GoIT. I know how to pick up a new field fast and keep going.",
+    title: "UX/UI Design",
+    text: "User flows, wireframes, prototypes, and interface design for web and mobile experience",
   },
 ];
 
