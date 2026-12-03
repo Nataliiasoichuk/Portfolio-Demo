@@ -96,8 +96,8 @@ export default function Hero() {
 
       <section className="intro">
         <p className="intro__sub">
-          Transforming user research into intuitive mobile and web experiences that are ready for
-          development.
+          Designing clear, structured web and mobile experiences, from user flows to developer-ready
+          prototypes.
         </p>
         <div className="intro__buttons">
           <a className="btn btn--primary" href="#projects">
