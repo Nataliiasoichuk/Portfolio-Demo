@@ -26,7 +26,7 @@ export function ExperienceSection() {
             <h2 className="font-display text-title text-ink">What I bring</h2>
           </div>
           <p className="font-body text-body text-ink-muted">
-            A long career before design is not a gap. Here is what it gives a team.
+            Different experiences, one transferable skill set.
           </p>
         </header>
         <ul className="mt-block grid gap-8 lg:grid-cols-3 lg:gap-6">
