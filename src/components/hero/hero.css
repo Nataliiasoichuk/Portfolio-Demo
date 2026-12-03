@@ -115,7 +115,7 @@
    labels at 4.5:1 or better on every pixel (Figma layer "Location plate").
    On the phone it becomes a full-width band instead (see the phone artboard). */
 .hero__leaf-shade {
-  left: 80px; top: 132px; width: 106px; height: 212px;
+  left: 80px; top: 132px; width: 106px; height: 232px;
   border-radius: var(--radius-card);
   background: color-mix(in srgb, var(--color-canvas) 84%, transparent);
 }
@@ -137,7 +137,7 @@
     background: linear-gradient(to right, var(--color-canvas) 0%, color-mix(in srgb, var(--color-canvas) 90%, transparent) 30%, color-mix(in srgb, var(--color-canvas) 0%, transparent) 56%);
   }
   .hero__leaf { top: 0; width: 120px; height: 666px; }
-  .hero__leaf-shade { left: 24px; top: 108px; width: 92px; height: 230px; }
+  .hero__leaf-shade { left: 24px; top: 108px; width: 92px; height: 250px; }
 
   .hero__header { left: 40px; top: 32px; width: 688px; height: 41px; }
   .brand { gap: 50px; }

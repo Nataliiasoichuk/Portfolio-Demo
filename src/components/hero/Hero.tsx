@@ -84,7 +84,7 @@ export default function Hero() {
           <p className="location__title location__title--gap">Based in England, UK</p>
           <p className="location__sub">
             Remote<span className="sep-wide"> · </span>
-            <span className="sep-narrow">, </span>EET/UTC+2
+            <span className="sep-narrow">, </span>UK, Europe &amp; Ukraine
           </p>
         </div>
       </aside>
