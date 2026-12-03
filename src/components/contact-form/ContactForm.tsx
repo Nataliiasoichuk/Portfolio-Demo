@@ -24,12 +24,16 @@ type Errors = Partial<Record<keyof ContactMessage, string>>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Longest message the form accepts, in characters. */
+export const MESSAGE_MAX = 1000;
+
 function validate(data: ContactMessage): Errors {
   const errors: Errors = {};
   if (!data.name) errors.name = "Enter your name";
   if (!data.email) errors.email = "Enter your email";
   else if (!EMAIL.test(data.email)) errors.email = "Enter an email like name@example.com";
   if (!data.message) errors.message = "Write a message";
+  else if (data.message.length > MESSAGE_MAX) errors.message = "Message must be 1,000 characters or fewer";
   return errors;
 }
 
@@ -113,6 +117,7 @@ export function ContactForm({
   const sending = status === "sending";
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} className={`flex flex-col gap-6 ${className}`}>
+      <p className="font-body text-caption text-ink-muted">* Required fields</p>
       <div className="grid gap-6 lg:grid-cols-2">
         <TextField label="Name" name="name" autoComplete="name" placeholder="Your name" required error={errors.name} />
         <TextField
@@ -151,7 +156,7 @@ export function ContactForm({
             <circle cx="8" cy="11" r="0.9" fill="currentColor" />
           </svg>
           <span>
-            Something went wrong and the message was not sent. Please try again, or write to{" "}
+            Your message wasn’t sent. Try again, or write to{" "}
             <a href={`mailto:${fallbackEmail}`} className="underline underline-offset-4">
               {fallbackEmail}
             </a>
@@ -159,11 +164,11 @@ export function ContactForm({
           </span>
         </p>
       ) : null}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-        <Button type="submit" arrow disabled={sending} className="w-full sm:w-auto">
-          {sending ? "Sending…" : status === "failed" ? "Try again" : "Send message"}
+      <div className="flex flex-col gap-3">
+        <Button type="submit" arrow disabled={sending} className="w-full sm:w-auto sm:self-start">
+          {sending ? "Sending…" : status === "failed" ? "Try again" : "Get in touch"}
         </Button>
-        <p className="font-body text-caption text-ink-muted">* Required fields</p>
+        <p className="font-body text-caption text-ink-muted">I’ll reply within two working days.</p>
       </div>
     </form>
   );
