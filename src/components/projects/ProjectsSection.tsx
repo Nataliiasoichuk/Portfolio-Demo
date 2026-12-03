@@ -21,7 +21,7 @@ export function ProjectsSection() {
             <h2 className="font-display text-title text-ink">Projects</h2>
           </div>
           <p className="font-body text-body text-ink-muted">
-            Three study projects. Each case shows the problem, my research and design process, and the result.
+            Three study projects. Each case shows the problem, my design process, and the result.
           </p>
         </header>
         {/* Below 1024px the cards sit in one row and scroll sideways (swipe); from 1024px all three fit. */}
