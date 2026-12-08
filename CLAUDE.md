@@ -40,8 +40,11 @@
 - `ProjectCard` (`src/components/project-card`): картка проєкту з обкладинкою (або заглушкою), номером, назвою, типом і посиланням на кейс; `disabled`, коли сторінки кейсу ще немає.
 - `ProjectsSection` (`src/components/projects`): блок «Три проєкти» на головній, три `ProjectCard`.
 - `Nav` (`src/components/nav`): головна навігація; посилання в рядок на широких екранах (від 1024 px), бургер-меню на вузьких; активний пункт, вимкнений пункт із приміткою, контурна кнопка дії (Resume); Escape закриває меню. Поки не підключена до сторінки: меню hero ще на власному `hero.css`.
-- `TextField` (`src/components/text-field`): однорядкове поле з підписом, підказкою і помилкою; межа `ink-muted`, фон `canvas`; помилка завжди з іконкою й текстом; вимкнене поле завжди з видимою причиною. Поки не використовується на сторінках.
-- `Hero` (`src/components/hero`): перший екран; поки на власному `hero.css`, на токени переведені кольори й радіуси (рамки кнопок без заливки теж `ink-muted`).
+- `TextField` (`src/components/text-field`): однорядкове поле з підписом, підказкою і помилкою; межа `ink-muted`, фон `canvas`; помилка завжди з іконкою й текстом; вимкнене поле завжди з видимою причиною. Використовується у формі Contact.
+- `TextArea` (`src/components/text-area`): багаторядкове поле, як `TextField`, для повідомлення.
+- `ContactForm` (`src/components/contact-form`): форма заявки (Name, Email, Message до 1000 символів); стани: помилка в полі, надсилання, збій, «надіслано». Надсилає через `src/lib/sendMessage.ts` → `src/app/api/contact/route.ts` (Resend, ключ `RESEND_API_KEY` у Vercel і `.env.local`).
+- `Hero` (`src/components/hero`): перший екран; координати на трьох макетах (1440 / 768 / 390) — у власному `hero.css`, кольори лише з токенів (відтінки через `color-mix`). Посилання шапки й контактів не нижчі за 34 px, щоб на 1024 (масштаб 71 %) лишалися ≥ 24 px.
+- Секції головної (`src/components/sections`): `HowIThinkSection`, `ExperienceSection` (What I bring), `AboutSection`, `ContactSection`, `Footer`. Кожна з історією в Storybook (розділ Sections).
 
 ## Правила
 

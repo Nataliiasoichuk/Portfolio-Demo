@@ -27,7 +27,7 @@ export function ContactSection() {
             <p className="font-body text-caption text-ink-muted">Or write directly</p>
             <a
               href={`mailto:${email}`}
-              className="self-start font-body text-body font-semibold text-accent underline underline-offset-4 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
+              className="inline-flex min-h-6 items-center self-start font-body text-body font-semibold text-accent underline underline-offset-4 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
             >
               {email}
             </a>

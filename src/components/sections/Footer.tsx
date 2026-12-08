@@ -16,7 +16,7 @@ export function Footer() {
             <a
               href={link.href}
               {...(link.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-              className="font-body text-body font-semibold text-accent hover:underline outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
+              className="inline-flex min-h-6 items-center font-body text-body font-semibold text-accent hover:underline outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
             >
               {link.label}
             </a>

@@ -52,19 +52,19 @@ export default function DewAnimation() {
           </feMerge>
         </filter>
         <radialGradient id="dew-body" cx=".5" cy=".6" r=".62">
-          <stop offset="0" stopColor="#F4F1EA" stopOpacity=".03" />
-          <stop offset=".62" stopColor="#F4F1EA" stopOpacity=".08" />
-          <stop offset=".88" stopColor="#ECCF8C" stopOpacity=".28" />
-          <stop offset="1" stopColor="#F6E2AE" stopOpacity=".55" />
+          <stop offset="0" style={{ stopColor: "var(--color-ink)" }} stopOpacity=".03" />
+          <stop offset=".62" style={{ stopColor: "var(--color-ink)" }} stopOpacity=".08" />
+          <stop offset=".88" style={{ stopColor: "var(--dew-gold)" }} stopOpacity=".28" />
+          <stop offset="1" style={{ stopColor: "var(--dew-gold)" }} stopOpacity=".55" />
         </radialGradient>
         <radialGradient id="dew-flash">
-          <stop offset="0" stopColor="#FFF1CC" stopOpacity=".95" />
-          <stop offset=".4" stopColor="#E9CB86" stopOpacity=".45" />
-          <stop offset="1" stopColor="#C8A86A" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: "var(--dew-light)" }} stopOpacity=".95" />
+          <stop offset=".4" style={{ stopColor: "var(--dew-gold)" }} stopOpacity=".45" />
+          <stop offset="1" style={{ stopColor: "var(--color-accent)" }} stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      <g className="dew__veins" fill="none" stroke="#C8A86A" strokeLinecap="round" strokeLinejoin="round" opacity={0.62}>
+      <g className="dew__veins" fill="none" style={{ stroke: "var(--color-accent)" }} strokeLinecap="round" strokeLinejoin="round" opacity={0.62}>
         <path d={leaf.tertiary.map(tertiaryPath).join("")} strokeWidth={1.1} />
         {leaf.laterals.map((l, i) => (
           <path key={i} d={lateralPath(l)} strokeWidth={2.3} />

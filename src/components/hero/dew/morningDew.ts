@@ -24,7 +24,12 @@ type Attrs = Record<string, string | number>;
 
 const el = (tag: string, attrs: Attrs, parent: Element) => {
   const node = document.createElementNS(NS, tag);
-  for (const k in attrs) node.setAttribute(k, String(attrs[k]));
+  for (const k in attrs) {
+    const v = String(attrs[k]);
+    // Colours come from the design tokens as CSS variables, which only work as style properties.
+    if ((k === "fill" || k === "stroke") && v.startsWith("var(")) node.style.setProperty(k, v);
+    else node.setAttribute(k, v);
+  }
   parent.appendChild(node);
   return node as SVGGraphicsElement;
 };
@@ -49,7 +54,7 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
 
   // Short bright head that leads the light.
   const head = (d: string, width: number, delay: number, speed: number, len: number) => {
-    const p = el("path", { d, stroke: "#FFF4D6", "stroke-width": width, fill: "none", "stroke-linecap": "round" }, glow) as SVGGeometryElement;
+    const p = el("path", { d, stroke: "var(--dew-light)", "stroke-width": width, fill: "none", "stroke-linecap": "round" }, glow) as SVGGeometryElement;
     const length = p.getTotalLength();
     p.style.strokeDasharray = `${len} ${length + len + 200}`;
     animate(p, [{ strokeDashoffset: len }, { strokeDashoffset: len - (length + len) }], {
@@ -78,13 +83,13 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
   el("path", {
     d: "M0,-15 C4,-8 9,-2 9,4 A9,9 0 1,1 -9,4 C-9,-2 -4,-8 0,-15Z",
     fill: "url(#dew-body)",
-    stroke: "#F2D896",
+    stroke: "var(--dew-gold)",
     "stroke-opacity": 0.8,
     "stroke-width": 0.9,
   }, drop);
-  el("path", { d: "M-6,8.5 A7.5,7.5 0 0,0 6,8.5", fill: "none", stroke: "#FFF1CC", "stroke-opacity": 0.75, "stroke-width": 1.5, "stroke-linecap": "round" }, drop);
-  el("ellipse", { cx: -3.4, cy: -0.5, rx: 1.7, ry: 3.2, fill: "#FFFFFF", "fill-opacity": 0.92 }, drop);
-  el("circle", { cx: 3.4, cy: 7.6, r: 0.9, fill: "#FFFFFF", "fill-opacity": 0.6 }, drop);
+  el("path", { d: "M-6,8.5 A7.5,7.5 0 0,0 6,8.5", fill: "none", stroke: "var(--dew-light)", "stroke-opacity": 0.75, "stroke-width": 1.5, "stroke-linecap": "round" }, drop);
+  el("ellipse", { cx: -3.4, cy: -0.5, rx: 1.7, ry: 3.2, fill: "var(--color-ink)", "fill-opacity": 0.92 }, drop);
+  el("circle", { cx: 3.4, cy: 7.6, r: 0.9, fill: "var(--color-ink)", "fill-opacity": 0.6 }, drop);
 
   animate(dropMove, [
     { transform: `translate(${ix}px, ${fallFrom}px)`, offset: 0 },
@@ -110,7 +115,7 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
   for (const [rx, ry, lag] of [[46, 13, 0], [78, 21, 170]]) {
     const ring = el("ellipse", {
       cx: ix, cy: iy, rx: rx * scale + 8, ry: ry * scale + 3,
-      fill: "none", stroke: "#ECCF8C", "stroke-width": 1.4, "vector-effect": "non-scaling-stroke",
+      fill: "none", stroke: "var(--dew-gold)", "stroke-width": 1.4, "vector-effect": "non-scaling-stroke",
     }, fx);
     animate(ring, [
       { transform: "scale(.05)", opacity: 0, offset: 0 },
@@ -125,7 +130,7 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
     const r = (1.3 + Math.random() * 1.6) * scale;
     const droplet = el("circle", {
       cx: ix, cy: iy, r,
-      fill: "#F4F1EA", "fill-opacity": 0.18, stroke: "#F6E2AE", "stroke-opacity": 0.9, "stroke-width": 0.7,
+      fill: "var(--color-ink)", "fill-opacity": 0.18, stroke: "var(--dew-gold)", "stroke-opacity": 0.9, "stroke-width": 0.7,
     }, fx);
     animate(droplet, [
       { transform: "translate(0, 0)", opacity: 0, offset: 0 },
@@ -137,8 +142,8 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
 
   // Dew bead left on the vein.
   const bead = el("g", {}, fx);
-  el("circle", { cx: ix, cy: iy, r: 4.2, fill: "url(#dew-body)", stroke: "#F2D896", "stroke-opacity": 0.85, "stroke-width": 0.8 }, bead);
-  el("circle", { cx: ix - 1.5, cy: iy - 1.5, r: 1.3, fill: "#FFFFFF", "fill-opacity": 0.95 }, bead);
+  el("circle", { cx: ix, cy: iy, r: 4.2, fill: "url(#dew-body)", stroke: "var(--dew-gold)", "stroke-opacity": 0.85, "stroke-width": 0.8 }, bead);
+  el("circle", { cx: ix - 1.5, cy: iy - 1.5, r: 1.3, fill: "var(--color-ink)", "fill-opacity": 0.95 }, bead);
   animate(bead, [{ opacity: 0, transform: "scale(.2)" }, { opacity: 1, transform: "scale(1)" }], {
     delay: impact + 380,
     duration: 420,
@@ -151,8 +156,8 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
   /* ---- the wave of light ---- */
   const t0 = impact + 40;
   let end = t0;
-  const up = el("path", { d: polylinePath(leaf.midrib.slice(kI)), stroke: "#F6DFA8", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
-  const down = el("path", { d: polylinePath(leaf.midrib.slice(0, kI + 1).reverse()), stroke: "#F6DFA8", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
+  const up = el("path", { d: polylinePath(leaf.midrib.slice(kI)), stroke: "var(--dew-gold)", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
+  const down = el("path", { d: polylinePath(leaf.midrib.slice(0, kI + 1).reverse()), stroke: "var(--dew-gold)", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
   end = Math.max(end, draw(up, t0, SPEED), draw(down, t0, SPEED));
   head(up.getAttribute("d")!, 6, t0, SPEED, 60);
   head(down.getAttribute("d")!, 6, t0, SPEED, 60);
@@ -160,14 +165,14 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
   for (const lateral of leaf.laterals) {
     const k = Math.round(lateral.t * MIDRIB_STEPS);
     const delay = t0 + (Math.abs(leaf.midribLength[k] - leaf.midribLength[kI]) / SPEED) * 1000;
-    const p = el("path", { d: lateralPath(lateral), stroke: "#F3D99E", "stroke-width": 2.6 }, glow) as SVGGeometryElement;
+    const p = el("path", { d: lateralPath(lateral), stroke: "var(--dew-gold)", "stroke-width": 2.6 }, glow) as SVGGeometryElement;
     end = Math.max(end, draw(p, delay, SPEED * 0.92));
     head(p.getAttribute("d")!, 3.4, delay, SPEED * 0.92, 40);
   }
 
   for (const seg of leaf.tertiary) {
     const dist = Math.hypot(seg.A[0] - ix, seg.A[1] - iy);
-    const p = el("path", { d: tertiaryPath(seg), stroke: "#EED292", "stroke-width": 1.3, opacity: 0.7 }, glow) as SVGGeometryElement;
+    const p = el("path", { d: tertiaryPath(seg), stroke: "var(--dew-gold)", "stroke-width": 1.3, opacity: 0.7 }, glow) as SVGGeometryElement;
     end = Math.max(end, draw(p, t0 + (dist / SPEED) * 1000 * 1.05 + 220, SPEED * 0.6));
   }
 
