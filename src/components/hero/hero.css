@@ -184,9 +184,11 @@
   .brand { gap: 8px; }
   .brand__logo { font-size: 32px; letter-spacing: -1.28px; width: 50px; }
   .brand__text { gap: 1px; }
-  .brand__name { font-size: 15px; }
+  .brand__name { font-size: 14px; }
   .brand__role { font-size: 12px; }
-  .nav { gap: 16px; }
+  /* "About Me" is longer than "About": a slightly smaller menu keeps a clear gap after the name */
+  .nav { gap: 12px; }
+  .nav__link { font-size: 14px; }
   .btn-resume { padding: 8px 12px; font-size: 13px; }
   .btn-resume__full { display: none; }
   .btn-resume__short { display: inline; }

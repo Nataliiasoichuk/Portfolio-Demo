@@ -2,8 +2,8 @@
 
 import { useLayoutEffect } from "react";
 import Image from "next/image";
-import leafStrip from "./assets/leaf-strip.png";
-import portrait from "./assets/portrait.png";
+import leafStrip from "./assets/leaf-strip.jpg";
+import portrait from "./assets/portrait.jpg";
 import dot from "./assets/dot.svg";
 import DewAnimation from "./DewAnimation";
 import "./hero.css";
@@ -16,7 +16,7 @@ const contacts = [
 
 // Projects, How I think and Contact are the buttons under the headline, so the menu
 // keeps only what has no button.
-const navLinks = [{ label: "About", href: "#about" }];
+const navLinks = [{ label: "About Me", href: "#about" }];
 
 // The first screen is laid out on three fixed artboards from Figma
 // (desktop 1440, tablet 768, phone 390) and scaled to the window width.
