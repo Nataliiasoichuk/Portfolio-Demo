@@ -24,19 +24,10 @@ export function ProjectsSection() {
             Three study projects. Each case shows the problem, my design process, and the result.
           </p>
         </header>
-        {/* Below 1024px the cards sit in one row and scroll sideways (swipe); from 1024px all three fit. */}
-        <div
-          role="region"
-          aria-label="Projects, scroll sideways for more"
-          tabIndex={0}
-          className="-mx-6 mt-block flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto px-6 pb-4 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0"
-        >
+        {/* No sideways scrolling: one card per row on phones, two from 640px, three from 1024px. */}
+        <div className="mt-block grid gap-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {projects.map((project, i) => (
-            <ProjectCard
-              key={project.index}
-              {...project}
-              className={`w-4/5 shrink-0 snap-start sm:w-2/5 lg:w-auto ${i === 1 ? "lg:mt-offset" : ""}`}
-            />
+            <ProjectCard key={project.index} {...project} className={i === 1 ? "lg:mt-offset" : ""} />
           ))}
         </div>
       </div>
