@@ -41,7 +41,7 @@ export function ProjectCard({
         {cover ? (
           <Image src={cover} alt={coverAlt} fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
         ) : (
-          <span className="font-body text-caption uppercase tracking-wider text-ink">Project cover · mockup</span>
+          <span className="font-body text-caption uppercase text-ink">Project cover · mockup</span>
         )}
       </div>
       <div className="flex gap-4">
@@ -49,7 +49,7 @@ export function ProjectCard({
         <div className="flex flex-1 flex-col gap-2">
           <span className={`font-display text-card-title text-ink ${isLink ? "group-hover:underline" : ""}`}>{title}</span>
           <span className="font-body text-body text-ink-muted">{kind}</span>
-          <span className={`font-body text-body font-semibold ${isLink ? "text-accent" : "text-ink-muted"}`}>
+          <span className={`font-body text-button ${isLink ? "text-accent" : "text-ink-muted"}`}>
             {isLink ? "View case →" : "Case coming soon"}
           </span>
         </div>

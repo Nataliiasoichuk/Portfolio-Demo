@@ -34,7 +34,7 @@ const meta = {
 Default, hover (межа світлішає до \`ink\`), focus-visible (контур \`accent\`), заповнене, помилка (\`error\`) і disabled. Усе перемикається в Controls; hover і focus справжні.
 
 ### Токени
-\`ink-muted\` (межа поля й підказка), \`ink\`, \`danger\`, \`accent\` (контур фокуса), \`canvas\`, \`rounded-control\`, \`font-body\`, \`text-body\`, \`text-caption\`. Відступи: \`px-4 py-3\`, \`gap-2\`.
+\`ink-muted\` (межа поля й підказка), \`ink\`, \`danger\`, \`accent\` (контур фокуса), \`canvas\`, \`rounded-control\`, \`font-body\`, \`text-body\` (поле), \`text-label\` (підпис), \`text-caption\` (підказка й помилка). Відступи: \`px-4 py-3\`, \`gap-2\`.
 
 ### Коли використовувати
 Для відповіді в кілька речень: повідомлення, опис задачі. Для імені, пошти, теми — \`TextField\`.

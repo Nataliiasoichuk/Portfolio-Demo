@@ -27,7 +27,7 @@ const meta = {
 Одна колонка до 1024 px (ширина 4/5 від 640 px); від 1024 px тексти ліворуч (5/12), форма праворуч (7/12). У Storybook сервера немає, тож надсилання тут завершиться станом «збій».
 
 ### Токени
-\`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-body\`, \`text-caption\`, \`max-w-page\`, \`py-section\`, \`pt-block\`, \`gap-block\`. Посилання на пошту не нижче 24 px (\`min-h-6\`). Відступи: \`gap-2\`, \`gap-4\`, \`gap-8\`.
+\`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-body\`, \`text-button\` (виділений рядок і пошта), \`text-label\` (підпис секції), \`text-caption\`, \`max-w-page\`, \`py-section\`, \`pt-block\`, \`gap-block\`. Посилання на пошту не нижче 24 px (\`min-h-6\`). Відступи: \`gap-2\`, \`gap-4\`, \`gap-8\`.
 
 ### Коли використовувати
 На головній перед футером; кнопка Contact Me першого екрана веде сюди.

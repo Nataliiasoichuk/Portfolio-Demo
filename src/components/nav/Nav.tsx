@@ -30,7 +30,7 @@ export type NavProps = {
 };
 
 const focus = "outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent";
-const linkBase = `font-body text-body font-medium ${focus}`;
+const linkBase = `font-body text-button ${focus}`;
 
 function NavLink({ item, className = "", onNavigate }: { item: NavItem; className?: string; onNavigate?: () => void }) {
   if (item.disabled) {

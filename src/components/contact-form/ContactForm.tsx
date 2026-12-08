@@ -106,7 +106,7 @@ export function ContactForm({
             setErrors({});
             setStatus("idle");
           }}
-          className="mt-3 self-start font-body text-body font-semibold text-ink underline underline-offset-4 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
+          className="mt-3 self-start font-body text-button text-ink underline underline-offset-4 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
         >
           Send another message
         </button>

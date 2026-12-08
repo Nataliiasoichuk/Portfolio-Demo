@@ -41,7 +41,7 @@ export function TextArea({
 
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      <label htmlFor={id} className="font-body text-caption font-semibold text-ink">
+      <label htmlFor={id} className="font-body text-label text-ink">
         {label}
         {required ? " *" : ""}
       </label>

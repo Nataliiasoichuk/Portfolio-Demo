@@ -27,7 +27,7 @@ const meta = {
 Текст на всю ширину на телефоні, 4/5 колонки від 640 px, 2/3 колонки від 1024 px; притиснутий ліворуч.
 
 ### Токени
-\`ink\`, \`ink-muted\`, \`accent\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-lead\`, \`text-body\`, \`text-caption\`, \`max-w-page\`, \`py-section\`. Відступи: \`gap-4\`, \`gap-6\`.
+\`ink\`, \`ink-muted\`, \`accent\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-lead\`, \`text-body\`, \`text-label\` (підпис секції), \`max-w-page\`, \`py-section\`. Відступи: \`gap-4\`, \`gap-6\`.
 
 ### Коли використовувати
 На головній після What I bring; пункт About у шапці веде сюди.

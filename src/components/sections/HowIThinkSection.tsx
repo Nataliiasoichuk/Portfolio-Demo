@@ -27,7 +27,7 @@ export function HowIThinkSection() {
       <div className="mx-auto max-w-page">
         <header className="grid gap-6 border-b border-line pb-block lg:grid-cols-3 lg:items-end">
           <div className="flex flex-col gap-4 lg:col-span-2">
-            <p className="font-body text-caption font-semibold uppercase tracking-widest text-accent">02 — Process</p>
+            <p className="font-body text-label uppercase text-accent">02 — Process</p>
             <h2 className="font-display text-title text-ink">How I think</h2>
           </div>
           <p className="font-body text-body text-ink-muted">Four steps I follow in every project.</p>

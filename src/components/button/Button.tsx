@@ -20,7 +20,7 @@ export type ButtonProps = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children" | "disabled">;
 
 const base =
-  "inline-flex items-center justify-between gap-3 rounded-control font-body font-semibold " +
+  "inline-flex items-center justify-between gap-3 rounded-control font-body " +
   "transition-colors outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent " +
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
@@ -31,8 +31,8 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "px-6 py-4 text-body",
-  sm: "px-3 py-2 text-caption",
+  md: "px-6 py-4 text-button",
+  sm: "px-3 py-2 text-label",
 };
 
 /**

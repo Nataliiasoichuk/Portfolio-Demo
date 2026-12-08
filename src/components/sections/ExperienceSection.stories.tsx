@@ -27,7 +27,7 @@ const meta = {
 Пункти один під одним до 1024 px, від 1024 px — три колонки, заголовок ліворуч, підзаголовок праворуч.
 
 ### Токени
-\`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-card-title\`, \`text-body\`, \`text-caption\`, \`max-w-page\`, \`py-section\`, \`pb-block\`, \`mt-block\`. Відступи: \`gap-4\`, \`gap-6\`, \`gap-8\`, \`pt-6\`.
+\`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-card-title\`, \`text-body\`, \`text-label\` (підпис секції), \`max-w-page\`, \`py-section\`, \`pb-block\`, \`mt-block\`. Відступи: \`gap-4\`, \`gap-6\`, \`gap-8\`, \`pt-6\`.
 
 ### Коли використовувати
 На головній після How I think.

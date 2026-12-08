@@ -14,9 +14,9 @@ export function ContactSection() {
     <section id="contact" className="scroll-mt-8 px-6 py-section">
       <div className="mx-auto grid max-w-page gap-block border-t border-line pt-block lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col gap-4 sm:w-4/5 lg:col-span-5 lg:w-auto">
-          <p className="font-body text-caption font-semibold uppercase tracking-widest text-accent">05 — Contact</p>
+          <p className="font-body text-label uppercase text-accent">05 — Contact</p>
           <h2 className="font-display text-title text-ink">Get in touch</h2>
-          <p className="mt-2 font-body text-body font-semibold text-ink">
+          <p className="mt-2 font-body text-button text-ink">
             Currently open to Junior UX/UI Designer opportunities, internships, and freelance collaborations.
           </p>
           <p className="font-body text-body text-ink-muted">
@@ -27,7 +27,7 @@ export function ContactSection() {
             <p className="font-body text-caption text-ink-muted">Or write directly</p>
             <a
               href={`mailto:${email}`}
-              className="inline-flex min-h-6 items-center self-start font-body text-body font-semibold text-accent underline underline-offset-4 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
+              className="inline-flex min-h-6 items-center self-start font-body text-button text-accent underline underline-offset-4 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
             >
               {email}
             </a>

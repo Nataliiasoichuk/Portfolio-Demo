@@ -27,7 +27,7 @@ const meta = {
 До 1024 px картки стоять в один рядок і гортаються пальцем (картка ~80 % ширини на телефоні, ~40 % на планшеті); від 1024 px три картки в рядок, середня нижче (\`lg:mt-offset\`). Область гортання доступна з клавіатури (Tab, стрілки).
 
 ### Токени
-\`canvas\`, \`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-body\`, \`text-caption\`, \`max-w-page\`, \`py-section\`, \`mt-block\`, \`lg:mt-offset\`. Відступи: \`gap-6\`, \`gap-4\`, \`px-6\`, \`pb-4\`.
+\`canvas\`, \`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-body\`, \`text-label\` (підпис секції), \`max-w-page\`, \`py-section\`, \`mt-block\`, \`lg:mt-offset\`. Відступи: \`gap-6\`, \`gap-4\`, \`px-6\`, \`pb-4\`.
 
 ### Коли використовувати
 На головній після першого екрана.

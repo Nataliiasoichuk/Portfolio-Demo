@@ -36,7 +36,7 @@ const meta = {
 Перемикачі в Controls: \`initialStatus\`, \`showFieldErrors\` (показати помилки полів), \`sendSucceeds\` (чи вдасться надсилання, коли натиснете кнопку тут).
 
 ### Токени
-Через \`TextField\`, \`TextArea\` і \`Button\`; плюс \`danger\` (збій), \`surface\`, \`ink\` і \`rounded-card\` (панель «надіслано»), \`font-display\`, \`text-card-title\`, \`text-body\`, \`text-caption\`. Відступи: \`gap-2\`, \`gap-3\`, \`gap-6\`, \`p-8\`.
+Через \`TextField\`, \`TextArea\` і \`Button\`; плюс \`danger\` (збій), \`surface\`, \`ink\` і \`rounded-card\` (панель «надіслано»), \`font-display\`, \`text-card-title\`, \`text-body\`, \`text-button\` («Send another message»), \`text-caption\`. Відступи: \`gap-2\`, \`gap-3\`, \`gap-6\`, \`p-8\`.
 
 ### Коли використовувати
 Лише в секції Contact. Для інших форм бери окремі \`TextField\` і \`TextArea\`.

@@ -27,7 +27,7 @@ const meta = {
 Один стовпчик на телефоні, по два кроки в ряд від 640 px, чотири колонки від 1024 px.
 
 ### Токени
-\`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-card-title\`, \`text-body\`, \`text-caption\`, \`max-w-page\`, \`py-section\`, \`pb-block\`, \`mt-block\`. Відступи: \`gap-4\`, \`gap-6\`, \`gap-8\`, \`pt-6\`.
+\`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-card-title\`, \`text-body\`, \`text-label\` (підпис секції), \`max-w-page\`, \`py-section\`, \`pb-block\`, \`mt-block\`. Відступи: \`gap-4\`, \`gap-6\`, \`gap-8\`, \`pt-6\`.
 
 ### Коли використовувати
 На головній після Projects; кнопка How I think першого екрана веде сюди.

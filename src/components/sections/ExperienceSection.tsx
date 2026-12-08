@@ -22,7 +22,7 @@ export function ExperienceSection() {
       <div className="mx-auto max-w-page">
         <header className="grid gap-6 border-b border-line pb-block lg:grid-cols-3 lg:items-end">
           <div className="flex flex-col gap-4 lg:col-span-2">
-            <p className="font-body text-caption font-semibold uppercase tracking-widest text-accent">03 — Experience</p>
+            <p className="font-body text-label uppercase text-accent">03 — Experience</p>
             <h2 className="font-display text-title text-ink">What I bring</h2>
           </div>
           <p className="font-body text-body text-ink-muted">
