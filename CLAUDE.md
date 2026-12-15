@@ -8,6 +8,7 @@
 - TypeScript
 - Tailwind CSS
 - Хостинг: Vercel
+- CMS: Keystatic (поки локальний режим, GitHub підключимо пізніше)
 
 ## Робота з Git
 
@@ -45,6 +46,14 @@
 - `ContactForm` (`src/components/contact-form`): форма заявки (Name, Email, Message до 1000 символів); стани: помилка в полі, надсилання, збій, «надіслано». Надсилає через `src/lib/sendMessage.ts` → `src/app/api/contact/route.ts` (Resend, ключ `RESEND_API_KEY` у Vercel і `.env.local`).
 - `Hero` (`src/components/hero`): перший екран; координати на трьох макетах (1440 / 768 / 390) — у власному `hero.css`, кольори лише з токенів (відтінки через `color-mix`). Посилання шапки й контактів не нижчі за 34 px, щоб на 1024 (масштаб 71 %) лишалися ≥ 24 px.
 - Секції головної (`src/components/sections`): `HowIThinkSection`, `ExperienceSection` (What I bring), `AboutSection`, `ContactSection`, `Footer`. Кожна з історією в Storybook (розділ Sections).
+
+## CMS і кейси
+
+- Конфіг Keystatic: `keystatic.config.ts` у корені (колекція `work`, адмінка англійською). Адмінка: `/keystatic`.
+- Кейси: `content/work/<slug>.mdoc` (текст кейсу в `content`, решта полів у YAML зверху).
+- Картинки кейсів: `public/images/work/<slug>/` (теку зі slug Keystatic додає сам).
+- Slug вписується вручну: лише `a-z`, цифри й дефіс.
+- Два кореневі layout через route groups: сайт — `src/app/(site)/layout.tsx` (сторінка `src/app/(site)/page.tsx`), адмінка — `src/app/(admin)/layout.tsx` (на весь екран, без шапки, футера й фону сайту; `await connection()` у `<Suspense>`). Адреси сторінок не змінюються. Спільні `globals.css` і `fonts.ts` лишаються в `src/app/`.
 
 ## Правила
 
