@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // The case files are read from disk when a cached page is refreshed on Vercel, so they must
+  // travel with the deployed functions. Without this the refresh finds no cases.
+  outputFileTracingIncludes: {
+    "/": ["./content/work/**/*", "./public/images/work/**/*"],
+    "/work": ["./content/work/**/*", "./public/images/work/**/*"],
+    "/work/[slug]": ["./content/work/**/*", "./public/images/work/**/*"],
+  },
   // Storybook is built into public/storybook (see the build script). Next.js does not
   // serve a folder's index.html, so send /storybook there. Storybook needs the
   // /storybook/ folder in the address, because it loads its files by relative paths.

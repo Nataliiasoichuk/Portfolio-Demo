@@ -5,7 +5,7 @@ import "../globals.css";
 import { defaultShareImage } from "@/lib/seo";
 
 // Address of the live site, so that share pictures get a full link.
-const siteUrl = "https://portfolio-demo-git-main-nataliia7.vercel.app";
+const siteUrl = "https://portfolio-demo-pi-rust.vercel.app";
 
 const homeTitle = "Nataliia Soichuk — UX/UI Designer Portfolio";
 const homeDescription =
