@@ -51,14 +51,11 @@ export function ProjectCard({
 }: ProjectCardProps) {
   const isLink = Boolean(href) && !disabled;
   const roleYear = [role, year].filter(Boolean).join(" · ");
-  // A cover with about the card proportion (5:6) fills the frame. A wider or narrower one is shown
-  // whole, so nothing is cut off and every card keeps the same frame.
-  const fillsFrame = cover ? Math.abs(cover.width / cover.height / (5 / 6) - 1) < 0.15 : true;
   const body = (
     <>
       <div className="relative flex aspect-cover w-full items-center justify-center overflow-hidden rounded-card bg-surface">
         {cover ? (
-          <Image src={cover} alt={coverAlt} fill priority={priority} sizes="(min-width: 1024px) 400px, 100vw" className={fillsFrame ? "object-cover" : "object-contain"} />
+          <Image src={cover} alt={coverAlt} fill priority={priority} sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
         ) : (
           <span className="font-body text-caption uppercase text-ink">Project cover · mockup</span>
         )}
