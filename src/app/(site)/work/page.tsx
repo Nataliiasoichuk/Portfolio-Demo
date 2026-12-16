@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { WorkGrid } from "@/components/work/WorkGrid";
+import { defaultShareImage } from "@/lib/seo";
 import { getPublishedWork, toCard } from "@/lib/work";
 
+const title = "Work — Nataliia Soichuk";
+const description = "UX/UI case studies by Nataliia Soichuk: the problem, the design process and the result.";
+
 export const metadata: Metadata = {
-  title: "Work — Nataliia Soichuk",
-  description: "UX/UI case studies by Nataliia Soichuk: the problem, the design process and the result.",
+  title,
+  description,
+  openGraph: { type: "website", siteName: "Nataliia Soichuk", title, description, images: [defaultShareImage] },
 };
 
 export default async function WorkPage() {

@@ -2,17 +2,27 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { fontVariables } from "../fonts";
 import "../globals.css";
+import { defaultShareImage } from "@/lib/seo";
 
-// Address of the site, so that share pictures get a full link. Vercel fills the variable in.
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+// Address of the live site, so that share pictures get a full link.
+const siteUrl = "https://portfolio-demo-git-main-nataliia7.vercel.app";
+
+const homeTitle = "Nataliia Soichuk — UX/UI Designer Portfolio";
+const homeDescription =
+  "Portfolio of Nataliia Soichuk, junior UX/UI designer. Three study projects and the thinking behind them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Nataliia Soichuk — UX/UI Designer Portfolio",
-  description:
-    "Portfolio of Nataliia Soichuk, junior UX/UI designer. Three study projects and the thinking behind them.",
+  title: homeTitle,
+  description: homeDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Nataliia Soichuk",
+    title: homeTitle,
+    description: homeDescription,
+    images: [defaultShareImage],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

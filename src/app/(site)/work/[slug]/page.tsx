@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CaseBody } from "@/components/case/CaseBody";
 import { WorkGrid } from "@/components/work/WorkGrid";
+import { defaultShareImage } from "@/lib/seo";
 import { getPublishedSummary, getPublishedWork, toCard } from "@/lib/work";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,14 +19,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = await getPublishedSummary(slug);
   if (!item) return {};
-  const share = item.shareImage ?? item.cover;
+  const share = item.shareImage;
   return {
-    title: `${item.name} — Nataliia Soichuk`,
+    title: item.name,
     description: item.summary,
     openGraph: {
+      type: "article",
+      siteName: "Nataliia Soichuk",
       title: item.name,
       description: item.summary,
-      images: share ? [{ url: share.src, width: share.width, height: share.height, alt: item.coverAlt }] : undefined,
+      // The OG picture from the admin; the shared one when the case has none.
+      images: [share ? { url: share.src, width: share.width, height: share.height, alt: item.name } : defaultShareImage],
     },
   };
 }
