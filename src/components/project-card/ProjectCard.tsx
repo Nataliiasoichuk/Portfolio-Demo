@@ -7,13 +7,23 @@ export type ProjectCardProps = {
   /** Project name. */
   title: string;
   /** Short description of the kind of project, for example "Web platform · Study project". */
-  kind: string;
+  kind?: string;
+  /** Your role in the project, for example "UX/UI Designer". Shown with the year. */
+  role?: string;
+  /** Year of the project. */
+  year?: number | null;
+  /** Platform and industry marks, for example ["Mobile", "Fitness"]. */
+  tags?: string[];
+  /** Short text under the title. */
+  description?: string;
   /** Address of the case page. Without it, or with `disabled`, the card is not clickable. */
   href?: string;
   /** Cover picture. Without it a placeholder is shown. Import the file from `src/assets`. */
   cover?: StaticImageData;
   /** Alternative text of the cover. Leave empty if the title already says it. */
   coverAlt?: string;
+  /** Load the cover first. Use it for cards that are visible without scrolling. */
+  priority?: boolean;
   /** Case page is not ready yet: shows "Case coming soon" and no link. */
   disabled?: boolean;
   className?: string;
@@ -28,18 +38,27 @@ export function ProjectCard({
   index,
   title,
   kind,
+  role,
+  year,
+  tags = [],
+  description,
   href,
   cover,
   coverAlt = "",
+  priority = false,
   disabled = false,
   className = "",
 }: ProjectCardProps) {
   const isLink = Boolean(href) && !disabled;
+  const roleYear = [role, year].filter(Boolean).join(" · ");
+  // A cover with about the card proportion (5:6) fills the frame. A wider or narrower one is shown
+  // whole, so nothing is cut off and every card keeps the same frame.
+  const fillsFrame = cover ? Math.abs(cover.width / cover.height / (5 / 6) - 1) < 0.15 : true;
   const body = (
     <>
       <div className="relative flex aspect-cover w-full items-center justify-center overflow-hidden rounded-card bg-surface">
         {cover ? (
-          <Image src={cover} alt={coverAlt} fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
+          <Image src={cover} alt={coverAlt} fill priority={priority} sizes="(min-width: 1024px) 400px, 100vw" className={fillsFrame ? "object-cover" : "object-contain"} />
         ) : (
           <span className="font-body text-caption uppercase text-ink">Project cover · mockup</span>
         )}
@@ -48,7 +67,18 @@ export function ProjectCard({
         <span className="font-display text-card-title text-accent">{index}</span>
         <div className="flex flex-1 flex-col gap-2">
           <span className={`font-display text-card-title text-ink ${isLink ? "group-hover:underline" : ""}`}>{title}</span>
-          <span className="font-body text-body text-ink-muted">{kind}</span>
+          {kind ? <span className="font-body text-body text-ink-muted">{kind}</span> : null}
+          {roleYear ? <span className="font-body text-body text-ink-muted">{roleYear}</span> : null}
+          {tags.length > 0 ? (
+            <ul className="flex flex-wrap gap-2" aria-label="Tags">
+              {tags.map((tag) => (
+                <li key={tag} className="rounded-control bg-surface px-3 py-2 font-body text-caption text-ink">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {description ? <span className="font-body text-body text-ink-muted">{description}</span> : null}
           <span className={`font-body text-button ${isLink ? "text-accent" : "text-ink-muted"}`}>
             {isLink ? "View case →" : "Case coming soon"}
           </span>

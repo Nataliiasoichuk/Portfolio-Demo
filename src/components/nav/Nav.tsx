@@ -77,11 +77,13 @@ export function Nav({ items, actionLabel, actionHref, defaultOpen = false, class
           </li>
         ))}
       </ul>
-      <span aria-hidden className="hidden h-4 w-px bg-line lg:block" />
       {actionLabel && actionHref ? (
-        <Button variant="outline" size="sm" href={actionHref}>
-          {actionLabel}
-        </Button>
+        <>
+          <span aria-hidden className="hidden h-4 w-px bg-line lg:block" />
+          <Button variant="outline" size="sm" href={actionHref}>
+            {actionLabel}
+          </Button>
+        </>
       ) : null}
       <button
         type="button"

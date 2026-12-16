@@ -186,10 +186,10 @@
   .brand__text { gap: 1px; }
   .brand__name { font-size: 14px; }
   .brand__role { font-size: 12px; }
-  /* "About Me" is longer than "About": a slightly smaller menu keeps a clear gap after the name */
-  .nav { gap: 12px; }
-  .nav__link { font-size: 14px; }
-  .btn-resume { padding: 8px 12px; font-size: 13px; }
+  /* Work and About Me are two links now: a smaller menu keeps both on one line next to the name */
+  .nav { gap: 8px; }
+  .nav__link { font-size: 13px; white-space: nowrap; }
+  .btn-resume { padding: 8px 10px; font-size: 13px; white-space: nowrap; }
   .btn-resume__full { display: none; }
   .btn-resume__short { display: inline; }
   .nav__divider { display: none; }

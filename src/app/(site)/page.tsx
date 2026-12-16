@@ -5,13 +5,16 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { Footer } from "@/components/sections/Footer";
 import { HowIThinkSection } from "@/components/sections/HowIThinkSection";
+import { getPublishedWork, toCard } from "@/lib/work";
 
-export default function Home() {
+export default async function Home() {
+  // The three first published cases, sorted by their Order field.
+  const work = (await getPublishedWork()).slice(0, 3).map(toCard);
   return (
     <>
       <main>
         <Hero />
-        <ProjectsSection />
+        <ProjectsSection projects={work.length > 0 ? work : undefined} />
         <HowIThinkSection />
         <ExperienceSection />
         <AboutSection />

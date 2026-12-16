@@ -2,6 +2,7 @@
 
 import { useLayoutEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import leafStrip from "./assets/leaf-strip.jpg";
 import portrait from "./assets/portrait.jpg";
 import dot from "./assets/dot.svg";
@@ -16,7 +17,10 @@ const contacts = [
 
 // Projects, How I think and Contact are the buttons under the headline, so the menu
 // keeps only what has no button.
-const navLinks = [{ label: "About Me", href: "#about" }];
+const navLinks = [
+  { label: "Work", href: "/work" },
+  { label: "About Me", href: "#about" },
+];
 
 // The first screen is laid out on three fixed artboards from Figma
 // (desktop 1440, tablet 768, phone 390) and scaled to the window width.
@@ -61,9 +65,9 @@ export default function Hero() {
         </div>
         <nav className="nav" aria-label="Main">
           {navLinks.map((l) => (
-            <a key={l.href} className="nav__link" href={l.href}>
+            <Link key={l.href} className="nav__link" href={l.href}>
               {l.label}
-            </a>
+            </Link>
           ))}
           <span className="nav__divider" aria-hidden />
           <a className="btn-resume" href="#">

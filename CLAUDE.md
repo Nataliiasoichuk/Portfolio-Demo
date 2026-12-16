@@ -38,9 +38,12 @@
 Кожен компонент лежить у своїй теці `src/components/<назва>/`, поруч історія `<Компонент>.stories.tsx` (одна історія з Controls і сторінкою docs).
 
 - `Button` (`src/components/button`): варіанти `primary`, `secondary`, `outline`, розміри `md`, `sm`, стрілка, `disabled`; з `href` стає посиланням.
-- `ProjectCard` (`src/components/project-card`): картка проєкту з обкладинкою (або заглушкою), номером, назвою, типом і посиланням на кейс; `disabled`, коли сторінки кейсу ще немає.
-- `ProjectsSection` (`src/components/projects`): блок «Три проєкти» на головній, три `ProjectCard`.
-- `Nav` (`src/components/nav`): головна навігація; посилання в рядок на широких екранах (від 1024 px), бургер-меню на вузьких; активний пункт, вимкнений пункт із приміткою, контурна кнопка дії (Resume); Escape закриває меню. Поки не підключена до сторінки: меню hero ще на власному `hero.css`.
+- `ProjectCard` (`src/components/project-card`): картка проєкту з обкладинкою (або заглушкою), номером, назвою, типом або роллю з роком, тегами, коротким описом і посиланням на кейс; `disabled`, коли сторінки кейсу ще немає. Обкладинка з пропорцією, близькою до 5:6, заповнює рамку, інша показується цілою (`object-contain`), нічого не обрізається.
+- `ProjectsSection` (`src/components/projects`): блок «Projects» на головній: до трьох `ProjectCard` і кнопка «All work». Картки приходять пропом `projects` зі сторінки (опубліковані кейси з Keystatic); без пропа показує три вимкнені заглушки (для Storybook).
+- `WorkGrid` (`src/components/work`): сітка карток (1 / 2 / 3 колонки), для списку /work, блоку «Other work» і головної.
+- `SiteHeader` (`src/components/site-header`): шапка внутрішніх сторінок: логотип NS. і `Nav` (Work, About Me, Contact).
+- `CaseBody` (`src/components/case`): текст кейсу з Keystatic (Markdoc → React зі стилями з токенів); картинки з реальними width і height з файлу. Серверний компонент з файлами, тому історії в Storybook немає.
+- `Nav` (`src/components/nav`): головна навігація; посилання в рядок на широких екранах (від 1024 px), бургер-меню на вузьких; активний пункт, вимкнений пункт із приміткою, контурна кнопка дії (Resume); Escape закриває меню. Підключена через `SiteHeader` на внутрішніх сторінках; на головній меню Hero ще на власному `hero.css` (у ньому теж є посилання Work).
 - `TextField` (`src/components/text-field`): однорядкове поле з підписом, підказкою і помилкою; межа `ink-muted`, фон `canvas`; помилка завжди з іконкою й текстом; вимкнене поле завжди з видимою причиною. Використовується у формі Contact.
 - `TextArea` (`src/components/text-area`): багаторядкове поле, як `TextField`, для повідомлення.
 - `ContactForm` (`src/components/contact-form`): форма заявки (Name, Email, Message до 1000 символів); стани: помилка в полі, надсилання, збій, «надіслано». Надсилає через `src/lib/sendMessage.ts` → `src/app/api/contact/route.ts` (Resend, ключ `RESEND_API_KEY` у Vercel і `.env.local`).
@@ -53,6 +56,7 @@
 - Кейси: `content/work/<slug>.mdoc` (текст кейсу в `content`, решта полів у YAML зверху).
 - Картинки кейсів: `public/images/work/<slug>/` (теку зі slug Keystatic додає сам).
 - Slug вписується вручну: лише `a-z`, цифри й дефіс.
+- Сторінки сайту з Keystatic: `/work` (список) і `/work/[slug]` (кейс), файли в `src/app/(site)/work/`; дані читає `src/lib/work.ts` (`getPublishedWork`, `getPublishedSummary`, `readCaseText`). Показуються лише кейси з `draft: false`, порядок за полем `order`. Чернетки не потрапляють у список, у `generateStaticParams` і не відкриваються за прямою адресою (сторінка «Page not found» з `noindex`; статус відповіді 200, бо Cache Components стартує потік до перевірки). Дані й текст кейсів кешуються (`use cache`, `cacheLife("minutes")`): зміни з адмінки видно на сайті не одразу, до хвилини.
 - Два кореневі layout через route groups: сайт — `src/app/(site)/layout.tsx` (сторінка `src/app/(site)/page.tsx`), адмінка — `src/app/(admin)/layout.tsx` (на весь екран, без шапки, футера й фону сайту; `await connection()` у `<Suspense>`). Адреси сторінок не змінюються. Спільні `globals.css` і `fonts.ts` лишаються в `src/app/`.
 
 ## Правила

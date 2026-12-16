@@ -1,17 +1,24 @@
+import { Button } from "../button/Button";
 import { ProjectCard, type ProjectCardProps } from "../project-card/ProjectCard";
 
-// The case pages are not built yet, so every card is disabled for now.
-// When a page exists, add its `href` and drop `disabled`.
-const projects: ProjectCardProps[] = [
+// Shown when no cases are passed in (for example in Storybook): the cases are not built yet,
+// so every card is disabled.
+const placeholders: ProjectCardProps[] = [
   { index: "01", title: "Group Fitness booking", kind: "Web platform · Study project", disabled: true },
   { index: "02", title: "Personalised menu app", kind: "Mobile app · Study project", disabled: true },
   { index: "03", title: "Barbershop redesign", kind: "Website redesign · Study project", disabled: true },
 ];
 
+export type ProjectsSectionProps = {
+  /** Published cases for the cards, in order. Without them three disabled placeholders are shown. */
+  projects?: ProjectCardProps[];
+};
+
 /**
- * "Projects" block of the home page: header and three project cards.
+ * "Projects" block of the home page: header, project cards and a link to all work.
+ * The page gives it the published cases from Keystatic.
  */
-export function ProjectsSection() {
+export function ProjectsSection({ projects = placeholders }: ProjectsSectionProps) {
   return (
     <section id="projects" className="px-6 py-section">
       <div className="mx-auto max-w-page">
@@ -21,7 +28,7 @@ export function ProjectsSection() {
             <h2 className="font-display text-title text-ink">Projects</h2>
           </div>
           <p className="font-body text-body text-ink-muted">
-            Three study projects. Each case shows the problem, my design process, and the result.
+            Study projects. Each case shows the problem, my design process, and the result.
           </p>
         </header>
         {/* No sideways scrolling: one card per row on phones, two from 640px, three from 1024px. */}
@@ -29,6 +36,11 @@ export function ProjectsSection() {
           {projects.map((project, i) => (
             <ProjectCard key={project.index} {...project} className={i === 1 ? "lg:mt-offset" : ""} />
           ))}
+        </div>
+        <div className="mt-block">
+          <Button href="/work" variant="secondary" arrow>
+            All work
+          </Button>
         </div>
       </div>
     </section>
