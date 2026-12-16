@@ -1,0 +1,119 @@
+---
+name: FitGroupBooking — Group fitness booking
+role: UX/UI Designer
+year: 2025
+order: 2
+tags:
+  - Responsive web
+  - Fitness
+summary: A responsive platform for discovering, comparing and booking fitness classes nearby. Users filter by location, type, time, price and rating, compare options and book in a few steps.
+cover: cover.webp
+coverAlt: FitGroupBooking cover with the logo, the line “Find your workout. Book your class.” and the platform on a laptop and a phone.
+draft: false
+shareImage: share.jpg
+---
+FitGroupBooking is a responsive platform for discovering, comparing and booking fitness classes nearby. It is a study project at GoIT: I worked on it as a UX/UI designer for 8 weeks, in Figma and FigJam.
+
+![FitGroupBooking hero: the logo, the line “Find your workout. Book your class.” and the platform on a laptop and a phone.](/images/work/fitgroupbooking/hero.webp)
+
+## Overview
+
+### Problem
+
+People who move to a smaller city struggle to find group workouts that fit their schedule. Classes are scattered across studio websites and Instagram, comparing them takes time and booking often means calls or long forms.
+
+### Solution
+
+FitGroupBooking brings classes from local gyms into one responsive platform. Users can filter by location, type, time, price and rating, compare options side by side, then book and pay in a few steps.
+
+### Key features
+
+1. Search and filters by location, type, time, price and rating
+2. Class details with schedule, trainer and spots left
+3. Multi-class checkout with Apple Pay, Google Pay or card
+4. Personal account: bookings, reminders, saved classes
+5. Responsive layouts for desktop, tablet and mobile
+
+## Research
+
+I analysed three London studio platforms to understand who they serve, how they help people book and which visual patterns build trust: Reformer Collective, 1Rebel and Psycle London.
+
+![Cards for Reformer Collective, 1Rebel and Psycle London, each with the audience, what works and what to watch out for.](/images/work/fitgroupbooking/competitors.webp)
+
+### Insights for FitGroupBooking
+
+- Make the main call to action, “Book a class”, visible on every card.
+- Show rating, distance and spots left right in search results.
+- Keep booking to 2–3 steps with instant online payment.
+- Offer flexible, single-class booking without long commitments.
+- Use calm, friendly visuals that work for beginners.
+
+## User persona
+
+Andrew is a tech specialist who recently moved from London to Chichester. He cycles to work and looks after his health. In London he had plenty of group classes to choose from; now he wants the same variety in a smaller city, without losing quality or convenience. He wants to find and book a workout in a few clicks, without extra steps.
+
+![Persona card for Andrew Carpenter with his quote, pain points, expectations and three jobs to be done.](/images/work/fitgroupbooking/persona.webp)
+
+## User flow
+
+The flow covers new and returning users, intro offers, waiting lists when a slot is full and recovery when a payment fails. The core path has six steps: search and filter, class details, choose a session, review classes, pay, and a confirmation with a receipt and a calendar entry.
+
+![User flow diagram and the core booking path from search to a confirmed booking, with the payment failed branch.](/images/work/fitgroupbooking/user-flow.webp)
+
+## Wireframes
+
+I started with low-fidelity wireframes to test the search layout, the class page and the multi-step checkout before adding colour and imagery.
+
+![Four desktop wireframes: class search, class page, account and checkout progress.](/images/work/fitgroupbooking/wireframes.webp)
+
+## Design system
+
+I unified typography to Manrope, with Quantico for the logo, turned colours, spacing and radii into Figma variables and rebuilt key UI parts as components with variants.
+
+![Design system v1.0: colour palette, brand gradient and typography styles.](/images/work/fitgroupbooking/design-system.webp)
+
+## Final design
+
+### Find a class and book a spot
+
+Filters by location, workout type, time, price and rating sit on the left. Each card shows the key decision data: rating, distance, spots left, time and price.
+
+![Desktop class list with filters and the class details page.](/images/work/fitgroupbooking/desktop-find.webp)
+
+### Book several classes in one checkout
+
+A 4-step progress bar keeps users oriented: review the selected classes, choose Apple Pay, Google Pay or card, and get an instant confirmation.
+
+![Checkout screens: review selected classes, card details and payment confirmed.](/images/work/fitgroupbooking/desktop-checkout.webp)
+
+### Manage bookings and recover from errors
+
+The account shows upcoming classes with quick actions, reminders and payment methods. Login and a friendly 404 page keep users moving.
+
+![My account with upcoming classes, the login page and a 404 page.](/images/work/fitgroupbooking/desktop-account.webp)
+
+### Recovering from a failed payment
+
+Instead of a dead end, the user sees why the payment failed and that no money was taken. The classes are held for 10 minutes, with a clear way to try again or switch method.
+
+![The failed payment screen on desktop and on mobile with the options to try again or use another method.](/images/work/fitgroupbooking/payment-failed.webp)
+
+## Responsive design
+
+On smaller screens filters move into a sheet, cards stack vertically and the main actions stay within thumb reach, with a bottom navigation bar on mobile.
+
+![Tablet class list and mobile screens: class list, class details, checkout and confirmed.](/images/work/fitgroupbooking/responsive.webp)
+
+One product on every device: browse on a laptop or tablet, then book and pay on your phone.
+
+![The platform on a tablet, a laptop and a phone.](/images/work/fitgroupbooking/devices.webp)
+
+## What I learned
+
+- **Research sets priorities.** Comparing three London studios and mapping features on an impact and effort matrix helped me focus on fast search and a short booking flow.
+- **Edge cases are part of the flow.** Designing a failed-payment recovery and a friendly 404 page made the experience feel reliable, not just pretty.
+- **Systems save time.** Moving to one font, colour variables and components made the desktop, tablet and mobile versions consistent and faster to build.
+
+### Next steps
+
+Usability testing with new members, an admin view for studios and a map-based search.
