@@ -5,11 +5,13 @@ import { collection, config, fields } from "@keystatic/core";
 // - on this computer: local files in the project (default);
 // - on this computer in GitHub mode, only to create the GitHub App from the local admin:
 //   start the dev server once with NEXT_PUBLIC_KEYSTATIC_GITHUB=1.
+export const githubRepo = { owner: "Nataliiasoichuk", name: "Portfolio-Demo" } as const;
+
 const useGitHub = process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
 export default config({
   storage: useGitHub
-    ? { kind: "github", repo: { owner: "Nataliiasoichuk", name: "Portfolio-Demo" } }
+    ? { kind: "github", repo: githubRepo }
     : { kind: "local" },
   ui: { brand: { name: "Portfolio" } },
   collections: {
@@ -19,6 +21,8 @@ export default config({
       slugField: "slug",
       format: { contentField: "content" },
       entryLayout: "content",
+      // "Preview" button in the admin: opens the case on the site, drafts included.
+      previewUrl: "/api/preview/start?to=/work/{slug}",
       columns: ["order", "draft"],
       schema: {
         name: fields.text({

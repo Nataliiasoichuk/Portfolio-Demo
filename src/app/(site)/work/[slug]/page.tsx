@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { CaseBody } from "@/components/case/CaseBody";
+import { CaseBody, PreviewCaseBody } from "@/components/case/CaseBody";
+import { PreviewBar } from "@/components/preview/PreviewBar";
 import { WorkGrid } from "@/components/work/WorkGrid";
+import { getPreview } from "@/lib/preview";
 import { defaultShareImage } from "@/lib/seo";
-import { getPublishedSummary, getPublishedWork, toCard } from "@/lib/work";
+import { getPreviewCase, getPublishedSummary, getPublishedWork, toCard } from "@/lib/work";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -51,7 +53,11 @@ export default function CasePage({ params }: Props) {
 
 async function Case({ params }: Props) {
   const { slug } = await params;
-  const summary = await getPublishedSummary(slug);
+  // Preview mode (from the Keystatic admin) shows the newest saved version, a draft too.
+  // Everyone else gets the published case, and a draft looks like a missing page.
+  const preview = await getPreview();
+  const previewCase = preview ? await getPreviewCase(slug, preview) : null;
+  const summary = previewCase ? previewCase.summary : await getPublishedSummary(slug);
   // A missing case and a draft look the same from outside: the "not found" page.
   if (!summary) notFound();
 
@@ -64,6 +70,7 @@ async function Case({ params }: Props) {
 
   return (
     <>
+      {previewCase ? <PreviewBar draft={previewCase.draft} exitTo={`/work/${slug}`} /> : null}
       <article className="px-6 pb-section pt-8">
         <div className="mx-auto max-w-page">
           <Link
@@ -102,7 +109,11 @@ async function Case({ params }: Props) {
             </dl>
           </header>
           <div className="mt-block">
-            <CaseBody slug={slug} />
+            {preview && previewCase?.node ? (
+              <PreviewCaseBody node={previewCase.node} preview={preview} />
+            ) : (
+              <CaseBody slug={slug} />
+            )}
           </div>
         </div>
       </article>

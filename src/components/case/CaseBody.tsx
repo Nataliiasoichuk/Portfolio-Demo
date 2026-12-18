@@ -3,7 +3,8 @@ import Markdoc, { type Config, type Node } from "@markdoc/markdoc";
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { readCaseText, readImage } from "@/lib/work";
+import type { Preview } from "@/lib/preview";
+import { readCaseText, readImage, readPreviewImage, type WorkImage } from "@/lib/work";
 
 // Text blocks take two thirds of the page width on wide screens, pictures take all of it.
 const text = "lg:col-span-2";
@@ -60,6 +61,8 @@ function CaseImage({ src, alt = "", width, height, priority = false }: CaseImage
           width={width}
           height={height}
           priority={priority}
+          // A picture from the preview route has a query in its address, so it is not optimized.
+          unoptimized={src.startsWith("/api/preview/")}
           sizes="(min-width: 1296px) 1248px, calc(100vw - 48px)"
           className="h-auto w-full rounded-card"
         />
@@ -108,14 +111,15 @@ const config: Config = {
 
 const components = { Doc, Heading, Paragraph, List, Quote, Link, CaseImage };
 
-/** Finds every picture in the text and adds its real size, read from the file. */
-async function addImageSizes(root: Node) {
+/** Finds every picture in the text and adds its real size and address from `resolve`. */
+async function addImageSizes(root: Node, resolve: (src: string) => Promise<WorkImage | null>) {
   const images = [...root.walk()].filter((n) => n.type === "image");
   if (images[0]) images[0].attributes.priority = true; // the first picture is on the first screen
   await Promise.all(
     images.map(async (node) => {
-      const file = await readImage(String(node.attributes.src ?? ""));
+      const file = await resolve(String(node.attributes.src ?? ""));
       if (file) {
+        node.attributes.src = file.src;
         node.attributes.width = file.width;
         node.attributes.height = file.height;
       }
@@ -123,15 +127,25 @@ async function addImageSizes(root: Node) {
   );
 }
 
+async function render(node: Node, resolve: (src: string) => Promise<WorkImage | null>) {
+  await addImageSizes(node, resolve);
+  const tree = Markdoc.transform(node, config);
+  return <>{Markdoc.renderers.react(tree, React, { components })}</>;
+}
+
 /**
  * Text of a case from the Keystatic editor. Text and pictures keep the order they have in the editor.
+ * Only a published case, from the site's cache.
  */
 export async function CaseBody({ slug }: { slug: string }) {
   "use cache";
   cacheLife("minutes");
   const node = await readCaseText(slug);
   if (!node) return null;
-  await addImageSizes(node);
-  const tree = Markdoc.transform(node, config);
-  return <>{Markdoc.renderers.react(tree, React, { components })}</>;
+  return render(node, readImage);
+}
+
+/** The same text for preview mode: the newest saved version, not cached. */
+export async function PreviewCaseBody({ node, preview }: { node: Node; preview: Preview }) {
+  return render(node, (src) => readPreviewImage(src, preview));
 }
