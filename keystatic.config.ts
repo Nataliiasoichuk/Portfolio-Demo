@@ -1,9 +1,16 @@
 import { collection, config, fields } from "@keystatic/core";
 
-// Local mode for now: entries are saved as files in this project.
-// GitHub storage will be connected later.
+// Where the cases are saved:
+// - on the live site (production build): GitHub, straight into main, no extra branches;
+// - on this computer: local files in the project (default);
+// - on this computer in GitHub mode, only to create the GitHub App from the local admin:
+//   start the dev server once with NEXT_PUBLIC_KEYSTATIC_GITHUB=1.
+const useGitHub = process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: { owner: "Nataliiasoichuk", name: "Portfolio-Demo" } }
+    : { kind: "local" },
   ui: { brand: { name: "Portfolio" } },
   collections: {
     work: collection({

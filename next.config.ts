@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Keystatic's GitHub setup opens the local admin on 127.0.0.1, not on localhost.
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   // The case files are read from disk when a cached page is refreshed on Vercel, so they must
