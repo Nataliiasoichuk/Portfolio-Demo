@@ -16,13 +16,14 @@ export default config({
       schema: {
         name: fields.text({
           label: "Name",
-          description: "The title of the case. Shown on the project card and at the top of the case page.",
+          description:
+            "The title of the case. Shown on the project card and at the top of the page. Example: Me&Meal — Personalized meal planning",
           validation: { isRequired: true },
         }),
         slug: fields.text({
-          label: "Slug (page address)",
+          label: "Page address (slug)",
           description:
-            "The last part of the page address, for example personalized-meal-planning-app gives /work/personalized-meal-planning-app. Use only small Latin letters, numbers and hyphens. No spaces. Choose it once and do not change it later.",
+            "The last part of the page address. Small Latin letters, numbers and hyphens only, no spaces. Example: personalized-meal-planning-app gives /work/personalized-meal-planning-app. Choose it once and do not change it later.",
           validation: {
             isRequired: true,
             pattern: {
@@ -32,55 +33,59 @@ export default config({
           },
         }),
         role: fields.text({
-          label: "Role",
-          description: "What exactly you did in this project, for example Product designer.",
+          label: "Your role",
+          description: "What you did in this project. Example: UX/UI Designer",
         }),
         year: fields.integer({
           label: "Year",
-          description: "The year the project was done, for example 2026.",
-        }),
-        order: fields.integer({
-          label: "Order",
-          description:
-            "Position of the case in the list of works. 1 goes first. Give every case its own number, no repeats.",
-          validation: { isRequired: true },
+          description: "Four digits. Example: 2026",
         }),
         tags: fields.array(fields.text({ label: "Tag" }), {
           label: "Tags",
-          description: "Platform and industry, for example Mobile or E-commerce. These are shown on the card. Add one tag at a time.",
+          description:
+            "Platform and industry, one tag at a time, 2–3 tags in total. Shown on the card. Example: Mobile, E-commerce",
           itemLabel: (props) => props.value,
         }),
         summary: fields.text({
           label: "Short description",
-          description: "Text for the project card. Search engines also show it under the page title.",
+          description:
+            "One or two sentences for the project card. Search engines and messengers show it under the title. Example: A personalized menu that respects allergies and diet, with a shopping list.",
           multiline: true,
         }),
         cover: fields.image({
           label: "Cover image",
-          description: "The picture on the project card.",
+          description:
+            "The picture on the project card. WebP, proportion 5:6 (example size 1616×1939). A wide picture needs extra background above and below it, otherwise it will be cut.",
           directory: "public/images/work",
           publicPath: "/images/work/",
         }),
         coverAlt: fields.text({
           label: "Cover image description (alt)",
           description:
-            "Describe what is in the picture in one short phrase. It is read aloud for people who cannot see the image and shown if the image does not load.",
-        }),
-        draft: fields.checkbox({
-          label: "Draft",
-          description: "Switch on to keep this case hidden from the site. Switch off to show it.",
-          defaultValue: false,
+            "One short phrase about what is in the picture. Read aloud for people who cannot see it. Example: Two phone screens of the Me&Meal app on a green background",
         }),
         shareImage: fields.image({
           label: "Share image (OG)",
-          description: "The picture people see when you share the link in a messenger or social network.",
+          description:
+            "The picture shown when the link is shared in a messenger or social network. JPG or PNG, 1200×630. If empty, the shared site picture is used.",
           directory: "public/images/work",
           publicPath: "/images/work/",
+        }),
+        order: fields.integer({
+          label: "Order",
+          description:
+            "Position in the list of works. 1 goes first. Every case has its own number. Example: 1",
+          validation: { isRequired: true },
+        }),
+        draft: fields.checkbox({
+          label: "Draft",
+          description: "On: hidden from the site. Off: published.",
+          defaultValue: false,
         }),
         content: fields.markdoc({
           label: "Case text",
           description:
-            "The main content of the case page. Write the task, process, decision and result. You can add headings, lists and pictures between paragraphs.",
+            "The main text of the case page. Headings, lists and pictures go in the order you write them. Pictures inside the text: WebP. Example structure: Problem, Process, Solution, Result.",
           options: {
             image: {
               directory: "public/images/work",
