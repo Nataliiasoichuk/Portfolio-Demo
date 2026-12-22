@@ -11,6 +11,9 @@ const DEW_BY_SCREEN: { query: string; opts: DewOptions }[] = [
   { query: "(max-width: 1023px)", opts: { impactAt: 0.7, fall: 60, dropScale: 1.35 } },
 ];
 
+// The drop waits for the first screen to appear (PageIntro): drawing both at once stutters.
+const AFTER_INTRO_MS = 1200;
+
 const dewOptions = () => DEW_BY_SCREEN.find((s) => window.matchMedia(s.query).matches)?.opts ?? DESKTOP_DEW;
 
 /**
@@ -30,12 +33,17 @@ export default function DewAnimation() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let stop: (() => void) | undefined;
     let cancelled = false;
+    let timer = 0;
     // Start once the fonts are in, so the headline does not jump while the drop falls.
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-      if (!cancelled) stop = playMorningDew(glow, fx, leaf, dewOptions());
+      if (cancelled) return;
+      timer = window.setTimeout(() => {
+        stop = playMorningDew(glow, fx, leaf, dewOptions());
+      }, AFTER_INTRO_MS);
     });
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
       stop?.();
     };
   }, [leaf]);
