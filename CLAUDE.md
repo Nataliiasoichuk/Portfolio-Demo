@@ -9,6 +9,7 @@
 - Tailwind CSS
 - Хостинг: Vercel
 - CMS: Keystatic (поки локальний режим, GitHub підключимо пізніше)
+- Анімації: GSAP (`gsap`, `@gsap/react`, ScrollTrigger), див. «Анімації»
 
 ## Робота з Git
 
@@ -49,6 +50,16 @@
 - `ContactForm` (`src/components/contact-form`): форма заявки (Name, Email, Message до 1000 символів); стани: помилка в полі, надсилання, збій, «надіслано». Надсилає через `src/lib/sendMessage.ts` → `src/app/api/contact/route.ts` (Resend, ключ `RESEND_API_KEY` у Vercel і `.env.local`).
 - `Hero` (`src/components/hero`): перший екран; координати на трьох макетах (1440 / 768 / 390) — у власному `hero.css`, кольори лише з токенів (відтінки через `color-mix`). Посилання шапки й контактів не нижчі за 34 px, щоб на 1024 (масштаб 71 %) лишалися ≥ 24 px.
 - Секції головної (`src/components/sections`): `HowIThinkSection`, `ExperienceSection` (What I bring), `AboutSection`, `ContactSection`, `Footer`. Кожна з історією в Storybook (розділ Sections).
+
+## Анімації
+
+- Для анімацій на сайті використовуємо GSAP. Інших бібліотек анімацій не додаємо. Скіли GSAP: `.claude/skills/gsap-*`.
+- Підключення лише через `src/lib/gsap.ts` (там зареєстровані `useGSAP` і `ScrollTrigger`): `import { gsap, useGSAP } from "@/lib/gsap"`.
+- Код анімації живе в клієнтському компоненті (`"use client"`) у своїй теці `src/components/<назва>/`, з історією. Сторінки й секції лишаються серверними та лише обгортають вміст таким компонентом.
+- Пишемо через `useGSAP` зі `scope` на ref, щоб анімації прибиралися самі.
+- Поважаємо `prefers-reduced-motion`: без руху (`gsap.matchMedia()`), вміст одразу видно.
+- Анімуємо `transform` і `opacity`, не розміри й відступи. Без JavaScript вміст має лишатися видимим (не ховаємо його в CSS).
+- Виняток: анімація листка на першому екрані (`src/components/hero/DewAnimation.tsx`) написана без GSAP, не переписуємо без прохання.
 
 ## CMS і кейси
 
