@@ -117,6 +117,14 @@ body {
   }
 }
 
+/* The same wait for scroll animations (src/components/scroll-reveal). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal-root] [data-reveal]:not([data-reveal-ready]) {
+    visibility: hidden;
+    animation: intro-failsafe 0s 4s forwards;
+  }
+}
+
 @keyframes intro-failsafe {
   to {
     visibility: visible;

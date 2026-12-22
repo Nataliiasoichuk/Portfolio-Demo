@@ -25,23 +25,28 @@ export function HowIThinkSection() {
   return (
     <section id="how-i-think" className="scroll-mt-8 px-6 py-section">
       <div className="mx-auto max-w-page">
-        <header className="grid gap-6 border-b border-line pb-block lg:grid-cols-3 lg:items-end">
+        <header className="grid gap-6 lg:grid-cols-3 lg:items-end">
           <div className="flex flex-col gap-4 lg:col-span-2">
-            <p className="font-body text-label uppercase text-accent">02 — Process</p>
-            <h2 className="font-display text-title text-ink">How I think</h2>
+            <p data-reveal="item" className="font-body text-label uppercase text-accent">02 — Process</p>
+            <h2 data-reveal="title" className="font-display text-title text-ink">How I think</h2>
           </div>
-          <p className="font-body text-body text-ink-muted">Four steps I follow in every project.</p>
+          <p data-reveal="item" className="font-body text-body text-ink-muted">Four steps I follow in every project.</p>
         </header>
+        <Line className="mt-block" />
         <ol className="mt-block grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {steps.map((step, i) => (
-            <li key={step.title} className="flex flex-col gap-4 border-t border-line pt-6">
-              <span className="font-display text-card-title text-accent">0{i + 1}.</span>
-              <h3 className="font-display text-card-title text-ink">{step.title}</h3>
-              <p className="font-body text-body text-ink-muted">{step.text}</p>
+            <li key={step.title} className="flex flex-col gap-6">
+              <Line />
+              <div data-reveal="item" className="flex flex-col gap-4">
+                <span className="font-display text-card-title text-accent">0{i + 1}.</span>
+                <h3 className="font-display text-card-title text-ink">{step.title}</h3>
+                <p className="font-body text-body text-ink-muted">{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>
       </div>
     </section>
   );
-}
+}import { Line } from "../line/Line";
+

@@ -54,7 +54,8 @@ export function ProjectCard({
   const body = (
     <>
       <div
-        data-intro={priority ? "photo" : undefined}
+        data-reveal="photo"
+        data-parallax=""
         className="relative flex aspect-cover w-full items-center justify-center overflow-hidden rounded-card bg-surface">
         {cover ? (
           <Image src={cover} alt={coverAlt} fill priority={priority} sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
@@ -88,11 +89,11 @@ export function ProjectCard({
   const layout = `group flex flex-col gap-6 ${className}`;
 
   return isLink ? (
-    <Link href={href as string} className={`${layout} ${focus}`}>
+    <Link data-reveal="item" href={href as string} className={`${layout} ${focus}`}>
       {body}
     </Link>
   ) : (
-    <div aria-disabled="true" className={layout}>
+    <div data-reveal="item" aria-disabled="true" className={layout}>
       {body}
     </div>
   );

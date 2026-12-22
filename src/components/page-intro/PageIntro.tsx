@@ -13,8 +13,8 @@ const SCHEDULE: Record<IntroRole, { at: number; duration: number; spread: number
   logo: { at: 0, duration: 0.7, spread: 0 },
   title: { at: 0.1, duration: 0.8, spread: 0.3 },
   letters: { at: 0.1, duration: 1.2, spread: 1.2 },
-  text: { at: 0.35, duration: 0.9, spread: 0.1 },
-  photo: { at: 0.35, duration: 1, spread: 0.15 },
+  text: { at: 0.35, duration: 0.8, spread: 0.1 },
+  photo: { at: 0.35, duration: 0.8, spread: 0.15 },
   button: { at: 0.5, duration: 0.8, spread: 0.2 },
 };
 
@@ -79,18 +79,23 @@ export function usePageIntro(root: RefObject<HTMLElement | null>) {
         // swap nor the start-up work of the page lands in the middle of the movement.
         let cancelled = false;
         let frame = 0;
+        let started = false;
         const fonts = document.fonts?.ready ?? Promise.resolve();
         Promise.race([fonts, new Promise((done) => setTimeout(done, FONT_WAIT))]).then(() => {
           if (cancelled) return;
           frame = requestAnimationFrame(() => {
-            frame = requestAnimationFrame(() => timeline.play());
+            frame = requestAnimationFrame(() => {
+              started = true;
+              timeline.play();
+            });
           });
         });
 
         return () => {
           cancelled = true;
           cancelAnimationFrame(frame);
-          items.forEach((el) => el.removeAttribute("data-intro-done"));
+          // Once played it stays shown; before that it goes back to waiting.
+          if (!started) items.forEach((el) => el.removeAttribute("data-intro-done"));
         };
       });
     },

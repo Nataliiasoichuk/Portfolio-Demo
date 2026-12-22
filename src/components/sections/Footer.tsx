@@ -10,9 +10,10 @@ const links = [
 export function Footer() {
   return (
     <footer className="px-6 pb-8">
-      <ul className="mx-auto flex max-w-page flex-col gap-3 border-t border-line pt-8 sm:flex-row sm:justify-between">
+      <Line className="mx-auto max-w-page" />
+      <ul className="mx-auto flex max-w-page flex-col gap-3 pt-8 sm:flex-row sm:justify-between">
         {links.map((link) => (
-          <li key={link.href}>
+          <li key={link.href} data-reveal="item">
             <a
               href={link.href}
               {...(link.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
@@ -25,4 +26,5 @@ export function Footer() {
       </ul>
     </footer>
   );
-}
+}import { Line } from "../line/Line";
+

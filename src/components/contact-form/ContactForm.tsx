@@ -117,8 +117,8 @@ export function ContactForm({
   const sending = status === "sending";
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} className={`flex flex-col gap-6 ${className}`}>
-      <p className="font-body text-caption text-ink-muted">* Required fields</p>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <p data-reveal="item" className="font-body text-caption text-ink-muted">* Required fields</p>
+      <div data-reveal="item" className="grid gap-6 lg:grid-cols-2">
         <TextField label="Name" name="name" autoComplete="name" placeholder="Your name" required error={errors.name} />
         <TextField
           label="Email"
@@ -130,13 +130,15 @@ export function ContactForm({
           error={errors.email}
         />
       </div>
-      <TextArea
-        label="Message"
-        name="message"
-        placeholder="Tell me about the role or project"
-        required
-        error={errors.message}
-      />
+      <div data-reveal="item">
+        <TextArea
+          label="Message"
+          name="message"
+          placeholder="Tell me about the role or project"
+          required
+          error={errors.message}
+        />
+      </div>
       <div className="sr-only" aria-hidden>
         <label>
           Company
@@ -164,7 +166,7 @@ export function ContactForm({
           </span>
         </p>
       ) : null}
-      <div className="flex flex-col gap-3">
+      <div data-reveal="item" className="flex flex-col gap-3">
         <Button type="submit" arrow disabled={sending} className="w-full sm:w-auto sm:self-start">
           {sending ? "Sending…" : status === "failed" ? "Try again" : "Get in touch"}
         </Button>

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CaseBody, PreviewCaseBody } from "@/components/case/CaseBody";
+import { Line } from "@/components/line/Line";
+import { ScrollReveal } from "@/components/scroll-reveal/ScrollReveal";
 import { PageIntro } from "@/components/page-intro/PageIntro";
 import { PreviewBar } from "@/components/preview/PreviewBar";
 import { WorkGrid } from "@/components/work/WorkGrid";
@@ -73,6 +75,7 @@ async function Case({ params }: Props) {
     <>
       {previewCase ? <PreviewBar draft={previewCase.draft} exitTo={`/work/${slug}`} /> : null}
       {/* The key replays the intro and rebuilds the title when another case opens. */}
+      <ScrollReveal key={`reveal:${slug}:${summary.name}`}>
       <PageIntro key={`${slug}:${summary.name}`}>
         <article className="px-6 pb-section pt-8">
           <div className="mx-auto max-w-page">
@@ -83,7 +86,7 @@ async function Case({ params }: Props) {
             >
               ← All work
             </Link>
-            <header className="mt-block grid gap-6 border-b border-line pb-block lg:grid-cols-3">
+            <header className="mt-block grid gap-6 lg:grid-cols-3">
               <div className="flex flex-col gap-4 lg:col-span-2">
                 <p data-intro="text" className="font-body text-label uppercase text-accent">Case study</p>
                 <h1 data-intro="title" className="font-display text-lead text-ink lg:text-heading">{summary.name}</h1>
@@ -112,6 +115,7 @@ async function Case({ params }: Props) {
                 ) : null}
               </dl>
             </header>
+            <Line className="mt-block" />
             <div className="mt-block">
               {preview && previewCase?.node ? (
                 <PreviewCaseBody node={previewCase.node} preview={preview} />
@@ -122,15 +126,19 @@ async function Case({ params }: Props) {
           </div>
         </article>
       </PageIntro>
+      </ScrollReveal>
       {others.length > 0 ? (
-        <section aria-labelledby="other-work" className="px-6 pb-section">
-          <div className="mx-auto max-w-page border-t border-line pt-block">
-            <h2 id="other-work" className="font-display text-lead text-ink lg:text-heading">
-              Other work
-            </h2>
-            <WorkGrid items={others.map((w) => toCard(w, all.indexOf(w)))} className="mt-block" />
-          </div>
-        </section>
+        <ScrollReveal key={`others:${slug}`}>
+          <section aria-labelledby="other-work" className="px-6 pb-section">
+            <Line className="mx-auto max-w-page" />
+            <div className="mx-auto max-w-page pt-block">
+              <h2 id="other-work" data-reveal="title" className="font-display text-lead text-ink lg:text-heading">
+                Other work
+              </h2>
+              <WorkGrid items={others.map((w) => toCard(w, all.indexOf(w)))} className="mt-block" />
+            </div>
+          </section>
+        </ScrollReveal>
       ) : null}
     </>
   );

@@ -1,4 +1,5 @@
 import Hero from "@/components/hero/Hero";
+import { ScrollReveal } from "@/components/scroll-reveal/ScrollReveal";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -11,7 +12,7 @@ export default async function Home() {
   // The three first published cases, sorted by their Order field.
   const work = (await getPublishedWork()).slice(0, 3).map(toCard);
   return (
-    <>
+    <ScrollReveal>
       <main>
         <Hero />
         <ProjectsSection projects={work.length > 0 ? work : undefined} />
@@ -21,6 +22,6 @@ export default async function Home() {
         <ContactSection />
       </main>
       <Footer />
-    </>
+    </ScrollReveal>
   );
 }

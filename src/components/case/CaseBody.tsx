@@ -15,13 +15,13 @@ function Doc({ children }: { children?: ReactNode }) {
 
 function Heading({ level, children }: { level: number; children?: ReactNode }) {
   if (level <= 2) {
-    return <h2 className={`font-display text-lead text-ink lg:text-heading mt-block ${text}`}>{children}</h2>;
+    return <h2 data-reveal="title" className={`font-display text-lead text-ink lg:text-heading mt-block ${text}`}>{children}</h2>;
   }
-  return <h3 className={`font-display text-card-title text-ink mt-4 ${text}`}>{children}</h3>;
+  return <h3 data-reveal="title" className={`font-display text-card-title text-ink mt-4 ${text}`}>{children}</h3>;
 }
 
 function Paragraph({ children }: { children?: ReactNode }) {
-  return <p className={`font-body text-body text-ink ${text}`}>{children}</p>;
+  return <p data-reveal="item" className={`font-body text-body text-ink ${text}`}>{children}</p>;
 }
 
 function List({ ordered, children }: { ordered?: boolean; children?: ReactNode }) {
@@ -33,8 +33,12 @@ function List({ ordered, children }: { ordered?: boolean; children?: ReactNode }
   );
 }
 
+function Item({ children }: { children?: ReactNode }) {
+  return <li data-reveal="item">{children}</li>;
+}
+
 function Quote({ children }: { children?: ReactNode }) {
-  return <blockquote className={`border-l-2 border-accent pl-6 font-body text-body text-ink ${text}`}>{children}</blockquote>;
+  return <blockquote data-reveal="item" className={`border-l-2 border-accent pl-6 font-body text-body text-ink ${text}`}>{children}</blockquote>;
 }
 
 function Link({ href, children }: { href?: string; children?: ReactNode }) {
@@ -53,7 +57,11 @@ type CaseImageProps = { src: string; alt?: string; width?: number; height?: numb
 /** A picture of any proportion: width and height come from the file, so nothing jumps or stretches. */
 function CaseImage({ src, alt = "", width, height, priority = false }: CaseImageProps) {
   return (
-    <figure data-intro={priority ? "photo" : undefined} className="lg:col-span-3">
+    <figure
+      data-intro={priority ? "photo" : undefined}
+      data-reveal={priority ? undefined : "photo"}
+      data-parallax=""
+      className="lg:col-span-3">
       {width && height ? (
         <Image
           src={src}
@@ -98,6 +106,10 @@ const config: Config = {
       ...Markdoc.nodes.list,
       transform: (node, cfg) => new Markdoc.Tag("List", { ordered: Boolean(node.attributes.ordered) }, node.transformChildren(cfg)),
     },
+    item: {
+      ...Markdoc.nodes.item,
+      transform: (node, cfg) => new Markdoc.Tag("Item", {}, node.transformChildren(cfg)),
+    },
     blockquote: {
       ...Markdoc.nodes.blockquote,
       transform: (node, cfg) => new Markdoc.Tag("Quote", {}, node.transformChildren(cfg)),
@@ -109,7 +121,7 @@ const config: Config = {
   },
 };
 
-const components = { Doc, Heading, Paragraph, List, Quote, Link, CaseImage };
+const components = { Doc, Heading, Paragraph, List, Item, Quote, Link, CaseImage };
 
 /** Finds every picture in the text and adds its real size and address from `resolve`. */
 async function addImageSizes(root: Node, resolve: (src: string) => Promise<WorkImage | null>) {

@@ -60,6 +60,8 @@
 - Поважаємо `prefers-reduced-motion`: без руху (`gsap.matchMedia()`), вміст одразу видно.
 - Анімуємо `transform` і `opacity`, не розміри й відступи. Без JavaScript вміст має лишатися видимим (у CSS ховаємо лише під `@media (scripting: enabled)`).
 - Поява першого екрана: `PageIntro` / `usePageIntro` (`src/components/page-intro`), до 1,5 с (виняток: літери заголовка головної, до 2,5 с). Позначки `data-intro="logo|title|letters|text|button|photo"` (`title` по словах, `letters` по літерах справа, лише заголовок головної) всередині `data-intro-root`; до старту їх ховає CSS у `globals.css` (лише з JavaScript і без «Зменшити рух», запобіжник 4 с).
+- Поява при скролі: `ScrollReveal` / `useScrollReveal` (`src/components/scroll-reveal`). `data-reveal="title|item|line|photo"`, `data-parallax` для фото, усередині `data-reveal-root`. Кожна поява 500–800 мс і лише один раз. Кожен новий екран розмічаємо так, а не анімуємо секцію цілим блоком.
+- Розділювачі робимо компонентом `Line` (`src/components/line`), а не `border-t` / `border-b`, щоб вони малювались.
 - Фото розкривається через `clip-path` (виняток із правила про `transform` і `opacity`).
 - Виняток: анімація листка на першому екрані (`src/components/hero/DewAnimation.tsx`) написана без GSAP, не переписуємо без прохання.
 

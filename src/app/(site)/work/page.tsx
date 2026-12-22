@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Line } from "@/components/line/Line";
+import { ScrollReveal } from "@/components/scroll-reveal/ScrollReveal";
 import { PageIntro } from "@/components/page-intro/PageIntro";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { defaultShareImage } from "@/lib/seo";
@@ -16,10 +18,11 @@ export const metadata: Metadata = {
 export default async function WorkPage() {
   const work = await getPublishedWork();
   return (
+    <ScrollReveal>
     <PageIntro>
       <section className="px-6 pb-section pt-8">
         <div className="mx-auto max-w-page">
-          <header className="grid gap-6 border-b border-line pb-block lg:grid-cols-3 lg:items-end">
+          <header className="grid gap-6 lg:grid-cols-3 lg:items-end">
             <div className="flex flex-col gap-4 lg:col-span-2">
               <p data-intro="text" className="font-body text-label uppercase text-accent">Selected work</p>
               <h1 data-intro="title" className="font-display text-heading text-ink lg:text-title">Work</h1>
@@ -28,6 +31,7 @@ export default async function WorkPage() {
               Study projects. Each case shows the problem, my design process and the result.
             </p>
           </header>
+          <Line className="mt-block" />
           {work.length > 0 ? (
             <WorkGrid items={work.map(toCard)} priorityCount={3} className="mt-block" />
           ) : (
@@ -36,5 +40,6 @@ export default async function WorkPage() {
         </div>
       </section>
     </PageIntro>
+    </ScrollReveal>
   );
 }

@@ -116,14 +116,14 @@ export default function Hero() {
         </div>
       </section>
 
-      <div className="portrait" data-intro="photo">
+      <div className="portrait" data-intro="photo" data-parallax="">
         <div className="portrait__glass" />
         <Image className="portrait__img" src={portrait} alt="Portrait of Nataliia Soichuk" priority />
         <div className="portrait__shade" />
         <div className="portrait__sheen" />
       </div>
 
-      <div className="hero__footer-line" aria-hidden />
+      <div className="hero__footer-line" data-reveal="line" aria-hidden />
       <footer className="contacts">
         <a className="contacts__email" href="mailto:nataliiasoichuk@gmail.com">
           nataliiasoichuk@gmail.com
