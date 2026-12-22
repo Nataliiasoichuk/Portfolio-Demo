@@ -50,6 +50,17 @@
   border: 1.5px solid var(--color-ink-muted); color: var(--color-accent); border-radius: var(--radius-control);
   padding: 10px 18px; font-weight: 600; font-size: 15px;
 }
+/* "Invitation" effect: the button steps up and to the left while its solid shadow grows,
+   so the far edge of the shadow stays put. Pressing puts the button back down. */
+.btn-resume { box-shadow: 3px 3px 0 var(--color-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn-resume { transition: translate 0.2s ease-out, box-shadow 0.2s ease-out; }
+}
+.btn-resume:focus-visible { translate: -3px -3px; box-shadow: 6px 6px 0 var(--color-accent); }
+@media (hover: hover) {
+  .btn-resume:hover { translate: -3px -3px; box-shadow: 6px 6px 0 var(--color-accent); }
+}
+.btn-resume:active { translate: 3px 3px; box-shadow: 0 0 0 var(--color-accent); }
 
 /* Left rail */
 .hero__rail { left: 190px; top: 144px; width: 1px; height: 664px; background: var(--color-line); }
@@ -136,6 +147,8 @@
 .btn:focus-visible, .btn-resume:focus-visible, .nav__link:focus-visible {
   outline: 2px solid var(--color-accent); outline-offset: 4px;
 }
+/* The ring clears the grown shadow. */
+.btn-resume:focus-visible { outline-offset: 8px; }
 
 /* ---------- Tablet artboard: 768 × 834 (Figma "Screen 1 — Hero (C2) · Tablet 768") ---------- */
 @media (max-width: 1023px) {
