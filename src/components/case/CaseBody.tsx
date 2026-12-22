@@ -53,7 +53,7 @@ type CaseImageProps = { src: string; alt?: string; width?: number; height?: numb
 /** A picture of any proportion: width and height come from the file, so nothing jumps or stretches. */
 function CaseImage({ src, alt = "", width, height, priority = false }: CaseImageProps) {
   return (
-    <figure className="lg:col-span-3">
+    <figure data-intro={priority ? "photo" : undefined} className="lg:col-span-3">
       {width && height ? (
         <Image
           src={src}

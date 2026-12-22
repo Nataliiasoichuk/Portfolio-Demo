@@ -1,11 +1,12 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import leafStrip from "./assets/leaf-strip.jpg";
 import portrait from "./assets/portrait.jpg";
 import dot from "./assets/dot.svg";
+import { usePageIntro } from "../page-intro/PageIntro";
 import DewAnimation from "./DewAnimation";
 import "./hero.css";
 
@@ -45,16 +46,18 @@ function useArtboardZoom() {
 
 export default function Hero() {
   useArtboardZoom();
+  const root = useRef<HTMLDivElement>(null);
+  usePageIntro(root);
 
   return (
-    <div className="hero">
+    <div ref={root} className="hero" data-intro-root="">
       <DewAnimation />
       <div className="hero__fade" aria-hidden />
       <Image className="hero__leaf" src={leafStrip} alt="" priority />
       <div className="hero__leaf-shade" aria-hidden />
 
       <header className="hero__header">
-        <div className="brand">
+        <div className="brand" data-intro="logo">
           <div className="brand__logo" aria-label="NS.">
             NS<span>.</span>
           </div>
@@ -94,26 +97,26 @@ export default function Hero() {
       </aside>
       <p className="hero__scroll">Scroll ↓</p>
 
-      <h1 className="headline">
+      <h1 className="headline" data-intro="title">
         UX/UI Designer for <span className="headline__accent">Startups &amp; Small Businesses</span>
       </h1>
 
       <section className="intro">
-        <p className="intro__sub">
+        <p className="intro__sub" data-intro="text">
           Designing clear, structured web and mobile experiences, from user flows to developer-ready
           prototypes.
         </p>
         <div className="intro__buttons">
-          <a className="btn btn--primary" href="#projects">
+          <a className="btn btn--primary" href="#projects" data-intro="button">
             <span>View Projects</span>
             <span className="btn__arrow">→</span>
           </a>
-          <a className="btn btn--secondary" href="#how-i-think">How I think</a>
-          <a className="btn btn--secondary" href="#contact">Contact Me</a>
+          <a className="btn btn--secondary" href="#how-i-think" data-intro="button">How I think</a>
+          <a className="btn btn--secondary" href="#contact" data-intro="button">Contact Me</a>
         </div>
       </section>
 
-      <div className="portrait">
+      <div className="portrait" data-intro="photo">
         <div className="portrait__glass" />
         <Image className="portrait__img" src={portrait} alt="Portrait of Nataliia Soichuk" priority />
         <div className="portrait__shade" />

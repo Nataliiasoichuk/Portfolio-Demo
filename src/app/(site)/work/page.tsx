@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/page-intro/PageIntro";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { defaultShareImage } from "@/lib/seo";
 import { getPublishedWork, toCard } from "@/lib/work";
@@ -15,23 +16,25 @@ export const metadata: Metadata = {
 export default async function WorkPage() {
   const work = await getPublishedWork();
   return (
-    <section className="px-6 pb-section pt-8">
-      <div className="mx-auto max-w-page">
-        <header className="grid gap-6 border-b border-line pb-block lg:grid-cols-3 lg:items-end">
-          <div className="flex flex-col gap-4 lg:col-span-2">
-            <p className="font-body text-label uppercase text-accent">Selected work</p>
-            <h1 className="font-display text-heading text-ink lg:text-title">Work</h1>
-          </div>
-          <p className="font-body text-body text-ink-muted">
-            Study projects. Each case shows the problem, my design process and the result.
-          </p>
-        </header>
-        {work.length > 0 ? (
-          <WorkGrid items={work.map(toCard)} priorityCount={3} className="mt-block" />
-        ) : (
-          <p className="mt-block font-body text-body text-ink-muted">New cases are coming soon.</p>
-        )}
-      </div>
-    </section>
+    <PageIntro>
+      <section className="px-6 pb-section pt-8">
+        <div className="mx-auto max-w-page">
+          <header className="grid gap-6 border-b border-line pb-block lg:grid-cols-3 lg:items-end">
+            <div className="flex flex-col gap-4 lg:col-span-2">
+              <p data-intro="text" className="font-body text-label uppercase text-accent">Selected work</p>
+              <h1 data-intro="title" className="font-display text-heading text-ink lg:text-title">Work</h1>
+            </div>
+            <p data-intro="text" className="font-body text-body text-ink-muted">
+              Study projects. Each case shows the problem, my design process and the result.
+            </p>
+          </header>
+          {work.length > 0 ? (
+            <WorkGrid items={work.map(toCard)} priorityCount={3} className="mt-block" />
+          ) : (
+            <p className="mt-block font-body text-body text-ink-muted">New cases are coming soon.</p>
+          )}
+        </div>
+      </section>
+    </PageIntro>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CaseBody, PreviewCaseBody } from "@/components/case/CaseBody";
+import { PageIntro } from "@/components/page-intro/PageIntro";
 import { PreviewBar } from "@/components/preview/PreviewBar";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { getPreview } from "@/lib/preview";
@@ -71,52 +72,56 @@ async function Case({ params }: Props) {
   return (
     <>
       {previewCase ? <PreviewBar draft={previewCase.draft} exitTo={`/work/${slug}`} /> : null}
-      <article className="px-6 pb-section pt-8">
-        <div className="mx-auto max-w-page">
-          <Link
-            href="/work"
-            className="inline-flex min-h-6 items-center font-body text-button text-accent outline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            ← All work
-          </Link>
-          <header className="mt-block grid gap-6 border-b border-line pb-block lg:grid-cols-3">
-            <div className="flex flex-col gap-4 lg:col-span-2">
-              <p className="font-body text-label uppercase text-accent">Case study</p>
-              <h1 className="font-display text-lead text-ink lg:text-heading">{summary.name}</h1>
-              <p className="font-body text-body text-ink-muted">{summary.summary}</p>
+      {/* The key replays the intro and rebuilds the title when another case opens. */}
+      <PageIntro key={`${slug}:${summary.name}`}>
+        <article className="px-6 pb-section pt-8">
+          <div className="mx-auto max-w-page">
+            <Link
+              data-intro="button"
+              href="/work"
+              className="inline-flex min-h-6 items-center font-body text-button text-accent outline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              ← All work
+            </Link>
+            <header className="mt-block grid gap-6 border-b border-line pb-block lg:grid-cols-3">
+              <div className="flex flex-col gap-4 lg:col-span-2">
+                <p data-intro="text" className="font-body text-label uppercase text-accent">Case study</p>
+                <h1 data-intro="title" className="font-display text-lead text-ink lg:text-heading">{summary.name}</h1>
+                <p data-intro="text" className="font-body text-body text-ink-muted">{summary.summary}</p>
+              </div>
+              <dl data-intro="text" className="flex flex-col gap-4">
+                {meta.map((m) => (
+                  <div key={m.label} className="flex flex-col gap-2">
+                    <dt className="font-body text-label uppercase text-ink-muted">{m.label}</dt>
+                    <dd className="font-body text-body text-ink">{m.value}</dd>
+                  </div>
+                ))}
+                {summary.tags.length > 0 ? (
+                  <div className="flex flex-col gap-2">
+                    <dt className="font-body text-label uppercase text-ink-muted">Tags</dt>
+                    <dd>
+                      <ul className="flex flex-wrap gap-2">
+                        {summary.tags.map((tag) => (
+                          <li key={tag} className="rounded-control bg-surface px-3 py-2 font-body text-caption text-ink">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ) : null}
+              </dl>
+            </header>
+            <div className="mt-block">
+              {preview && previewCase?.node ? (
+                <PreviewCaseBody node={previewCase.node} preview={preview} />
+              ) : (
+                <CaseBody slug={slug} />
+              )}
             </div>
-            <dl className="flex flex-col gap-4">
-              {meta.map((m) => (
-                <div key={m.label} className="flex flex-col gap-2">
-                  <dt className="font-body text-label uppercase text-ink-muted">{m.label}</dt>
-                  <dd className="font-body text-body text-ink">{m.value}</dd>
-                </div>
-              ))}
-              {summary.tags.length > 0 ? (
-                <div className="flex flex-col gap-2">
-                  <dt className="font-body text-label uppercase text-ink-muted">Tags</dt>
-                  <dd>
-                    <ul className="flex flex-wrap gap-2">
-                      {summary.tags.map((tag) => (
-                        <li key={tag} className="rounded-control bg-surface px-3 py-2 font-body text-caption text-ink">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
-          </header>
-          <div className="mt-block">
-            {preview && previewCase?.node ? (
-              <PreviewCaseBody node={previewCase.node} preview={preview} />
-            ) : (
-              <CaseBody slug={slug} />
-            )}
           </div>
-        </div>
-      </article>
+        </article>
+      </PageIntro>
       {others.length > 0 ? (
         <section aria-labelledby="other-work" className="px-6 pb-section">
           <div className="mx-auto max-w-page border-t border-line pt-block">

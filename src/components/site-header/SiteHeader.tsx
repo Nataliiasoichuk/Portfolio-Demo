@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Nav, type NavItem } from "../nav/Nav";
+import { PageIntro } from "../page-intro/PageIntro";
 
 export type SiteHeaderProps = {
   /** Which menu item is the current page. */
@@ -20,13 +21,16 @@ export function SiteHeader({ current, className = "" }: SiteHeaderProps) {
   return (
     <header className={`px-6 py-6 ${className}`}>
       <div className="mx-auto flex max-w-page items-center justify-between gap-6">
-        <Link
-          href="/"
-          aria-label="Nataliia Soichuk, home"
-          className="font-display text-logo text-ink outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
-        >
-          NS<span className="text-accent">.</span>
-        </Link>
+        <PageIntro>
+          <Link
+            href="/"
+            aria-label="Nataliia Soichuk, home"
+            data-intro="logo"
+            className="font-display text-logo text-ink outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            NS<span className="text-accent">.</span>
+          </Link>
+        </PageIntro>
         <Nav items={items} />
       </div>
     </header>

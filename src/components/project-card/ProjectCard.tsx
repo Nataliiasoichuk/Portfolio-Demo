@@ -53,7 +53,9 @@ export function ProjectCard({
   const roleYear = [role, year].filter(Boolean).join(" · ");
   const body = (
     <>
-      <div className="relative flex aspect-cover w-full items-center justify-center overflow-hidden rounded-card bg-surface">
+      <div
+        data-intro={priority ? "photo" : undefined}
+        className="relative flex aspect-cover w-full items-center justify-center overflow-hidden rounded-card bg-surface">
         {cover ? (
           <Image src={cover} alt={coverAlt} fill priority={priority} sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
         ) : (
