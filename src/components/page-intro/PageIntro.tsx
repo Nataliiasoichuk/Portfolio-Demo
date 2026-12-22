@@ -4,13 +4,14 @@ import { useRef, type ReactNode, type RefObject } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
 /** Role of an element in the intro, set as `data-intro="..."`. */
-export type IntroRole = "logo" | "title" | "text" | "button" | "photo";
+export type IntroRole = "logo" | "title" | "letters" | "text" | "button" | "photo";
 
 // When each role starts and how long it runs, in seconds. Everything ends by 1.5 s.
 // `spread` is the time between the first and the last element (or word) of the role.
 const SCHEDULE: Record<IntroRole, { at: number; duration: number; spread: number }> = {
   logo: { at: 0, duration: 0.7, spread: 0 },
   title: { at: 0.1, duration: 0.8, spread: 0.3 },
+  letters: { at: 0.1, duration: 0.7, spread: 0.7 },
   text: { at: 0.35, duration: 0.9, spread: 0.1 },
   photo: { at: 0.35, duration: 1, spread: 0.15 },
   button: { at: 0.5, duration: 0.8, spread: 0.2 },
@@ -18,6 +19,8 @@ const SCHEDULE: Record<IntroRole, { at: number; duration: number; spread: number
 
 // How far an element travels up while it fades in, in pixels. A short way reads as calm.
 const RISE = 10;
+// How far a letter of the `letters` headline travels in from the right, in pixels.
+const SLIDE = 150;
 // Longest wait for the fonts before the intro starts anyway, in milliseconds.
 const FONT_WAIT = 1000;
 
@@ -54,6 +57,11 @@ export function usePageIntro(root: RefObject<HTMLElement | null>) {
           if (role === "title") {
             const split = SplitText.create(elements, { type: "words" });
             timeline.from(split.words, { opacity: 0, y: RISE, duration, stagger }, at);
+          } else if (role === "letters") {
+            // Letter by letter from the right, after GSAP's "revert after animation" demo.
+            // "words" keeps every word whole when the line wraps.
+            const split = SplitText.create(elements, { type: "words, chars" });
+            timeline.from(split.chars, { opacity: 0, x: SLIDE, duration, stagger, ease: "power4.out" }, at);
           } else if (role === "photo") {
             timeline.fromTo(
               elements,

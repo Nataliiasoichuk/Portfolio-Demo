@@ -97,7 +97,7 @@ export default function Hero() {
       </aside>
       <p className="hero__scroll">Scroll ↓</p>
 
-      <h1 className="headline" data-intro="title">
+      <h1 className="headline" data-intro="letters">
         UX/UI Designer for <span className="headline__accent">Startups &amp; Small Businesses</span>
       </h1>
 
