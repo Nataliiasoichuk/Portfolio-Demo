@@ -12,7 +12,7 @@ const DEW_BY_SCREEN: { query: string; opts: DewOptions }[] = [
 ];
 
 // The drop waits for the first screen to appear (PageIntro): drawing both at once stutters.
-const AFTER_INTRO_MS = 1200;
+const AFTER_INTRO_MS = 2200;
 
 const dewOptions = () => DEW_BY_SCREEN.find((s) => window.matchMedia(s.query).matches)?.opts ?? DESKTOP_DEW;
 

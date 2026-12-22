@@ -59,7 +59,7 @@
 - Пишемо через `useGSAP` зі `scope` на ref, щоб анімації прибиралися самі.
 - Поважаємо `prefers-reduced-motion`: без руху (`gsap.matchMedia()`), вміст одразу видно.
 - Анімуємо `transform` і `opacity`, не розміри й відступи. Без JavaScript вміст має лишатися видимим (у CSS ховаємо лише під `@media (scripting: enabled)`).
-- Поява першого екрана: `PageIntro` / `usePageIntro` (`src/components/page-intro`), до 1,5 с. Позначки `data-intro="logo|title|letters|text|button|photo"` (`title` по словах, `letters` по літерах справа, лише заголовок головної) всередині `data-intro-root`; до старту їх ховає CSS у `globals.css` (лише з JavaScript і без «Зменшити рух», запобіжник 4 с).
+- Поява першого екрана: `PageIntro` / `usePageIntro` (`src/components/page-intro`), до 1,5 с (виняток: літери заголовка головної, до 2,5 с). Позначки `data-intro="logo|title|letters|text|button|photo"` (`title` по словах, `letters` по літерах справа, лише заголовок головної) всередині `data-intro-root`; до старту їх ховає CSS у `globals.css` (лише з JavaScript і без «Зменшити рух», запобіжник 4 с).
 - Фото розкривається через `clip-path` (виняток із правила про `transform` і `opacity`).
 - Виняток: анімація листка на першому екрані (`src/components/hero/DewAnimation.tsx`) написана без GSAP, не переписуємо без прохання.
 

@@ -6,12 +6,13 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 /** Role of an element in the intro, set as `data-intro="..."`. */
 export type IntroRole = "logo" | "title" | "letters" | "text" | "button" | "photo";
 
-// When each role starts and how long it runs, in seconds. Everything ends by 1.5 s.
+// When each role starts and how long it runs, in seconds. Everything ends by 1.5 s,
+// except the `letters` headline of the home page, which is slower on purpose (2.5 s).
 // `spread` is the time between the first and the last element (or word) of the role.
 const SCHEDULE: Record<IntroRole, { at: number; duration: number; spread: number }> = {
   logo: { at: 0, duration: 0.7, spread: 0 },
   title: { at: 0.1, duration: 0.8, spread: 0.3 },
-  letters: { at: 0.1, duration: 0.7, spread: 0.7 },
+  letters: { at: 0.1, duration: 1.2, spread: 1.2 },
   text: { at: 0.35, duration: 0.9, spread: 0.1 },
   photo: { at: 0.35, duration: 1, spread: 0.15 },
   button: { at: 0.5, duration: 0.8, spread: 0.2 },
@@ -61,7 +62,7 @@ export function usePageIntro(root: RefObject<HTMLElement | null>) {
             // Letter by letter from the right, after GSAP's "revert after animation" demo.
             // "words" keeps every word whole when the line wraps.
             const split = SplitText.create(elements, { type: "words, chars" });
-            timeline.from(split.chars, { opacity: 0, x: SLIDE, duration, stagger, ease: "power4.out" }, at);
+            timeline.from(split.chars, { opacity: 0, x: SLIDE, duration, stagger, ease: "power3.out" }, at);
           } else if (role === "photo") {
             timeline.fromTo(
               elements,
