@@ -11,6 +11,9 @@ const DEW_BY_SCREEN: { query: string; opts: DewOptions }[] = [
   { query: "(max-width: 1023px)", opts: { impactAt: 0.7, fall: 60, dropScale: 1.35 } },
 ];
 
+// Continues the midrib down from its base (1250, 1160) in the same direction.
+const PETIOLE = "M1250 1160Q1259 1176 1259 1188";
+
 // The drop waits for the first screen to appear (PageIntro): drawing both at once stutters.
 const AFTER_INTRO_MS = 2200;
 
@@ -49,9 +52,9 @@ export default function DewAnimation() {
   }, [leaf]);
 
   return (
-    <svg className="dew" viewBox="0 0 1440 1024" aria-hidden focusable="false">
+    <svg className="dew" viewBox="0 0 1440 1200" aria-hidden focusable="false">
       <defs>
-        <filter id="dew-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024">
+        <filter id="dew-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1200">
           <feGaussianBlur stdDeviation="3.5" result="b" />
           <feMerge>
             <feMergeNode in="b" />
@@ -78,6 +81,8 @@ export default function DewAnimation() {
           <path key={i} d={lateralPath(l)} strokeWidth={2.3} />
         ))}
         <path d={polylinePath(leaf.midrib)} strokeWidth={4.5} />
+        {/* Petiole: the stem that closes the leaf below the first screen */}
+        <path d={PETIOLE} strokeWidth={4.5} />
       </g>
       <g ref={glowRef} fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#dew-glow)" />
       <g ref={fxRef} className="dew__fx" />
