@@ -8,7 +8,7 @@ import photo from "./assets/about-photo.jpg";
  */
 export function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-8 px-6 py-section">
+    <section id="about" className="scroll-mt-8 overflow-x-clip px-6 py-section">
       <div className="mx-auto flex max-w-page flex-col gap-6">
         <p data-reveal="item" className="font-body text-label uppercase text-accent">04 — About</p>
         <h2 data-reveal="title" className="font-display text-title text-ink">About me</h2>
@@ -30,7 +30,7 @@ export function AboutSection() {
               information, and purposeful user journeys.
             </p>
           </div>
-          <div data-reveal="photo" data-parallax="" className="relative aspect-cover overflow-hidden rounded-card sm:w-1/2 lg:w-auto">
+          <div data-reveal="photo-right" data-parallax="" className="relative aspect-cover overflow-hidden rounded-card sm:w-1/2 lg:w-auto">
             <Image
               src={photo}
               alt="Nataliia Soichuk smiling outdoors, with white modern architecture behind her"
