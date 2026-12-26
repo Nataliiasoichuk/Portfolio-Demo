@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { buildBranch, leafOutline, leafVein, type Point, type Segment } from "./geometry";
 import "./branch.css";
+import { BranchDrop } from "./BranchDrop";
 
 // Position inside `root` without transforms: cards that are still sliding in do not count.
 function place(el: HTMLElement, root: HTMLElement): Point {
@@ -99,6 +100,7 @@ export function HangingBranch() {
           </g>
         ))}
       </g>
+      <BranchDrop segments={segments} />
     </svg>
   );
 }

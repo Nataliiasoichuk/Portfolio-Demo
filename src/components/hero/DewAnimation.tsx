@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { buildLeaf, lateralPath, polylinePath, tertiaryPath } from "./dew/leafGeometry";
+import { buildLeaf, lateralPath, MIDRIB_STEPS, polylinePath, tertiaryPath } from "./dew/leafGeometry";
 import { DESKTOP_DEW, type DewOptions, playMorningDew } from "./dew/morningDew";
 
 // On smaller artboards the leaf is scaled and shifted (see styles.css), so the drop
@@ -28,11 +28,13 @@ export default function DewAnimation() {
   const leaf = useMemo(() => buildLeaf(), []);
   const glowRef = useRef<SVGGElement>(null);
   const fxRef = useRef<SVGGElement>(null);
+  const routeRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     const glow = glowRef.current;
     const fx = fxRef.current;
-    if (!glow || !fx) return;
+    const route = routeRef.current;
+    if (!glow || !fx || !route) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let stop: (() => void) | undefined;
     let cancelled = false;
@@ -41,13 +43,20 @@ export default function DewAnimation() {
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
       if (cancelled) return;
       timer = window.setTimeout(() => {
-        stop = playMorningDew(glow, fx, leaf, dewOptions());
+        const opts = dewOptions();
+        // The way down from where the drop lands: the midrib, then the petiole.
+        const impact = Math.round(opts.impactAt * MIDRIB_STEPS);
+        route.setAttribute("d", polylinePath(leaf.midrib.slice(0, impact + 1).reverse()) + PETIOLE.replace("M1250 1160", ""));
+        stop = playMorningDew(glow, fx, leaf, opts, () => {
+          route.dataset.landed = "true";
+        });
       }, AFTER_INTRO_MS);
     });
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
       stop?.();
+      delete route.dataset.landed;
     };
   }, [leaf]);
 
@@ -86,6 +95,7 @@ export default function DewAnimation() {
       </g>
       {/* Where the branch of the Projects section starts: the end of the petiole */}
       <circle data-branch-start="" cx={1259} cy={1188} r={1} fill="none" />
+      <path ref={routeRef} data-dew-route="" fill="none" />
       <g ref={glowRef} fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#dew-glow)" />
       <g ref={fxRef} className="dew__fx" />
     </svg>

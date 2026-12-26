@@ -1,7 +1,7 @@
 // "Morning dew" intro animation for the first screen.
 // A clear dew drop forms above the midrib, falls and splashes; a pulse of golden light
 // then runs along the midrib, into every lateral vein and finally the fine net.
-// After about 8 seconds the glow fades and a small dew bead keeps twinkling.
+// After about 8 seconds the glow fades; the drop itself rolls on (see BranchDrop).
 import { MIDRIB_STEPS, type Leaf, type Point, lateralPath, polylinePath, tertiaryPath } from "./leafGeometry";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -34,7 +34,7 @@ const el = (tag: string, attrs: Attrs, parent: Element) => {
   return node as SVGGraphicsElement;
 };
 
-export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, opts: DewOptions = DESKTOP_DEW): () => void {
+export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, opts: DewOptions = DESKTOP_DEW, onLand?: () => void): () => void {
   const anims: Animation[] = [];
   const timers: number[] = [];
   const animate = (node: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
@@ -140,18 +140,8 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
     ], { delay: impact, duration: 620 + Math.random() * 200, easing: "ease-out" });
   }
 
-  // Dew bead left on the vein.
-  const bead = el("g", {}, fx);
-  el("circle", { cx: ix, cy: iy, r: 4.2, fill: "url(#dew-body)", stroke: "var(--dew-gold)", "stroke-opacity": 0.85, "stroke-width": 0.8 }, bead);
-  el("circle", { cx: ix - 1.5, cy: iy - 1.5, r: 1.3, fill: "var(--color-ink)", "fill-opacity": 0.95 }, bead);
-  animate(bead, [{ opacity: 0, transform: "scale(.2)" }, { opacity: 1, transform: "scale(1)" }], {
-    delay: impact + 380,
-    duration: 420,
-    easing: "cubic-bezier(.2,.8,.3,1)",
-  });
-  timers.push(window.setTimeout(() => {
-    anims.push(bead.animate([{ opacity: 1 }, { opacity: 0.55 }, { opacity: 1 }], { duration: 2600, iterations: Infinity, easing: "ease-in-out" }));
-  }, impact + 900));
+  // The drop then rolls on: BranchDrop takes it from here.
+  if (onLand) timers.push(window.setTimeout(onLand, impact));
 
   /* ---- the wave of light ---- */
   const t0 = impact + 40;
