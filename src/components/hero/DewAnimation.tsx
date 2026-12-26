@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { buildLeaf, lateralPath, MIDRIB_STEPS, polylinePath, tertiaryPath } from "./dew/leafGeometry";
+import { buildLeaf, lateralPath, MIDRIB_STEPS, type Point, polylinePath, tertiaryPath } from "./dew/leafGeometry";
 import { DESKTOP_DEW, type DewOptions, playMorningDew } from "./dew/morningDew";
 
 // On smaller artboards the leaf is scaled and shifted (see styles.css), so the drop
@@ -11,8 +11,25 @@ const DEW_BY_SCREEN: { query: string; opts: DewOptions }[] = [
   { query: "(max-width: 1023px)", opts: { impactAt: 0.7, fall: 60, dropScale: 1.35 } },
 ];
 
-// Continues the midrib down from its base (1250, 1160) in the same direction.
-const PETIOLE = "M1250 1160Q1259 1176 1259 1188";
+// The midrib goes on into the branch of the Projects section at this point, just above its base,
+// so the leaves that cover the joint stay clear of the text below.
+const JOINT_AT = 5;
+// The end of the midrib, this many of its points, narrows from 4.5 to the width of the branch (2.3).
+const TAPER = 20;
+
+function taperedEnd(midrib: Point[]) {
+  const pts = midrib.slice(JOINT_AT, JOINT_AT + TAPER + 1).reverse();
+  const sides = pts.map(([x, y], i) => {
+    const [ax, ay] = pts[Math.max(0, i - 1)];
+    const [bx, by] = pts[Math.min(pts.length - 1, i + 1)];
+    const length = Math.hypot(bx - ax, by - ay) || 1;
+    const half = 2.25 - (1.1 * i) / (pts.length - 1);
+    const nx = (-(by - ay) / length) * half;
+    const ny = ((bx - ax) / length) * half;
+    return [[x + nx, y + ny], [x - nx, y - ny]] as [Point, Point];
+  });
+  return `${polylinePath([...sides.map((p) => p[0]), ...sides.map((p) => p[1]).reverse()])}Z`;
+}
 
 // The drop waits for the first screen to appear (PageIntro): drawing both at once stutters.
 const AFTER_INTRO_MS = 2200;
@@ -46,7 +63,7 @@ export default function DewAnimation() {
         const opts = dewOptions();
         // The way down from where the drop lands: the midrib, then the petiole.
         const impact = Math.round(opts.impactAt * MIDRIB_STEPS);
-        route.setAttribute("d", polylinePath(leaf.midrib.slice(0, impact + 1).reverse()) + PETIOLE.replace("M1250 1160", ""));
+        route.setAttribute("d", polylinePath(leaf.midrib.slice(JOINT_AT, impact + 1).reverse()));
         stop = playMorningDew(glow, fx, leaf, opts, () => {
           route.dataset.landed = "true";
         });
@@ -89,12 +106,11 @@ export default function DewAnimation() {
         {leaf.laterals.map((l, i) => (
           <path key={i} d={lateralPath(l)} strokeWidth={2.3} />
         ))}
-        <path d={polylinePath(leaf.midrib)} strokeWidth={4.5} />
-        {/* Petiole: the stem that closes the leaf below the first screen */}
-        <path d={PETIOLE} strokeWidth={4.5} />
+        <path d={polylinePath(leaf.midrib.slice(JOINT_AT + TAPER))} strokeWidth={4.5} />
+        <path d={taperedEnd(leaf.midrib)} stroke="none" style={{ fill: "var(--color-accent)" }} />
       </g>
-      {/* Where the branch of the Projects section starts: the end of the petiole */}
-      <circle data-branch-start="" cx={1259} cy={1188} r={1} fill="none" />
+      {/* Where the branch of the Projects section starts: the end of the midrib */}
+      <circle data-branch-start="" cx={leaf.midrib[JOINT_AT][0]} cy={leaf.midrib[JOINT_AT][1]} r={1} fill="none" />
       <path ref={routeRef} data-dew-route="" fill="none" />
       <g ref={glowRef} fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#dew-glow)" />
       <g ref={fxRef} className="dew__fx" />

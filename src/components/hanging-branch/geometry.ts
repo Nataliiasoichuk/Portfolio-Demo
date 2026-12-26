@@ -9,6 +9,8 @@ export type Segment = {
   step: number;
   /** A small leaf that grows on the branch at the end of this segment. */
   leaf?: Point & { angle: number };
+  /** A pair of leaves that hides where this segment joins the stem of the big leaf. */
+  joint?: Point;
 };
 
 /** A leaf 50 units long that starts at 0,0 and points to the right. */
@@ -116,6 +118,8 @@ export function buildBranch(tops: Point[], width: number, start: Point | null): 
       });
     }
   });
+
+  if (from && segments[0]) segments[0].joint = from;
 
   return segments;
 }

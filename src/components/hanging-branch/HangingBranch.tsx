@@ -5,6 +5,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { buildBranch, leafOutline, leafVein, type Point, type Segment } from "./geometry";
 import "./branch.css";
 import { BranchDrop } from "./BranchDrop";
+import { LeafPair } from "./HangingLeaves";
 
 // Position inside `root` without transforms: cards that are still sliding in do not count.
 function place(el: HTMLElement, root: HTMLElement): Point {
@@ -101,6 +102,15 @@ export function HangingBranch() {
         ))}
       </g>
       <BranchDrop segments={segments} />
+      {/* Over the drop, like the leaves on the cards. */}
+      {segments.map(
+        (s) =>
+          s.joint && (
+            <g key={s.key} data-joint="" transform={`translate(${s.joint.x} ${s.joint.y + 6})`}>
+              <LeafPair />
+            </g>
+          ),
+      )}
     </svg>
   );
 }
