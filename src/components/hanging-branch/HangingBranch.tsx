@@ -85,32 +85,35 @@ export function HangingBranch() {
   );
 
   return (
-    <svg ref={ref} aria-hidden focusable="false" className="pointer-events-none absolute left-0 top-0 h-full w-full overflow-visible">
-      <g className="branch-vein fill-none opacity-(--vein-opacity)" strokeLinecap="round" strokeLinejoin="round">
-        {segments.map((s) => (
-          <g key={s.key} data-segment={s.key} data-step={s.step}>
-            <path data-branch="" d={s.d} />
-            {s.leaf && (
-              <g transform={`translate(${s.leaf.x} ${s.leaf.y}) rotate(${s.leaf.angle}) scale(0.5)`}>
-                <g data-branch-leaf="">
-                  <path d={leafOutline} vectorEffect="non-scaling-stroke" />
-                  <path d={leafVein} vectorEffect="non-scaling-stroke" />
+    <>
+      <svg ref={ref} aria-hidden focusable="false" className="pointer-events-none absolute left-0 top-0 h-full w-full overflow-visible">
+        <g className="branch-vein fill-none opacity-(--vein-opacity)" strokeLinecap="round" strokeLinejoin="round">
+          {segments.map((s) => (
+            <g key={s.key} data-segment={s.key} data-step={s.step}>
+              <path data-branch="" data-from-joint={s.joint ? "" : undefined} data-rest={s.rest ? "" : undefined} d={s.d} />
+              {s.leaf && (
+                <g transform={`translate(${s.leaf.x} ${s.leaf.y}) rotate(${s.leaf.angle}) scale(0.5)`}>
+                  <g data-branch-leaf="">
+                    <path d={leafOutline} vectorEffect="non-scaling-stroke" />
+                    <path d={leafVein} vectorEffect="non-scaling-stroke" />
+                  </g>
                 </g>
-              </g>
-            )}
-          </g>
-        ))}
-      </g>
-      <BranchDrop segments={segments} />
-      {/* Over the drop, like the leaves on the cards. */}
-      {segments.map(
-        (s) =>
-          s.joint && (
-            <g key={s.key} data-joint="" transform={`translate(${s.joint.x} ${s.joint.y + 6})`}>
-              <LeafPair />
+              )}
             </g>
-          ),
-      )}
-    </svg>
+          ))}
+        </g>
+        {/* Over the branch, like the leaves on the cards. */}
+        {segments.map(
+          (s) =>
+            s.joint && (
+              <g key={s.key} data-joint="" transform={`translate(${s.joint.x} ${s.joint.y + 6})`}>
+                <LeafPair />
+              </g>
+            ),
+        )}
+      </svg>
+      {/* Above the leaves of the cards, so the drop is seen resting on them. */}
+      <BranchDrop segments={segments} />
+    </>
   );
 }
