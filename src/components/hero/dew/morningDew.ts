@@ -2,7 +2,7 @@
 // A clear dew drop forms above the midrib, falls and splashes; a pulse of golden light
 // then runs along the midrib, into every lateral vein and finally the fine net.
 // After about 8 seconds the glow fades; the drop itself rolls on (see BranchDrop).
-import { MIDRIB_STEPS, type Leaf, type Point, lateralPath, polylinePath, tertiaryPath } from "./leafGeometry";
+import { JOINT_AT, MIDRIB_STEPS, type Leaf, type Point, lateralPath, polylinePath, tertiaryPath } from "./leafGeometry";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -144,7 +144,7 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
   const t0 = impact + 40;
   let end = t0;
   const up = el("path", { d: polylinePath(leaf.midrib.slice(kI)), stroke: "var(--dew-gold)", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
-  const down = el("path", { d: polylinePath(leaf.midrib.slice(0, kI + 1).reverse()), stroke: "var(--dew-gold)", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
+  const down = el("path", { d: polylinePath(leaf.midrib.slice(JOINT_AT, kI + 1).reverse()), stroke: "var(--dew-gold)", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
   end = Math.max(end, draw(up, t0, SPEED), draw(down, t0, SPEED));
   head(up.getAttribute("d")!, 6, t0, SPEED, 60);
   head(down.getAttribute("d")!, 6, t0, SPEED, 60);

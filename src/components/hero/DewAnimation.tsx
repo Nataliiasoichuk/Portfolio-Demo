@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { buildLeaf, lateralPath, MIDRIB_STEPS, type Point, polylinePath, tertiaryPath } from "./dew/leafGeometry";
+import { buildLeaf, JOINT_AT, lateralPath, MIDRIB_STEPS, type Point, polylinePath, tertiaryPath } from "./dew/leafGeometry";
 import { DESKTOP_DEW, type DewOptions, playMorningDew } from "./dew/morningDew";
 
 // On smaller artboards the leaf is scaled and shifted (see styles.css), so the drop
@@ -11,9 +11,6 @@ const DEW_BY_SCREEN: { query: string; opts: DewOptions }[] = [
   { query: "(max-width: 1023px)", opts: { impactAt: 0.7, fall: 60, dropScale: 1.35 } },
 ];
 
-// The midrib goes on into the branch of the Projects section at this point, just above its base,
-// so the leaves that cover the joint stay clear of the text below.
-const JOINT_AT = 5;
 // The end of the midrib, this many of its points, narrows from 4.5 to the width of the branch (2.3).
 const TAPER = 20;
 

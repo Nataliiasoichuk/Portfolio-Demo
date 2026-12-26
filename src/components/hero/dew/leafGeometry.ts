@@ -28,6 +28,9 @@ export interface Leaf {
 }
 
 export const MIDRIB_STEPS = 400;
+// The midrib goes on into the branch of the Projects section at this point, just above its base,
+// under the pair of small leaves: the dew drop and the pulse of light both stop here.
+export const JOINT_AT = 5;
 
 const P0: Point = [0, 0];
 const P1: Point = [45, -330];
