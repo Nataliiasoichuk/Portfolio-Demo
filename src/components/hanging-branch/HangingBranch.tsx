@@ -87,6 +87,15 @@ export function HangingBranch() {
   return (
     <>
       <svg ref={ref} aria-hidden focusable="false" className="pointer-events-none absolute left-0 top-0 h-full w-full overflow-visible">
+        {/* Under the branch: the line from the stem is never covered. */}
+        {segments.map(
+          (s) =>
+            s.joint && (
+              <g key={s.key} data-joint="" transform={`translate(${s.joint.x} ${s.joint.y + 6})`}>
+                <LeafPair joint />
+              </g>
+            ),
+        )}
         <g className="branch-vein fill-none opacity-(--vein-opacity)" strokeLinecap="round" strokeLinejoin="round">
           {segments.map((s) => (
             <g key={s.key} data-segment={s.key} data-step={s.step}>
@@ -102,15 +111,6 @@ export function HangingBranch() {
             </g>
           ))}
         </g>
-        {/* Over the branch, like the leaves on the cards. */}
-        {segments.map(
-          (s) =>
-            s.joint && (
-              <g key={s.key} data-joint="" transform={`translate(${s.joint.x} ${s.joint.y + 6})`}>
-                <LeafPair />
-              </g>
-            ),
-        )}
       </svg>
       {/* Above the leaves of the cards, so the drop is seen resting on them. */}
       <BranchDrop segments={segments} />

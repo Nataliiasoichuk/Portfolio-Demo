@@ -3,15 +3,17 @@ import "./branch.css";
 
 // Two leaves spreading to both sides of the point where the branch meets the card.
 const ANGLES = [152, 28];
+// At the joint with the big leaf they open sideways and up: below, the branch goes on from the stem.
+const JOINT_ANGLES = [200, -20];
 
 /**
  * Two leaves whose stems meet 6 px above the point 0,0 of an SVG. They are filled with `canvas`,
  * so they cover what is under them.
  */
-export function LeafPair() {
+export function LeafPair({ joint = false }: { joint?: boolean }) {
   return (
     <g className="branch-vein scale-75 fill-canvas sm:scale-100" style={{ strokeOpacity: "var(--vein-opacity)" }}>
-      {ANGLES.map((angle) => (
+      {(joint ? JOINT_ANGLES : ANGLES).map((angle) => (
         <g key={angle} transform={`translate(0 -6) rotate(${angle}) scale(1.16)`} strokeLinecap="round" strokeLinejoin="round">
           <path d={leafOutline} vectorEffect="non-scaling-stroke" />
           <path d={leafVein} fill="none" vectorEffect="non-scaling-stroke" />

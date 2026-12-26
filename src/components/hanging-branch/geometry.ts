@@ -65,12 +65,13 @@ export function buildBranch(tops: Point[], width: number, start: Point | null): 
       // From the stem (or the edge of the screen) to the rightmost card.
       const d = from
         ? `M${f(from.x)} ${f(from.y)}` +
-          c(from.x + 10, from.y + 30, side, from.y - 20, side - 6, from.y + 55) +
+          // First on in the direction of the stem, then over to the right.
+          c(from.x + 9, from.y + 40, side, from.y - 6, side - 6, from.y + 62) +
           c(side - 20, first.y - 110, first.x + 190, y, first.x, y)
         : `M${f(width + 4)} ${f(y - 80)}` + c(width - 60, y - 80, first.x + 120, y, first.x, y);
       segments.push({ key: "start", d, step: 0, rest: true });
       // With more rows the branch also has to go on down the right side.
-      if (rows.length > 1) sideY = from ? from.y + 55 : y - 80;
+      if (rows.length > 1) sideY = from ? from.y + 62 : y - 80;
     } else {
       // Down the right side to the height of this row, then over to the first card.
       const turn = rowTop - 82;
