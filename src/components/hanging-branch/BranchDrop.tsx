@@ -4,17 +4,21 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import type { Point, Segment } from "./geometry";
 
-// The drop keeps to this height of the window while the page scrolls.
+// The drop is on the first card by the time the top of the section reaches this height of the window.
+const ARRIVE = 0.5;
+// Further down it keeps to this height of the window while the page scrolls.
 const LINE = 0.72;
 // Slowest speed of the drop, in pixels per second; farther behind, it hurries.
-const SPEED = 240;
-const HURRY = 1.8;
+const SPEED = 800;
+const HURRY = 7;
 const SAMPLE = 6;
 // Scroll spent on a pixel of the way that does not go down: flat stretches are not crossed at once.
 const FLAT = 0.3;
 // Rest on each pair of leaves: this many seconds, and this much more scroll before going on.
-const REST = 0.9;
+const REST = 0.25;
 const DWELL = 160;
+// On the first card it stays for longer: this share of the window height.
+const GOAL_DWELL = 0.5;
 
 const gap = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -40,6 +44,7 @@ function buildRoute(svg: SVGSVGElement, leaf: SVGPathElement | null) {
   const branchFrom = points.length;
   // Points where a pair of leaves is: the joint with the big leaf and the top of every card.
   const stops = new Set<number>();
+  let goal = -1;
   svg.parentElement?.querySelectorAll<SVGPathElement>("[data-branch]:not([data-exit])").forEach((path) => {
     const part = sample(path);
     const last = points.at(-1);
@@ -56,6 +61,7 @@ function buildRoute(svg: SVGSVGElement, leaf: SVGPathElement | null) {
     if (path.hasAttribute("data-from-joint")) stops.add(points.length);
     points.push(...part);
     if (path.hasAttribute("data-rest")) stops.add(points.length - 1);
+    if (path.hasAttribute("data-goal")) goal = points.length - 1;
   });
   const lengths = [0];
   // How low the line of the window has to be for the drop to reach each point; it only grows.
@@ -63,9 +69,9 @@ function buildRoute(svg: SVGSVGElement, leaf: SVGPathElement | null) {
   for (let i = 1; i < points.length; i++) {
     const step = gap(points[i - 1], points[i]);
     lengths.push(lengths[i - 1] + step);
-    due.push(Math.max(due[i - 1] + (stops.has(i - 1) ? DWELL : step * FLAT), points[i].y));
+    due.push(Math.max(due[i - 1] + (stops.has(i - 1) ? (i - 1 === goal ? window.innerHeight * GOAL_DWELL : DWELL) : step * FLAT), points[i].y));
   }
-  return { points, lengths, due, rests: [...stops].map((i) => lengths[i]) };
+  return { points, lengths, due, goal: goal < 0 ? points.length - 1 : goal, rests: [...stops].map((i) => lengths[i]) };
 }
 
 /**
@@ -99,11 +105,16 @@ export function BranchDrop({ segments }: { segments: Segment[] }) {
           // Waits for the drop of the first screen to land.
           if (leaf && !leaf.dataset.landed) return;
           route ??= buildRoute(svg, leaf);
-          const { points, lengths, due, rests } = route;
+          const { points, lengths, due, goal, rests } = route;
           if (points.length < 2) return;
 
-          const line = window.innerHeight * LINE - svg.getBoundingClientRect().top;
-          const below = due.findIndex((y) => y > line);
+          const top = svg.getBoundingClientRect().top;
+          const line = window.innerHeight * LINE - top;
+          // Scroll at which the section counts as open, and how much of it is done.
+          const open = window.scrollY + top - window.innerHeight * ARRIVE;
+          const progress = open > 0 ? gsap.utils.clamp(0, 1, window.scrollY / open) : 1;
+          const reach = Math.max(line, due[0] + (due[goal] - due[0]) * progress);
+          const below = due.findIndex((y) => y > reach);
           const wanted = lengths[below < 0 ? points.length - 1 : Math.max(0, below - 1)];
           const behind = wanted - travelled.current;
           const step = Math.min(Math.abs(behind), Math.max(SPEED, Math.abs(behind) * HURRY) * (Math.min(delta, 50) / 1000));

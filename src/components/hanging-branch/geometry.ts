@@ -15,6 +15,8 @@ export type Segment = {
   rest?: boolean;
   /** The branch leaving the screen: the drop does not follow it. */
   exit?: boolean;
+  /** Ends on the first card: the drop is there by the time the section is open. */
+  goal?: boolean;
 };
 
 /** A leaf 50 units long that starts at 0,0 and points to the right. */
@@ -71,7 +73,7 @@ export function buildBranch(tops: Point[], width: number, start: Point | null): 
           c(from.x + 9, from.y + 40, side, from.y - 6, side - 6, from.y + 62) +
           c(side - 20, first.y - 110, first.x + 190, y, first.x, y)
         : `M${f(width + 4)} ${f(y - 80)}` + c(width - 60, y - 80, first.x + 120, y, first.x, y);
-      segments.push({ key: "start", d, step: 0, rest: true });
+      segments.push({ key: "start", d, step: 0, rest: true, goal: row.length === 1 });
       // With more rows the branch also has to go on down the right side.
       if (rows.length > 1) sideY = from ? from.y + 62 : y - 80;
     } else {
@@ -90,7 +92,7 @@ export function buildBranch(tops: Point[], width: number, start: Point | null): 
         `M${f(side)} ${f(turn)}` +
         c(side, turn + 34, first.x + 60, first.y - 54, first.x, first.y - 48) +
         c(first.x - 30, first.y - 44, first.x + 16, first.y - 30, first.x, y);
-      segments.push({ key: `start-${r}`, d, step: 1, rest: true });
+      segments.push({ key: `start-${r}`, d, step: 1, rest: true, goal: r === 0 && row.length === 1 });
     }
 
     // Over a crest from card to card, to the left.
@@ -110,6 +112,8 @@ export function buildBranch(tops: Point[], width: number, start: Point | null): 
         d: `M${f(top.x)} ${f(top.y)}` + c(top.x - half * 0.6, top.y, q.x + half * 0.6, q.y - TOUCH, q.x, q.y - TOUCH),
         step: i * 2,
         rest: true,
+        // The first card is the leftmost one of the first row.
+        goal: r === 0 && i === row.length - 1,
       });
     }
 
