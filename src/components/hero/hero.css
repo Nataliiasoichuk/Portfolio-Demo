@@ -178,9 +178,9 @@
   .contacts { left: 40px; top: 754px; width: 688px; height: 17px; }
 }
 
-/* ---------- Phone artboard: 390 × 832 (Figma "Screen 1 — Hero (C2) · Mobile 390", without the photo) ---------- */
+/* ---------- Phone artboard: 390 × 753 (Figma "Screen 1 — Hero (C2) · Mobile 390", without the photo) ---------- */
 @media (max-width: 599px) {
-  .hero { width: 390px; height: 832px; }
+  .hero { width: 390px; height: 753px; }
   .dew { left: -260px; top: 142px; width: 864px; height: 720px; }
   .dew__veins { opacity: 0.4; }
   .hero__fade, .hero__rail, .hero__scroll { display: none; }
@@ -225,14 +225,21 @@
     line-height: 1.55; letter-spacing: 0;
   }
   .btn { padding: 17px 24px; }
-  .btn--secondary { padding: 15.5px 24px; }
+  /* One big button; the other two actions are links side by side under it, 44 px high to tap */
+  .intro__buttons { flex-direction: row; flex-wrap: wrap; column-gap: 32px; }
+  .btn--primary { width: 100%; }
+  .btn--secondary {
+    min-height: calc(44px / var(--hero-zoom, 1)); padding: 0; border: 0;
+    text-decoration: underline; text-underline-offset: 6px;
+  }
+  .btn--secondary:hover { background: none; color: var(--color-accent); }
 
   /* The photo stays on wider screens only; on phones it is in the About section */
   .portrait { display: none; }
 
-  .hero__footer-line { left: 20px; top: 729px; width: 350px; }
+  .hero__footer-line { left: 20px; top: 650px; width: 350px; }
   .contacts {
-    left: 20px; top: 749px; width: 350px; height: auto;
+    left: 20px; top: 670px; width: 350px; height: auto;
     flex-wrap: wrap; column-gap: 24px; row-gap: 0;
   }
   .contacts__email { flex-basis: 100%; font-size: 15px; }
