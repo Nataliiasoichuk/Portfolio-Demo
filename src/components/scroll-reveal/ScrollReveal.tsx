@@ -4,7 +4,7 @@ import { useRef, type ReactNode, type RefObject } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 
 /** How an element appears, set as `data-reveal="..."`. */
-export type RevealKind = "title" | "item" | "line" | "photo";
+export type RevealKind = "title" | "item" | "line" | "photo" | "photo-right";
 
 // An element appears when its top passes this point of the window. `clamp` keeps the
 // point reachable for elements at the very bottom of a page.
@@ -14,6 +14,8 @@ const STEP = 0.12;
 const LONGEST_WAIT = 0.6;
 // How far a photo travels while the page scrolls past it, in pixels each way.
 const DRIFT = 20;
+// How far to the right a `photo-right` photo starts, in pixels.
+const SLIDE = 80;
 
 const PHOTO_HIDDEN = "inset(0% 0% 100% 0%)";
 const PHOTO_SHOWN = "inset(0% 0% 0% 0%)";
@@ -49,6 +51,8 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
             gsap.set(el, { scaleX: 0, transformOrigin: "left center" });
           } else if (kind === "photo") {
             gsap.set(el, { clipPath: PHOTO_HIDDEN });
+          } else if (kind === "photo-right") {
+            gsap.set(el, { opacity: 0, x: SLIDE });
           } else {
             gsap.set(el, { opacity: 0, y: 40 });
           }
@@ -64,6 +68,9 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
             gsap.to(el, { scaleX: 1, duration: 0.8, delay, ease: "power2.inOut" });
           } else if (kind === "photo") {
             gsap.to(el, { clipPath: PHOTO_SHOWN, duration: 0.8, delay, ease: "power2.inOut", clearProps: "clipPath" });
+          } else if (kind === "photo-right") {
+            // Only `x`: the parallax drift of the same element moves its `y`.
+            gsap.to(el, { opacity: 1, x: 0, duration: 0.8, delay, ease: "power3.out" });
           } else {
             gsap.to(el, { opacity: 1, y: 0, duration: 0.7, delay, ease: "power3.out", clearProps: "transform" });
           }
