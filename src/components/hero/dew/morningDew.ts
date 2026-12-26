@@ -34,7 +34,7 @@ const el = (tag: string, attrs: Attrs, parent: Element) => {
   return node as SVGGraphicsElement;
 };
 
-export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, opts: DewOptions = DESKTOP_DEW, onLand?: () => void): () => void {
+export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, opts: DewOptions = DESKTOP_DEW, onPulseEnd?: () => void): () => void {
   const anims: Animation[] = [];
   const timers: number[] = [];
   const animate = (node: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
@@ -140,9 +140,6 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
     ], { delay: impact, duration: 620 + Math.random() * 200, easing: "ease-out" });
   }
 
-  // The drop then rolls on: BranchDrop takes it from here.
-  if (onLand) timers.push(window.setTimeout(onLand, impact));
-
   /* ---- the wave of light ---- */
   const t0 = impact + 40;
   let end = t0;
@@ -165,6 +162,9 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
     const p = el("path", { d: tertiaryPath(seg), stroke: "var(--dew-gold)", "stroke-width": 1.3, opacity: 0.7 }, glow) as SVGGeometryElement;
     end = Math.max(end, draw(p, t0 + (dist / SPEED) * 1000 * 1.05 + 220, SPEED * 0.6));
   }
+
+  // The light has run through the whole leaf: only now the drop rolls on (BranchDrop).
+  if (onPulseEnd) timers.push(window.setTimeout(onPulseEnd, end));
 
   animate(glow, [{ opacity: 1 }, { opacity: 0 }], { delay: end + 350, duration: 2400, easing: "ease-in-out" });
 

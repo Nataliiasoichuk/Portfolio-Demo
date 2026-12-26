@@ -65,7 +65,7 @@ export default function DewAnimation() {
         const impact = Math.round(opts.impactAt * MIDRIB_STEPS);
         route.setAttribute("d", polylinePath(leaf.midrib.slice(JOINT_AT, impact + 1).reverse()));
         stop = playMorningDew(glow, fx, leaf, opts, () => {
-          route.dataset.landed = "true";
+          route.dataset.settled = "true";
         });
       }, AFTER_INTRO_MS);
     });
@@ -73,7 +73,7 @@ export default function DewAnimation() {
       cancelled = true;
       window.clearTimeout(timer);
       stop?.();
-      delete route.dataset.landed;
+      delete route.dataset.settled;
     };
   }, [leaf]);
 

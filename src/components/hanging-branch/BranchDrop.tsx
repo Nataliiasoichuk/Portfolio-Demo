@@ -10,6 +10,8 @@ const LINE = 0.72;
 const SPEED = 520;
 const HURRY = 4;
 const SAMPLE = 6;
+// How long the drop takes to fade in, ms.
+const APPEAR = 600;
 
 const gap = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -69,9 +71,10 @@ export function BranchDrop({ segments }: { segments: Segment[] }) {
         const leaf = document.querySelector<SVGPathElement>("[data-dew-route]");
         let route: ReturnType<typeof buildRoute> | null = null;
 
+        let shown = 0;
         const tick = (_time: number, delta: number) => {
-          // Waits for the drop of the first screen to land.
-          if (leaf && !leaf.dataset.landed) return;
+          // Waits until the light of the first drop has run through the leaf.
+          if (leaf && !leaf.dataset.settled) return;
           route ??= buildRoute(svg, leaf);
           const { points, lengths, due } = route;
           if (points.length < 2) return;
@@ -89,7 +92,8 @@ export function BranchDrop({ segments }: { segments: Segment[] }) {
           const b = points[i];
           const k = gsap.utils.clamp(0, 1, (travelled.current - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1));
 
-          gsap.set(node, { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, opacity: 1 });
+          shown = Math.min(1, shown + delta / APPEAR);
+          gsap.set(node, { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, opacity: shown });
           // Stretches along the way while it rolls; round again when it rests.
           const stretch = 1 + Math.min(0.5, (step / Math.max(delta, 1)) * 0.6);
           const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + (behind < 0 ? 180 : 0);
