@@ -13,6 +13,8 @@ export type Segment = {
   joint?: Point;
   /** The segment ends on the leaves of a card: the drop rests there. */
   rest?: boolean;
+  /** The branch leaving the screen: the drop does not follow it. */
+  exit?: boolean;
 };
 
 /** A leaf 50 units long that starts at 0,0 and points to the right. */
@@ -117,6 +119,7 @@ export function buildBranch(tops: Point[], width: number, start: Point | null): 
       const end = last.y - TOUCH;
       segments.push({
         key: "end",
+        exit: true,
         d: `M${f(last.x)} ${f(end)}` + c(last.x - 100, end, last.x - 190, end - 74, -10, end - 44),
         step: row.length * 2 - 1,
       });

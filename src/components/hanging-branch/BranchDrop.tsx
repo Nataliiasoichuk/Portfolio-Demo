@@ -40,7 +40,7 @@ function buildRoute(svg: SVGSVGElement, leaf: SVGPathElement | null) {
   const branchFrom = points.length;
   // Points where a pair of leaves is: the joint with the big leaf and the top of every card.
   const stops = new Set<number>();
-  svg.parentElement?.querySelectorAll<SVGPathElement>("[data-branch]").forEach((path) => {
+  svg.parentElement?.querySelectorAll<SVGPathElement>("[data-branch]:not([data-exit])").forEach((path) => {
     const part = sample(path);
     const last = points.at(-1);
     if (last && gap(last, part[0]) > SAMPLE * 2) {
@@ -70,7 +70,7 @@ function buildRoute(svg: SVGSVGElement, leaf: SVGPathElement | null) {
 
 /**
  * The dew drop that rolls on after it has landed on the big leaf: down to the branch, past every
- * card and off the screen. It follows the scroll, forwards and back. Hidden with reduced motion.
+ * card, where it stays. It follows the scroll, forwards and back. Hidden with reduced motion.
  * Without the first screen (Storybook) it starts at the beginning of the branch.
  */
 export function BranchDrop({ segments }: { segments: Segment[] }) {
@@ -108,8 +108,13 @@ export function BranchDrop({ segments }: { segments: Segment[] }) {
           const behind = wanted - travelled.current;
           const step = Math.min(Math.abs(behind), Math.max(SPEED, Math.abs(behind) * HURRY) * (Math.min(delta, 50) / 1000));
           const next = travelled.current + Math.sign(behind) * step;
-          // Going forward it stops on every pair of leaves that is still on the screen.
-          const rest = rests.find((at) => at > travelled.current + 0.5 && at <= next + 0.5);
+          // Forwards and back it stops on every pair of leaves on the way.
+          const passed = rests.filter((at) =>
+            behind > 0
+              ? at > travelled.current + 0.5 && at <= next + 0.5
+              : at < travelled.current - 0.5 && at >= next - 0.5,
+          );
+          const rest = behind > 0 ? passed[0] : passed.at(-1);
           travelled.current = rest ?? next;
 
           let i = lengths.findIndex((l) => l >= travelled.current);
@@ -119,10 +124,12 @@ export function BranchDrop({ segments }: { segments: Segment[] }) {
           const k = gsap.utils.clamp(0, 1, (travelled.current - lengths[i - 1]) / (lengths[i] - lengths[i - 1] || 1));
           const end = lengths[lengths.length - 1];
 
-          if (rest !== undefined && a.y > line - window.innerHeight * LINE) resting.current = REST;
+          // No rest where nobody sees it.
+          const screen = a.y + svg.getBoundingClientRect().top;
+          if (rest !== undefined && screen > 0 && screen < window.innerHeight) resting.current = REST;
           gsap.set(node, { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
           gsap.to(node, {
-            // Off the screen it goes out; where the way ends on leaves (one card per row) it stays.
+            // It stays where the way ends; without leaves there (nothing to rest on) it goes out.
             opacity: travelled.current >= end - 1 && !rests.some((at) => at >= end - 1) ? 0 : 1,
             duration: 0.3,
             overwrite: "auto",
