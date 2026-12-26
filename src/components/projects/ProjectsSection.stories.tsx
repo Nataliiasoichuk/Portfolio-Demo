@@ -24,10 +24,10 @@ const meta = {
 Немає: проєкти задані в компоненті.
 
 ### Варіанти і стани
-Горизонтального гортання немає: на телефоні картки одна під одною, від 640 px по дві в ряд (третя під ними), від 1024 px три в ряд, середня нижче (\`lg:mt-offset\`).
+Горизонтального гортання немає: на телефоні картки одна під одною, від 640 px по дві в ряд (третя під ними), від 1024 px три в ряд, середня нижче (\`lg:mt-offset\`). Картки висять на гілці \`HangingBranch\`.
 
 ### Токени
-\`canvas\`, \`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-body\`, \`text-label\` (підпис секції), \`max-w-page\`, \`py-section\`, \`mt-block\`, \`lg:mt-offset\`. Відступи: \`gap-8\` (телефон), \`gap-6\`, \`gap-4\`, \`px-6\`.
+\`canvas\`, \`ink\`, \`ink-muted\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-body\`, \`text-label\` (підпис секції), \`max-w-page\`, \`py-section\`, \`mt-block\`, \`mt-section\`, \`lg:mt-offset\`. Відступи: \`gap-x-6\`, \`gap-y-section\` (місце для гілки), \`gap-6\`, \`gap-4\`, \`px-6\`.
 
 ### Коли використовувати
 На головній після першого екрана.

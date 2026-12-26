@@ -84,6 +84,8 @@ export default function DewAnimation() {
         {/* Petiole: the stem that closes the leaf below the first screen */}
         <path d={PETIOLE} strokeWidth={4.5} />
       </g>
+      {/* Where the branch of the Projects section starts: the end of the petiole */}
+      <circle data-branch-start="" cx={1259} cy={1188} r={1} fill="none" />
       <g ref={glowRef} fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#dew-glow)" />
       <g ref={fxRef} className="dew__fx" />
     </svg>

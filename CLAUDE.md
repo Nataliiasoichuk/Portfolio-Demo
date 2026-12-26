@@ -41,6 +41,7 @@
 - `Button` (`src/components/button`): варіанти `primary`, `secondary`, `outline`, розміри `md`, `sm`, стрілка, `disabled`; з `href` стає посиланням.
 - `ProjectCard` (`src/components/project-card`): картка проєкту з обкладинкою (або заглушкою), номером, назвою, типом або роллю з роком, тегами, коротким описом і посиланням на кейс; `disabled`, коли сторінки кейсу ще немає. Обкладинка завжди заповнює рамку 5:6 (`object-cover`), тому файл обкладинки має бути 5:6 (наприклад 1616×1939): горизонтальний макет ставимо по центру, а фон над і під ним добудовуємо кольором з країв, щоб нічого не обрізалось.
 - `ProjectsSection` (`src/components/projects`): блок «Projects» на головній: до трьох `ProjectCard` і кнопка «All work». Картки приходять пропом `projects` зі сторінки (опубліковані кейси з Keystatic); без пропа показує три вимкнені заглушки (для Storybook).
+- `HangingBranch` і `HangingLeaves` (`src/components/hanging-branch`): гілка від черешка великого листка, на якій «висять» картки блоку «Projects» на головній; у точці дотику два листочки (проп `hanging` у `ProjectCard`, без паралаксу обкладинки). Гілка починається з `[data-branch-start]` у `DewAnimation`.
 - `WorkGrid` (`src/components/work`): сітка карток (1 / 2 / 3 колонки), для списку /work, блоку «Other work» і головної.
 - `SiteHeader` (`src/components/site-header`): шапка внутрішніх сторінок: логотип NS. і `Nav` (Work, About Me, Contact).
 - `CaseBody` (`src/components/case`): текст кейсу з Keystatic (Markdoc → React зі стилями з токенів); картинки з реальними width і height з файлу. Серверний компонент з файлами, тому історії в Storybook немає.
@@ -62,6 +63,7 @@
 - Поява першого екрана: `PageIntro` / `usePageIntro` (`src/components/page-intro`), до 1,5 с (виняток: літери заголовка головної, до 2,5 с). Позначки `data-intro="logo|title|letters|text|button|photo"` (`title` по словах, `letters` по літерах справа, лише заголовок головної) всередині `data-intro-root`; до старту їх ховає CSS у `globals.css` (лише з JavaScript і без «Зменшити рух», запобіжник 4 с).
 - Поява при скролі: `ScrollReveal` / `useScrollReveal` (`src/components/scroll-reveal`). `data-reveal="title|item|line|photo"`, `data-parallax` для фото, усередині `data-reveal-root`. Кожна поява 500–800 мс і лише один раз. Кожен новий екран розмічаємо так, а не анімуємо секцію цілим блоком.
 - Розділювачі робимо компонентом `Line` (`src/components/line`), а не `border-t` / `border-b`, щоб вони малювались.
+- Гілка карток домальовується через `stroke-dashoffset` (виняток із того ж правила).
 - Фото розкривається через `clip-path` (виняток із правила про `transform` і `opacity`).
 - Виняток: анімація листка на першому екрані (`src/components/hero/DewAnimation.tsx`) написана без GSAP, не переписуємо без прохання.
 

@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { HangingLeaves } from "../hanging-branch/HangingLeaves";
 
 export type ProjectCardProps = {
   /** Two-digit number shown before the title, for example "01". */
@@ -26,6 +27,8 @@ export type ProjectCardProps = {
   priority?: boolean;
   /** Case page is not ready yet: shows "Case coming soon" and no link. */
   disabled?: boolean;
+  /** The cover hangs on two leaves, for `HangingBranch`. The cover then does not drift on scroll. */
+  hanging?: boolean;
   className?: string;
 };
 
@@ -47,21 +50,25 @@ export function ProjectCard({
   coverAlt = "",
   priority = false,
   disabled = false,
+  hanging = false,
   className = "",
 }: ProjectCardProps) {
   const isLink = Boolean(href) && !disabled;
   const roleYear = [role, year].filter(Boolean).join(" · ");
   const body = (
     <>
-      <div
-        data-reveal="photo"
-        data-parallax=""
-        className="relative flex aspect-cover w-full items-center justify-center overflow-hidden rounded-card bg-surface">
-        {cover ? (
-          <Image src={cover} alt={coverAlt} fill priority={priority} sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
-        ) : (
-          <span className="font-body text-caption uppercase text-ink">Project cover · mockup</span>
-        )}
+      <div data-hang={hanging ? "" : undefined} className="relative">
+      {hanging ? <HangingLeaves /> : null}
+        <div
+          data-reveal="photo"
+          data-parallax={hanging ? undefined : ""}
+          className="relative flex aspect-cover w-full items-center justify-center overflow-hidden rounded-card bg-surface">
+          {cover ? (
+            <Image src={cover} alt={coverAlt} fill priority={priority} sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
+          ) : (
+            <span className="font-body text-caption uppercase text-ink">Project cover · mockup</span>
+          )}
+        </div>
       </div>
       <div className="flex gap-4">
         <span className="font-display text-card-title text-accent">{index}</span>
