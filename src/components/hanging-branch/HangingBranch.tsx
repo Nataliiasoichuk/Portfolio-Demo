@@ -99,7 +99,7 @@ export function HangingBranch() {
         <g className="branch-vein fill-none opacity-(--vein-opacity)" strokeLinecap="round" strokeLinejoin="round">
           {segments.map((s) => (
             <g key={s.key} data-segment={s.key} data-step={s.step}>
-              <path data-branch="" data-from-joint={s.joint ? "" : undefined} data-rest={s.rest ? "" : undefined} data-exit={s.exit ? "" : undefined} data-goal={s.goal ? "" : undefined} d={s.d} />
+              <path data-branch="" data-from-joint={s.joint ? "" : undefined} data-rest={s.rest ? "" : undefined} d={s.d} />
               {s.leaf && (
                 <g transform={`translate(${s.leaf.x} ${s.leaf.y}) rotate(${s.leaf.angle}) scale(0.5)`}>
                   <g data-branch-leaf="">
