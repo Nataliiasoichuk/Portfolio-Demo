@@ -1,0 +1,19 @@
+/* The branch and its leaves are drawn like the side veins of the big leaf (DewAnimation):
+   accent, 2.3 units wide on the desktop artboard, scaled with the first screen
+   (--hero-zoom; the leaf itself is 0.8 of that on the tablet and 0.6 on the phone). */
+.branch-vein {
+  --vein-opacity: 0.62;
+  stroke: var(--color-accent);
+  stroke-width: calc(2.3px * var(--hero-zoom, 1));
+}
+
+@media (max-width: 1023px) {
+  .branch-vein { stroke-width: calc(1.84px * var(--hero-zoom, 1)); }
+}
+
+@media (max-width: 599px) {
+  .branch-vein {
+    --vein-opacity: 0.4;
+    stroke-width: calc(1.38px * var(--hero-zoom, 1));
+  }
+}

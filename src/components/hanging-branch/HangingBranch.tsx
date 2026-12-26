@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { buildBranch, leafOutline, leafVein, type Point, type Segment } from "./geometry";
+import "./branch.css";
 
 // Position inside `root` without transforms: cards that are still sliding in do not count.
 function place(el: HTMLElement, root: HTMLElement): Point {
@@ -83,7 +84,7 @@ export function HangingBranch() {
 
   return (
     <svg ref={ref} aria-hidden focusable="false" className="pointer-events-none absolute left-0 top-0 h-full w-full overflow-visible">
-      <g className="fill-none stroke-accent stroke-2" strokeLinecap="round" strokeLinejoin="round">
+      <g className="branch-vein fill-none opacity-(--vein-opacity)" strokeLinecap="round" strokeLinejoin="round">
         {segments.map((s) => (
           <g key={s.key} data-segment={s.key} data-step={s.step}>
             <path data-branch="" d={s.d} />
