@@ -20,7 +20,18 @@ export const leafOutline = "M0 0C8 -18 32 -22 50 0C32 22 8 18 0 0Z";
 export const leafVein = "M0 0C14 -3 26 -2 38 0";
 
 /** How far above the top of a cover the branch touches it: the leaves hide the joint. */
-const TOUCH = 6;
+export const TOUCH = 6;
+
+/** Top centre of `el` inside `root`, without transforms: cards that are still sliding in do not count. */
+export function place(el: HTMLElement, root: HTMLElement): Point {
+  let x = el.offsetWidth / 2;
+  let y = 0;
+  for (let node: HTMLElement | null = el; node && node !== root; node = node.offsetParent as HTMLElement | null) {
+    x += node.offsetLeft;
+    y += node.offsetTop;
+  }
+  return { x, y };
+}
 
 const f = (v: number) => v.toFixed(1);
 const c = (x1: number, y1: number, x2: number, y2: number, x: number, y: number) =>

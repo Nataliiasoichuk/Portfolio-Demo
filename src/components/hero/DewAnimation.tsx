@@ -7,7 +7,7 @@ import { DESKTOP_DEW, type DewOptions, playMorningDew } from "./dew/morningDew";
 // On smaller artboards the leaf is scaled and shifted (see styles.css), so the drop
 // lands higher up the midrib, in a spot that is free of the headline and portrait.
 const DEW_BY_SCREEN: { query: string; opts: DewOptions }[] = [
-  { query: "(max-width: 599px)", opts: { impactAt: 0.75, fall: 190, dropScale: 1.7 } },
+  { query: "(max-width: 599px)", opts: { impactAt: 0.67, fall: 190, dropScale: 1.7 } },
   { query: "(max-width: 1023px)", opts: { impactAt: 0.7, fall: 60, dropScale: 1.35 } },
 ];
 
@@ -30,13 +30,16 @@ function taperedEnd(midrib: Point[]) {
 
 // The drop waits for the first screen to appear (PageIntro): drawing both at once stutters.
 const AFTER_INTRO_MS = 2200;
+// A visitor who scrolls does not wait: the drop falls at once and everything plays this much faster.
+const HURRY = 4;
+const SCROLLED = 40;
 
 const dewOptions = () => DEW_BY_SCREEN.find((s) => window.matchMedia(s.query).matches)?.opts ?? DESKTOP_DEW;
 
 /**
  * Golden leaf veins behind the first screen, with the "Morning dew" intro:
  * a dew drop falls on the midrib and a pulse of golden light runs through the veins.
- * Plays once per page load; skipped when the visitor prefers reduced motion.
+ * Plays once per page load, faster if the visitor scrolls before it ends; skipped when the visitor prefers reduced motion.
  */
 export default function DewAnimation() {
   const leaf = useMemo(() => buildLeaf(), []);
@@ -50,26 +53,42 @@ export default function DewAnimation() {
     const route = routeRef.current;
     if (!glow || !fx || !route) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let stop: (() => void) | undefined;
+    let dew: ReturnType<typeof playMorningDew> | undefined;
     let cancelled = false;
     let timer = 0;
+    let hurried = false;
+    const start = () => {
+      window.clearTimeout(timer);
+      const opts = dewOptions();
+      // The way down from where the drop lands: the midrib, then the petiole.
+      const impact = Math.round(opts.impactAt * MIDRIB_STEPS);
+      route.setAttribute("d", polylinePath(leaf.midrib.slice(JOINT_AT, impact + 1).reverse()));
+      dew = playMorningDew(glow, fx, leaf, opts, () => {
+        route.dataset.settled = "true";
+      });
+      if (hurried) dew.hurry(HURRY);
+    };
+    let ready = false;
+    const onScroll = () => {
+      if (hurried || window.scrollY <= SCROLLED) return;
+      hurried = true;
+      if (dew) dew.hurry(HURRY);
+      else if (ready) start();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     // Start once the fonts are in, so the headline does not jump while the drop falls.
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
       if (cancelled) return;
-      timer = window.setTimeout(() => {
-        const opts = dewOptions();
-        // The way down from where the drop lands: the midrib, then the petiole.
-        const impact = Math.round(opts.impactAt * MIDRIB_STEPS);
-        route.setAttribute("d", polylinePath(leaf.midrib.slice(JOINT_AT, impact + 1).reverse()));
-        stop = playMorningDew(glow, fx, leaf, opts, () => {
-          route.dataset.settled = "true";
-        });
-      }, AFTER_INTRO_MS);
+      ready = true;
+      timer = window.setTimeout(start, AFTER_INTRO_MS);
+      // The page may open already scrolled.
+      onScroll();
     });
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
-      stop?.();
+      window.removeEventListener("scroll", onScroll);
+      dew?.stop();
       delete route.dataset.settled;
     };
   }, [leaf]);

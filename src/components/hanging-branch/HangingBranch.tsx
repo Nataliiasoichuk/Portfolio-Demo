@@ -2,27 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { buildBranch, leafOutline, leafVein, type Point, type Segment } from "./geometry";
+import { buildBranch, leafOutline, leafVein, place, type Segment } from "./geometry";
 import "./branch.css";
 import { BranchDrop } from "./BranchDrop";
 import { LeafPair } from "./HangingLeaves";
-
-// Position inside `root` without transforms: cards that are still sliding in do not count.
-function place(el: HTMLElement, root: HTMLElement): Point {
-  let x = el.offsetWidth / 2;
-  let y = 0;
-  for (let node: HTMLElement | null = el; node && node !== root; node = node.offsetParent as HTMLElement | null) {
-    x += node.offsetLeft;
-    y += node.offsetTop;
-  }
-  return { x, y };
-}
 
 /**
  * One-line branch that the cards of a section hang on. It starts at the stem of the big leaf on the
  * first screen (`[data-branch-start]`) or at the right edge, and touches the top of every
  * `[data-hang]` element of its parent. The parent must be `relative`.
- * Each part draws itself once when it is scrolled into view.
+ * Each part draws itself once when it is scrolled into view. Below 1024 px the lines are hidden
+ * (branch.css): only the leaves at the joint and on the cards are left.
  */
 export function HangingBranch() {
   const ref = useRef<SVGSVGElement>(null);

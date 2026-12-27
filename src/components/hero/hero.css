@@ -154,7 +154,7 @@
 /* ---------- Tablet artboard: 768 × 834 (Figma "Screen 1 — Hero (C2) · Tablet 768") ---------- */
 @media (max-width: 1023px) {
   .hero { width: 768px; height: 834px; }
-  .dew { left: -180px; top: 24px; width: 1152px; height: 960px; }
+  .dew { left: -280px; top: 24px; width: 1152px; height: 960px; }
   .hero__fade {
     background: linear-gradient(to right, var(--color-canvas) 0%, color-mix(in srgb, var(--color-canvas) 90%, transparent) 30%, color-mix(in srgb, var(--color-canvas) 0%, transparent) 56%);
   }
@@ -181,7 +181,7 @@
 /* ---------- Phone artboard: 390 × 753 (Figma "Screen 1 — Hero (C2) · Mobile 390", without the photo) ---------- */
 @media (max-width: 599px) {
   .hero { width: 390px; height: 753px; }
-  .dew { left: -260px; top: 142px; width: 864px; height: 720px; }
+  .dew { left: -400px; top: 142px; width: 864px; height: 720px; }
   .dew__veins { opacity: 0.4; }
   .hero__fade, .hero__rail, .hero__scroll { display: none; }
   .hero__leaf { top: 72px; width: 390px; height: 96px; }

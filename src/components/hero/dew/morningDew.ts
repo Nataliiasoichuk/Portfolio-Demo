@@ -34,9 +34,8 @@ const el = (tag: string, attrs: Attrs, parent: Element) => {
   return node as SVGGraphicsElement;
 };
 
-export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, opts: DewOptions = DESKTOP_DEW, onPulseEnd?: () => void): () => void {
+export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, opts: DewOptions = DESKTOP_DEW, onPulseEnd?: () => void) {
   const anims: Animation[] = [];
-  const timers: number[] = [];
   const animate = (node: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
     const a = node.animate(frames, { fill: "both", ...opts });
     anims.push(a);
@@ -164,14 +163,18 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
   }
 
   // The light has run through the whole leaf: only now the drop rolls on (BranchDrop).
-  if (onPulseEnd) timers.push(window.setTimeout(onPulseEnd, end));
+  // Counted by an animation, not a timer, so that hurrying up moves this moment too.
+  if (onPulseEnd) animate(glow, [], { duration: end }).onfinish = onPulseEnd;
 
   animate(glow, [{ opacity: 1 }, { opacity: 0 }], { delay: end + 350, duration: 2400, easing: "ease-in-out" });
 
-  return () => {
-    timers.forEach((t) => window.clearTimeout(t));
-    anims.forEach((a) => a.cancel());
-    glow.replaceChildren();
-    fx.replaceChildren();
+  return {
+    /** Plays the rest of the animation `rate` times faster. */
+    hurry: (rate: number) => anims.forEach((a) => a.updatePlaybackRate(rate)),
+    stop: () => {
+      anims.forEach((a) => a.cancel());
+      glow.replaceChildren();
+      fx.replaceChildren();
+    },
   };
 }
