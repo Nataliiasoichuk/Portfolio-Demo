@@ -10,7 +10,7 @@ const siteUrl = "https://portfolio-demo-pi-rust.vercel.app";
 
 const homeTitle = "Nataliia Soichuk — UX/UI Designer Portfolio";
 const homeDescription =
-  "Portfolio of Nataliia Soichuk, junior UX/UI designer. Three study projects and the thinking behind them.";
+  "Portfolio of Nataliia Soichuk, junior UX/UI designer. Two study projects and the thinking behind them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
