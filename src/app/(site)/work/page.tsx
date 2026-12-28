@@ -27,7 +27,7 @@ export default async function WorkPage() {
               <p data-intro="text" className="font-body text-label uppercase text-accent">Selected work</p>
               <h1 data-intro="title" className="font-display text-heading text-ink lg:text-title">Work</h1>
             </div>
-            <p data-intro="text" className="font-body text-body text-ink-muted">
+            <p className="font-body text-body text-ink-muted">
               Study projects. Each case shows the problem, my design process and the result.
             </p>
           </header>

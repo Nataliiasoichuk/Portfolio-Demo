@@ -44,7 +44,8 @@ export default function CasePage({ params }: Props) {
   return (
     <Suspense
       fallback={
-        <div className="px-6 lg:px-offset pb-section pt-8">
+        // Fills the window, so the footer does not jump down when the case arrives.
+        <div className="min-h-screen px-6 lg:px-offset pb-section pt-8">
           <p className="mx-auto max-w-page font-body text-body text-ink-muted">Loading the case…</p>
         </div>
       }
@@ -90,7 +91,7 @@ async function Case({ params }: Props) {
               <div className="flex flex-col gap-4 lg:col-span-2">
                 <p data-intro="text" className="font-body text-label uppercase text-accent">Case study</p>
                 <h1 data-intro="title" className="font-display text-lead text-ink lg:text-heading">{summary.name}</h1>
-                <p data-intro="text" className="font-body text-body text-ink-muted">{summary.summary}</p>
+                <p className="font-body text-body text-ink-muted">{summary.summary}</p>
               </div>
               <dl data-intro="text" className="flex flex-col gap-4">
                 {meta.map((m) => (

@@ -73,7 +73,7 @@ export default function Hero() {
             </Link>
           ))}
           <span className="nav__divider" aria-hidden />
-          <a className="btn-resume" href="/Nataliia-Soichuk-CV.pdf" download>
+          <a className="btn-resume" href="/Nataliia-Soichuk-CV.pdf" download aria-label="Download Resume">
             <span className="btn-resume__full">Download Resume</span>
             <span className="btn-resume__short" aria-hidden>Resume ↓</span>
           </a>
