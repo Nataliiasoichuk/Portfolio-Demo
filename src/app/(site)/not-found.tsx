@@ -7,7 +7,7 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <PageIntro>
-        <main className="px-6 pb-section pt-section">
+        <main className="px-6 lg:px-offset pb-section pt-section">
           <div className="mx-auto flex max-w-page flex-col items-start gap-6">
             <p data-intro="text" className="font-body text-label uppercase text-accent">404</p>
             <h1 data-intro="title" className="font-display text-heading text-ink">Page not found</h1>

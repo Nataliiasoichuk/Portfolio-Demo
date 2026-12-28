@@ -44,7 +44,7 @@ export default function CasePage({ params }: Props) {
   return (
     <Suspense
       fallback={
-        <div className="px-6 pb-section pt-8">
+        <div className="px-6 lg:px-offset pb-section pt-8">
           <p className="mx-auto max-w-page font-body text-body text-ink-muted">Loading the case…</p>
         </div>
       }
@@ -77,7 +77,7 @@ async function Case({ params }: Props) {
       {/* The key replays the intro and rebuilds the title when another case opens. */}
       <ScrollReveal key={`reveal:${slug}:${summary.name}`}>
       <PageIntro key={`${slug}:${summary.name}`}>
-        <article className="px-6 pb-section pt-8">
+        <article className="px-6 lg:px-offset pb-section pt-8">
           <div className="mx-auto max-w-page">
             <Link
               data-intro="button"
@@ -129,7 +129,7 @@ async function Case({ params }: Props) {
       </ScrollReveal>
       {others.length > 0 ? (
         <ScrollReveal key={`others:${slug}`}>
-          <section aria-labelledby="other-work" className="px-6 pb-section">
+          <section aria-labelledby="other-work" className="px-6 lg:px-offset pb-section">
             <Line className="mx-auto max-w-page" />
             <div className="mx-auto max-w-page pt-block">
               <h2 id="other-work" data-reveal="title" className="font-display text-lead text-ink lg:text-heading">

@@ -20,7 +20,7 @@ export default async function WorkPage() {
   return (
     <ScrollReveal>
     <PageIntro>
-      <section className="px-6 pb-section pt-8">
+      <section className="px-6 lg:px-offset pb-section pt-8">
         <div className="mx-auto max-w-page">
           <header className="grid gap-6 lg:grid-cols-3 lg:items-end">
             <div className="flex flex-col gap-4 lg:col-span-2">

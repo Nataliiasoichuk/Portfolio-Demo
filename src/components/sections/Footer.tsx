@@ -9,7 +9,7 @@ const links = [
  */
 export function Footer() {
   return (
-    <footer className="px-6 pb-8">
+    <footer className="px-6 lg:px-offset pb-offset">
       <Line className="mx-auto max-w-page" />
       <ul className="mx-auto flex max-w-page flex-col gap-3 pt-8 sm:flex-row sm:justify-between">
         {links.map((link) => (

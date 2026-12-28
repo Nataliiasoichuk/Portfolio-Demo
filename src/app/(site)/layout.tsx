@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { fontVariables } from "../fonts";
 import "../globals.css";
+import { FloatingActions } from "@/components/floating-actions/FloatingActions";
 import { defaultShareImage } from "@/lib/seo";
 
 // Address of the live site, so that share pictures get a full link.
@@ -28,7 +29,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <FloatingActions />
+      </body>
     </html>
   );
 }
