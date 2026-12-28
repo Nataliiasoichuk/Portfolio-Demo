@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
     "/": ["./content/work/**/*", "./public/images/work/**/*"],
     "/work": ["./content/work/**/*", "./public/images/work/**/*"],
     "/work/[slug]": ["./content/work/**/*", "./public/images/work/**/*"],
-    "/404-preview/[variant]": ["./content/work/**/*", "./public/images/work/**/*"],
   },
   // Storybook is built into public/storybook (see the build script). Next.js does not
   // serve a folder's index.html, so send /storybook there. Storybook needs the
