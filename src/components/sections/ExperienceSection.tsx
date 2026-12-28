@@ -9,7 +9,7 @@ const strengths = [
   },
   {
     title: "UX/UI Design",
-    text: "User flows, wireframes, prototypes, and interface design for web and mobile experience",
+    text: "User flows, wireframes, prototypes, and interface design for web and mobile experiences.",
   },
 ];
 
