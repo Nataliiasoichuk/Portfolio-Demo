@@ -50,11 +50,20 @@ export function FloatingActions({ alwaysVisible = false }: FloatingActionsProps)
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [atContact, setAtContact] = useState(false);
-  const visible = alwaysVisible || scrolled;
+  const [goingDown, setGoingDown] = useState(false);
+  const visible = alwaysVisible || (scrolled && !goingDown);
 
   useEffect(() => {
+    let lastY = window.scrollY;
     const update = () => {
       const height = window.innerHeight;
+      // Below 1024px the panel lies over the text, so it leaves while the visitor reads on.
+      // At the end of the page there is room for it. Tiny jitters do not count.
+      const atEnd = window.scrollY + height >= document.documentElement.scrollHeight - 8;
+      const moved = window.scrollY - lastY;
+      if (window.matchMedia("(min-width: 1024px)").matches || atEnd) setGoingDown(false);
+      else if (Math.abs(moved) >= 8) setGoingDown(moved > 0);
+      if (Math.abs(moved) >= 8) lastY = window.scrollY;
       // Wait until the whole first screen of the home page is gone; other pages have no hero.
       const hero = document.querySelector(".hero")?.getBoundingClientRect();
       setScrolled(hero && hero.height > 0 ? hero.bottom <= 0 : window.scrollY > height * 0.6);
