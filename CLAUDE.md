@@ -49,7 +49,7 @@
 - `TextField` (`src/components/text-field`): однорядкове поле з підписом, підказкою і помилкою; межа `ink-muted`, фон `canvas`; помилка завжди з іконкою й текстом; вимкнене поле завжди з видимою причиною. Використовується у формі Contact.
 - `TextArea` (`src/components/text-area`): багаторядкове поле, як `TextField`, для повідомлення.
 - `ContactForm` (`src/components/contact-form`): форма заявки (Name, Email, Message до 1000 символів); стани: помилка в полі, надсилання, збій, «надіслано». Надсилає через `src/lib/sendMessage.ts` → `src/app/api/contact/route.ts` (Resend, ключ `RESEND_API_KEY` у Vercel і `.env.local`).
-- `Hero` (`src/components/hero`): перший екран з лотосом на воді (форми в `dew/lotusGeometry.ts`); координати на трьох макетах (1440 / 768 / 390) — у власному `hero.css` (на телефоні фото немає, воно лише в About; кнопка одна, «View Projects», а «How I think» і «Contact Me» — посилання під нею), кольори лише з токенів (відтінки через `color-mix`). Посилання шапки й контактів не нижчі за 34 px, щоб на 1024 (масштаб 71 %) лишалися ≥ 24 px.
+- `Hero` (`src/components/hero`): перший екран з лотосом на воді (лінії з малюнка `water-bloom.svg` у `dew/lotusPaths.ts`, місця в `dew/lotusGeometry.ts`); координати на трьох макетах (1440 / 768 / 390) — у власному `hero.css` (на телефоні фото немає, воно лише в About; кнопка одна, «View Projects», а «How I think» і «Contact Me» — посилання під нею), кольори лише з токенів (відтінки через `color-mix`). Посилання шапки й контактів не нижчі за 34 px, щоб на 1024 (масштаб 71 %) лишалися ≥ 24 px.
 - Секції головної (`src/components/sections`): `HowIThinkSection`, `ExperienceSection` (What I bring), `AboutSection`, `ContactSection`, `Footer`. Кожна з історією в Storybook (розділ Sections).
 
 ## Анімації

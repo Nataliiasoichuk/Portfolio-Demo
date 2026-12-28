@@ -2,7 +2,8 @@
 // A clear dew drop forms above the lotus, falls onto the water and splashes; a pulse of golden
 // light then spreads over the rings on the water, up the petals and the axis, over the reflection,
 // and down to the two small leaves. After that the glow fades and a small drop rolls on (BranchDrop).
-import { axis, JOINT, MIRROR, PETALS, RIPPLES, TOP, WATER, X } from "./lotusGeometry";
+import { axis, JOINT, TOP, WATER, X } from "./lotusGeometry";
+import { MIDVEINS, PETALS, REFLECTION, RIBS, RIPPLES } from "./lotusPaths";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -150,27 +151,23 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, opts: DewOpti
   }
 
   // Ring after ring on the water.
-  RIPPLES.forEach(({ cx, cy, rx, ry, opacity }, i) => {
-    const ring = el("ellipse", { cx, cy, rx, ry, stroke: "var(--dew-gold)", "stroke-width": 2.2 - i * 0.3, opacity }, glow);
-    animate(ring, [{ opacity: 0, transform: "scale(.4)" }, { opacity: Math.min(1, opacity + 0.3), transform: "scale(1)" }], {
+  RIPPLES.forEach(({ d, width, opacity }, i) => {
+    const ring = line(d, width + 0.6, glow);
+    ring.style.transformOrigin = `${X}px ${WATER}px`;
+    animate(ring, [{ opacity: 0, transform: "scale(.4)" }, { opacity: Math.min(1, opacity + 0.2), transform: "scale(1)" }], {
       delay: t0 + i * 180,
       duration: 500,
       easing: "ease-out",
     });
   });
 
-  // The petals open in light, layer by layer with their veins, and the reflection answers under the water.
-  const mirrored = el("g", { transform: MIRROR, opacity: 0.45 }, glow);
+  // The petals open in light, layer by layer, then their veins; the reflection answers under the water.
   PETALS.forEach((layer, i) => {
-    for (const petal of layer) {
-      for (const d of petal.edges) {
-        end = Math.max(end, draw(line(d, 2.8, glow), t0 + 150 + i * 220, SPEED));
-        end = Math.max(end, draw(line(d, 2, mirrored), t0 + 450 + i * 220, SPEED));
-      }
-      const ribs = line(petal.ribs, 1, glow, 0);
-      animate(ribs, [{ opacity: 0 }, { opacity: 0.8 }], { delay: t0 + 500 + i * 220, duration: 700, easing: "ease-out" });
-    }
+    for (const d of layer) end = Math.max(end, draw(line(d, 2.8, glow), t0 + 150 + i * 220, SPEED));
   });
+  for (const d of MIDVEINS) end = Math.max(end, draw(line(d, 2, glow), t0 + 600, SPEED));
+  for (const d of REFLECTION) end = Math.max(end, draw(line(d, 1.8, glow, 0.5), t0 + 600, SPEED));
+  animate(line(RIBS, 1, glow, 0), [{ opacity: 0 }, { opacity: 0.8 }], { delay: t0 + 700, duration: 700, easing: "ease-out" });
 
   // The light has run through the whole flower: only now the drop rolls on (BranchDrop).
   // Counted by an animation, not a timer, so that hurrying up moves this moment too.

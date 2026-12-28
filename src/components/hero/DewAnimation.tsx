@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { axis, JOINT, MIRROR, PETALS, RIPPLES, TOP, WATER } from "./dew/lotusGeometry";
+import { axis, JOINT, TOP, WATER } from "./dew/lotusGeometry";
+import { FILLS, MIDVEINS, PETALS, REFLECTION, RIBS, RIPPLES } from "./dew/lotusPaths";
 import { DESKTOP_DEW, type DewOptions, playMorningDew } from "./dew/morningDew";
 
 // Smaller artboards shrink and shift the lotus (see hero.css), so the drop is made a bit bigger.
@@ -97,27 +98,25 @@ export default function DewAnimation() {
         </radialGradient>
       </defs>
 
-      <g className="dew__veins" fill="none" style={{ stroke: "var(--color-accent)" }} strokeLinecap="round" opacity={0.75}>
-        <g transform={MIRROR} strokeWidth={1.4} opacity={0.28}>
-          {PETALS.flat().flatMap((p) => p.edges).map((d) => (
-            <path key={d} d={d} />
-          ))}
-        </g>
-        {PETALS.flat().map(
-          (p) => p.fill && <path key={p.fill} d={p.fill} stroke="none" style={{ fill: "var(--color-surface)" }} opacity={0.7} />,
-        )}
-        {PETALS.flat().map((p) => (
-          <g key={p.ribs}>
-            <path d={p.ribs} strokeWidth={0.9} opacity={0.7} />
-            {p.edges.map((d) => (
-              <path key={d} d={d} strokeWidth={2.2} />
-            ))}
-          </g>
+      <g className="dew__veins" fill="none" style={{ stroke: "var(--color-accent)" }} strokeLinecap="round" strokeLinejoin="round" opacity={0.8}>
+        {FILLS.map((d) => (
+          <path key={d} d={d} stroke="none" style={{ fill: "var(--color-surface)" }} opacity={0.7} />
+        ))}
+        {REFLECTION.map((d) => (
+          <path key={d} d={d} strokeWidth={1.2} opacity={0.34} />
+        ))}
+        <path d={RIBS} strokeWidth={1} opacity={0.75} />
+        {MIDVEINS.map((d) => (
+          <path key={d} d={d} strokeWidth={1.5} />
+        ))}
+        {PETALS.flat().map((d) => (
+          <path key={d} d={d} strokeWidth={2.3} />
         ))}
         {RIPPLES.map((r) => (
-          <ellipse key={r.rx} {...r} strokeWidth={1.5} />
+          <path key={r.d} d={r.d} strokeWidth={r.width} opacity={r.opacity} />
         ))}
-        <path d={axis(TOP, JOINT[1])} strokeWidth={2.3} />
+        <path d={axis(TOP, WATER)} strokeWidth={1.3} />
+        <path d={axis(WATER, JOINT[1])} strokeWidth={2.4} opacity={0.75} />
       </g>
       {/* Where the branch of the Projects section starts: the end of the axis */}
       <circle data-branch-start="" cx={JOINT[0]} cy={JOINT[1]} r={1} fill="none" />
