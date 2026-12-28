@@ -42,7 +42,7 @@ export default function DewAnimation() {
     const start = () => {
       window.clearTimeout(timer);
       const opts = dewOptions();
-      // The way down from where the drop lands: the axis, to the two small leaves.
+      // The way down from where the drop lands: the stem, to its end (DropRipples).
       route.setAttribute("d", axis(WATER, JOINT[1]));
       dew = playMorningDew(glow, fx, opts, () => {
         route.dataset.settled = "true";
@@ -118,8 +118,6 @@ export default function DewAnimation() {
         <path d={axis(TOP, WATER)} strokeWidth={1.3} />
         <path d={axis(WATER, JOINT[1])} strokeWidth={2.4} opacity={0.75} />
       </g>
-      {/* Where the branch of the Projects section starts: the end of the axis */}
-      <circle data-branch-start="" cx={JOINT[0]} cy={JOINT[1]} r={1} fill="none" />
       <path ref={routeRef} data-dew-route="" fill="none" />
       <g ref={glowRef} fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#dew-glow)" />
       <g ref={fxRef} className="dew__fx" />

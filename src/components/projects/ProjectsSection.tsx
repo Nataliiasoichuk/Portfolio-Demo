@@ -1,4 +1,4 @@
-import { HangingBranch } from "../hanging-branch/HangingBranch";
+import { DropRipples } from "../drop-ripples/DropRipples";
 import { Button } from "../button/Button";
 import { ProjectCard, type ProjectCardProps } from "../project-card/ProjectCard";
 
@@ -22,7 +22,7 @@ export type ProjectsSectionProps = {
 export function ProjectsSection({ projects = placeholders }: ProjectsSectionProps) {
   return (
     <section id="projects" className="relative px-6 py-section">
-      <HangingBranch />
+      <DropRipples />
       <div className="mx-auto max-w-page">
         <header className="grid gap-6 lg:grid-cols-3 lg:items-end">
           <div className="flex flex-col gap-4 lg:col-span-2">
@@ -36,7 +36,7 @@ export function ProjectsSection({ projects = placeholders }: ProjectsSectionProp
         {/* No sideways scrolling: one card per row on phones, two from 640px, three from 1024px. */}
         <div className="mt-section grid gap-x-6 gap-y-section sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
-            <ProjectCard key={project.index} {...project} hanging className={i === 1 ? "lg:mt-offset" : ""} />
+            <ProjectCard key={project.index} {...project} dropTarget className={i === 1 ? "lg:mt-offset" : ""} />
           ))}
         </div>
         <div data-reveal="item" className="mt-block">

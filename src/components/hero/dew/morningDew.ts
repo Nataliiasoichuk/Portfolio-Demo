@@ -1,7 +1,7 @@
 // "Morning dew" intro animation for the first screen.
 // A clear dew drop forms above the lotus, falls onto the water and splashes; a pulse of golden
 // light then spreads over the rings on the water, up the petals and the axis, over the reflection,
-// and down to the two small leaves. After that the glow fades and a small drop rolls on (BranchDrop).
+// and down to the end of the stem. After that the glow fades and a small drop rolls on (DropRipples).
 import { axis, JOINT, TOP, WATER, X } from "./lotusGeometry";
 import { MIDVEINS, PETALS, REFLECTION, RIBS, RIPPLES } from "./lotusPaths";
 
@@ -144,7 +144,7 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, opts: DewOpti
   const line = (d: string, width: number, parent: Element, opacity = 1) =>
     el("path", { d, stroke: "var(--dew-gold)", "stroke-width": width, opacity }, parent) as SVGGeometryElement;
 
-  // Down the axis to the pair of small leaves, and up it to the top of the flower.
+  // Down the stem to its end, and up it to the top of the flower.
   for (const d of [axis(WATER, JOINT[1]), axis(WATER, TOP)]) {
     end = Math.max(end, draw(line(d, 4, glow), t0, SPEED));
     head(d, 6, t0, SPEED, 60);
@@ -169,7 +169,7 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, opts: DewOpti
   for (const d of REFLECTION) end = Math.max(end, draw(line(d, 1.8, glow, 0.5), t0 + 600, SPEED));
   animate(line(RIBS, 1, glow, 0), [{ opacity: 0 }, { opacity: 0.8 }], { delay: t0 + 700, duration: 700, easing: "ease-out" });
 
-  // The light has run through the whole flower: only now the drop rolls on (BranchDrop).
+  // The light has run through the whole flower: only now the drop rolls on (DropRipples).
   // Counted by an animation, not a timer, so that hurrying up moves this moment too.
   if (onPulseEnd) animate(glow, [], { duration: end }).onfinish = onPulseEnd;
 

@@ -8,8 +8,8 @@ export const X = 1165;
 export const TOP = 120;
 /** Where the petals meet on the water; the big drop lands here. */
 export const WATER = 668;
-/** The end of the axis under the pair of small leaves: the branch of the Projects section starts
-    here, and the dew drop and the pulse of light both stop here. */
+/** The lower end of the stem: the pulse of light stops here, and from here the small dew drop jumps
+    to the cards of the Projects section. */
 export const JOINT: Point = [X, 1145];
 
 /** Points of a straight part of the axis, for the light and the way of the drop. */
