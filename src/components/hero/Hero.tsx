@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import leafStrip from "./assets/leaf-strip.jpg";
+import petalsStrip from "./assets/petals-dew-strip.jpg";
 import portrait from "./assets/portrait.jpg";
 import dot from "./assets/dot.svg";
 import { usePageIntro } from "../page-intro/PageIntro";
@@ -53,7 +53,7 @@ export default function Hero() {
     <div ref={root} className="hero" data-intro-root="">
       <DewAnimation />
       <div className="hero__fade" aria-hidden />
-      <Image className="hero__leaf" src={leafStrip} alt="" priority />
+      <Image className="hero__leaf" src={petalsStrip} alt="" priority />
       <div className="hero__leaf-shade" aria-hidden />
 
       <header className="hero__header">
