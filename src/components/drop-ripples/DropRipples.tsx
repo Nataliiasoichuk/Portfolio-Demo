@@ -20,6 +20,8 @@ const TURN = 0.4;
 const FLIGHT = 0.6;
 // How long the drop takes to fade in, ms.
 const APPEAR = 600;
+// Room left between the buttons of the first screen and the drop, in pixels.
+const CLEAR = 16;
 // Cards with tops closer than this share a row.
 const SAME_ROW = 120;
 
@@ -59,7 +61,16 @@ function measureStem(svg: SVGSVGElement, stem: SVGPathElement | null) {
   const own = svg.getBoundingClientRect();
   const scale = box.width / from.viewBox.baseVal.width;
   const move = (p: Point) => ({ x: box.x - own.x + p.x * scale, y: box.y - own.y + p.y * scale });
-  return { start: move(stem.getPointAtLength(0)), end: move(stem.getPointAtLength(stem.getTotalLength())) };
+  const start = move(stem.getPointAtLength(0));
+  // The drop lies above the page, so where the buttons and links of the first screen cross the stem
+  // (the phone), it starts under them and not on top.
+  const block = document.querySelector(".hero .intro");
+  const sides = block?.getBoundingClientRect();
+  if (block && sides && start.x + own.x > sides.left && start.x + own.x < sides.right) {
+    const bottom = Math.max(...Array.from(block.querySelectorAll("a"), (a) => a.getBoundingClientRect().bottom));
+    start.y = Math.max(start.y, bottom - own.y + CLEAR);
+  }
+  return { start, end: move(stem.getPointAtLength(stem.getTotalLength())) };
 }
 
 /**
