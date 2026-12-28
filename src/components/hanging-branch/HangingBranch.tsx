@@ -8,7 +8,7 @@ import { BranchDrop } from "./BranchDrop";
 import { LeafPair } from "./HangingLeaves";
 
 /**
- * One-line branch that the cards of a section hang on. It starts at the stem of the big leaf on the
+ * One-line branch that the cards of a section hang on. It starts at the end of the lotus axis on the
  * first screen (`[data-branch-start]`) or at the right edge, and touches the top of every
  * `[data-hang]` element of its parent. The parent must be `relative`.
  * Each part draws itself once when it is scrolled into view. Below 1024 px the lines are hidden

@@ -29,8 +29,8 @@ function sample(path: SVGPathElement, move = (p: Point): Point => p, step = SAMP
 }
 
 /**
- * The way of the drop: down the big leaf from where it landed (`[data-dew-route]`) to the pair of
- * leaves at the joint. Without the big leaf it follows the branch to the leaves of the first card.
+ * The way of the drop: down the lotus axis from the water where it landed (`[data-dew-route]`) to the pair of
+ * leaves at the joint. Without the lotus it follows the branch to the leaves of the first card.
  */
 function buildRoute(svg: SVGSVGElement, leaf: SVGPathElement | null) {
   const points: Point[] = [];
@@ -57,7 +57,7 @@ function buildRoute(svg: SVGSVGElement, leaf: SVGPathElement | null) {
 }
 
 /**
- * The dew drop that rolls on after it has landed on the big leaf, down to the first pair of small
+ * The dew drop that rolls on after the big one has landed on the water, down to the first pair of small
  * leaves. It follows the scroll, forwards and back. On tablet and phone it then moves over to the
  * leaves of the first card. Hidden with reduced motion.
  * Without the first screen (Storybook) it starts at the beginning of the branch.
@@ -83,7 +83,7 @@ export function BranchDrop({ segments }: { segments: Segment[] }) {
         let shown = 0;
         let onCard = false;
         const tick = (_time: number, delta: number) => {
-          // Waits until the light of the first drop has run through the leaf.
+          // Waits until the light of the first drop has run through the lotus.
           if (leaf && !leaf.dataset.settled) return;
           route ??= buildRoute(svg, leaf);
           const { points, lengths, due } = route;

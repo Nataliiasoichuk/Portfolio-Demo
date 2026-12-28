@@ -1,24 +1,22 @@
 // "Morning dew" intro animation for the first screen.
-// A clear dew drop forms above the midrib, falls and splashes; a pulse of golden light
-// then runs along the midrib, into every lateral vein and finally the fine net.
-// After about 8 seconds the glow fades; the drop itself rolls on (see BranchDrop).
-import { JOINT_AT, MIDRIB_STEPS, type Leaf, type Point, lateralPath, polylinePath, tertiaryPath } from "./leafGeometry";
+// A clear dew drop forms above the lotus, falls onto the water and splashes; a pulse of golden
+// light then spreads over the rings on the water, up the petals and the axis, over the reflection,
+// and down to the two small leaves. After that the glow fades and a small drop rolls on (BranchDrop).
+import { axis, JOINT, MIRROR, PETALS, RIPPLES, TOP, WATER, X } from "./lotusGeometry";
 
 const NS = "http://www.w3.org/2000/svg";
 
-/** Speed of the light along the veins, in leaf units (desktop px) per second. */
+/** Speed of the light along the lines, in artboard units (desktop px) per second. */
 const SPEED = 520;
 
 export interface DewOptions {
-  /** Where the drop lands, as a position along the midrib (0 = stem, 1 = tip). */
-  impactAt: number;
-  /** How far the drop falls before it lands, in leaf units. */
+  /** How far the drop falls before it lands on the water, in artboard units. */
   fall: number;
   /** Size of the drop. */
   dropScale: number;
 }
 
-export const DESKTOP_DEW: DewOptions = { impactAt: 0.35, fall: 310, dropScale: 1.15 };
+export const DESKTOP_DEW: DewOptions = { fall: 310, dropScale: 1.15 };
 
 type Attrs = Record<string, string | number>;
 
@@ -34,7 +32,7 @@ const el = (tag: string, attrs: Attrs, parent: Element) => {
   return node as SVGGraphicsElement;
 };
 
-export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, opts: DewOptions = DESKTOP_DEW, onPulseEnd?: () => void) {
+export function playMorningDew(glow: SVGGElement, fx: SVGGElement, opts: DewOptions = DESKTOP_DEW, onPulseEnd?: () => void) {
   const anims: Animation[] = [];
   const animate = (node: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
     const a = node.animate(frames, { fill: "both", ...opts });
@@ -63,8 +61,8 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
     });
   };
 
-  const kI = Math.round(opts.impactAt * MIDRIB_STEPS);
-  const [ix, iy]: Point = leaf.midrib[kI];
+  const ix = X;
+  const iy = WATER;
 
   /* ---- the dew drop ---- */
   const scale = opts.dropScale;
@@ -142,27 +140,39 @@ export function playMorningDew(glow: SVGGElement, fx: SVGGElement, leaf: Leaf, o
   /* ---- the wave of light ---- */
   const t0 = impact + 40;
   let end = t0;
-  const up = el("path", { d: polylinePath(leaf.midrib.slice(kI)), stroke: "var(--dew-gold)", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
-  const down = el("path", { d: polylinePath(leaf.midrib.slice(JOINT_AT, kI + 1).reverse()), stroke: "var(--dew-gold)", "stroke-width": 4.6 }, glow) as SVGGeometryElement;
-  end = Math.max(end, draw(up, t0, SPEED), draw(down, t0, SPEED));
-  head(up.getAttribute("d")!, 6, t0, SPEED, 60);
-  head(down.getAttribute("d")!, 6, t0, SPEED, 60);
+  const line = (d: string, width: number, parent: Element, opacity = 1) =>
+    el("path", { d, stroke: "var(--dew-gold)", "stroke-width": width, opacity }, parent) as SVGGeometryElement;
 
-  for (const lateral of leaf.laterals) {
-    const k = Math.round(lateral.t * MIDRIB_STEPS);
-    const delay = t0 + (Math.abs(leaf.midribLength[k] - leaf.midribLength[kI]) / SPEED) * 1000;
-    const p = el("path", { d: lateralPath(lateral), stroke: "var(--dew-gold)", "stroke-width": 2.6 }, glow) as SVGGeometryElement;
-    end = Math.max(end, draw(p, delay, SPEED * 0.92));
-    head(p.getAttribute("d")!, 3.4, delay, SPEED * 0.92, 40);
+  // Down the axis to the pair of small leaves, and up it to the top of the flower.
+  for (const d of [axis(WATER, JOINT[1]), axis(WATER, TOP)]) {
+    end = Math.max(end, draw(line(d, 4, glow), t0, SPEED));
+    head(d, 6, t0, SPEED, 60);
   }
 
-  for (const seg of leaf.tertiary) {
-    const dist = Math.hypot(seg.A[0] - ix, seg.A[1] - iy);
-    const p = el("path", { d: tertiaryPath(seg), stroke: "var(--dew-gold)", "stroke-width": 1.3, opacity: 0.7 }, glow) as SVGGeometryElement;
-    end = Math.max(end, draw(p, t0 + (dist / SPEED) * 1000 * 1.05 + 220, SPEED * 0.6));
-  }
+  // Ring after ring on the water.
+  RIPPLES.forEach(({ cx, cy, rx, ry, opacity }, i) => {
+    const ring = el("ellipse", { cx, cy, rx, ry, stroke: "var(--dew-gold)", "stroke-width": 2.2 - i * 0.3, opacity }, glow);
+    animate(ring, [{ opacity: 0, transform: "scale(.4)" }, { opacity: Math.min(1, opacity + 0.3), transform: "scale(1)" }], {
+      delay: t0 + i * 180,
+      duration: 500,
+      easing: "ease-out",
+    });
+  });
 
-  // The light has run through the whole leaf: only now the drop rolls on (BranchDrop).
+  // The petals open in light, layer by layer with their veins, and the reflection answers under the water.
+  const mirrored = el("g", { transform: MIRROR, opacity: 0.45 }, glow);
+  PETALS.forEach((layer, i) => {
+    for (const petal of layer) {
+      for (const d of petal.edges) {
+        end = Math.max(end, draw(line(d, 2.8, glow), t0 + 150 + i * 220, SPEED));
+        end = Math.max(end, draw(line(d, 2, mirrored), t0 + 450 + i * 220, SPEED));
+      }
+      const ribs = line(petal.ribs, 1, glow, 0);
+      animate(ribs, [{ opacity: 0 }, { opacity: 0.8 }], { delay: t0 + 500 + i * 220, duration: 700, easing: "ease-out" });
+    }
+  });
+
+  // The light has run through the whole flower: only now the drop rolls on (BranchDrop).
   // Counted by an animation, not a timer, so that hurrying up moves this moment too.
   if (onPulseEnd) animate(glow, [], { duration: end }).onfinish = onPulseEnd;
 

@@ -9,7 +9,7 @@ export type Segment = {
   step: number;
   /** A small leaf that grows on the branch at the end of this segment. */
   leaf?: Point & { angle: number };
-  /** A pair of leaves that hides where this segment joins the stem of the big leaf. */
+  /** A pair of leaves that hides where this segment joins the axis of the lotus. */
   joint?: Point;
   /** The segment ends on the leaves of a card: the way of the drop can end there. */
   rest?: boolean;
@@ -55,7 +55,7 @@ function toRows(tops: Point[]) {
  * Path of the branch.
  * @param tops the top centre of every cover, relative to the section
  * @param width width of the section
- * @param start end of the big leaf's stem, if it is on the screen
+ * @param start end of the lotus axis, if it is on the screen
  */
 export function buildBranch(tops: Point[], width: number, start: Point | null): Segment[] {
   if (tops.length === 0) return [];
@@ -73,11 +73,11 @@ export function buildBranch(tops: Point[], width: number, start: Point | null): 
     const y = first.y - TOUCH;
 
     if (!phone && r === 0) {
-      // From the stem (or the edge of the screen) to the rightmost card.
+      // From the axis (or the edge of the screen) to the rightmost card.
       const d = from
         ? `M${f(from.x)} ${f(from.y)}` +
-          // First on in the direction of the stem, then over to the right.
-          c(from.x + 9, from.y + 40, side, from.y - 6, side - 6, from.y + 62) +
+          // First on down, the way the axis goes, then over to the right.
+          c(from.x, from.y + 40, side, from.y - 6, side - 6, from.y + 62) +
           c(side - 20, first.y - 110, first.x + 190, y, first.x, y)
         : `M${f(width + 4)} ${f(y - 80)}` + c(width - 60, y - 80, first.x + 120, y, first.x, y);
       segments.push({ key: "start", d, step: 0, rest: true });
