@@ -14,7 +14,7 @@ const SPEED = 800;
 const HURRY = 7;
 // A card gets the drop when its top reaches this height of the window. Cards in one row take turns:
 // each next one after this much more scroll, as a share of the window height.
-const ARRIVE = 0.85;
+const ARRIVE = 0.78;
 const TURN = 0.4;
 // Seconds of the jump from the stem to a card and from card to card.
 const FLIGHT = 0.6;
