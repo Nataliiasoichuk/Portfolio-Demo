@@ -7,20 +7,16 @@ import "./blossoms.css";
 
 type Card = { x: number; y: number; width: number; height: number; place: number };
 
-// The blossoms leave the flower with the first scroll and follow it: each one is on its card when
-// the top of the card reaches this height of the window.
-const ARRIVE = 0.76;
-// Cards in one row take turns: each next one after this much more scroll, a share of the window.
-const TURN = 0.3;
-// Scroll before the first blossom is born, in pixels.
-const START = 20;
-// How fast a blossom catches up with the scroll; larger is quicker.
-const FOLLOW = 4;
-// When the scroll has rested this long, blossoms still in the air fade so as not to cover the text.
-const REST = 1200;
-const FADED = 0.2;
-// Once everything has settled and faded, nothing is measured until the next scroll.
-const SLEEP = 2500;
+// A blossom takes off when the top of its card reaches this height of the window, and then flies by
+// itself: scrolling or not, it never stops half way.
+const ARRIVE = 0.8;
+// Seconds of the flight down, and of the way back (scrolled up again).
+const FLIGHT = 2.2;
+const BACK = 1.2;
+// Cards in one row take turns: each next one takes off this many seconds later.
+const TURN = 0.35;
+// Once everything has settled, nothing is measured until the next scroll, ms.
+const SLEEP = 1500;
 // Cards with tops closer than this share a row.
 const SAME_ROW = 120;
 
@@ -44,16 +40,17 @@ function measureCards(root: HTMLElement): Card[] {
 
 /**
  * The small blossoms of the Projects section. They are born at the foot of the flower of the first
- * screen (`[data-blossom-source]`), one for each card, fly down turning as the page scrolls, and
- * open on their cards, whose frames light up. Scrolling back takes them home. Cards are the
+ * screen (`[data-blossom-source]`), one for each card, glide down in an arc when the card comes into
+ * view, and open on it from above while its frame lights up. Scrolling back takes them home. Cards are the
  * elements with `data-drop-target` in the parent, which must be `relative`. Hidden with reduced
  * motion.
  */
 export function Blossoms() {
   const ref = useRef<SVGSVGElement>(null);
   const [cards, setCards] = useState<Card[]>([]);
-  // How far each blossom is on its way (0 … 1), kept when the section is measured again.
-  const way = useRef<number[]>([]);
+  // Each flight: how far it is (0 … 1), the seconds it still waits and where it took off, kept when
+  // the section is measured again.
+  const way = useRef<{ p: number; wait: number; from: { x: number; y: number } }[]>([]);
   const id = useId();
 
   useEffect(() => {
@@ -89,58 +86,68 @@ export function Blossoms() {
         const landed = cards.map(() => false);
         let scrolled = window.scrollY;
         let still = 0;
-        let solid = 1;
         let settled = false;
 
         // The frame of the card lights up while its blossom is on it.
         const land = (i: number, down: boolean) => {
           landed[i] = down;
-          gsap.to(frames[i], { opacity: down ? 1 : 0, duration: 0.3, overwrite: "auto" });
+          gsap.to(frames[i], { opacity: down ? 1 : 0, duration: 0.4, overwrite: "auto" });
         };
+
+        const ease = gsap.parseEase("sine.inOut");
 
         const tick = (_time: number, delta: number) => {
           still = window.scrollY === scrolled ? still + delta : 0;
           scrolled = window.scrollY;
           // A resting blossom is not measured again: that would be work in every frame for nothing.
           if (settled && still > SLEEP) return;
-          solid += ((still > REST ? FADED : 1) - solid) * Math.min(1, delta / 250);
           // They wait for the flower to open.
           const ready = !source || source.ownerSVGElement?.dataset.open;
           const own = svg.getBoundingClientRect();
-          const top = own.top + window.scrollY;
-          const height = window.innerHeight;
           const box = source?.getBoundingClientRect();
-          // Without the first screen (Storybook) they start at the top of the section.
-          const from = box ? { x: box.x + box.width / 2 - own.x, y: box.y + box.height / 2 - own.y } : { x: own.width / 2, y: 24 };
+          const seconds = Math.min(delta, 50) / 1000;
 
           settled = Boolean(ready);
           cards.forEach((card, i) => {
-            const arrival = Math.max(START + 1, top + card.y - height * ARRIVE + card.place * height * TURN);
-            const goal = ready ? gsap.utils.clamp(0, 1, (window.scrollY - START) / (arrival - START)) : 0;
-            const before = way.current[i] ?? 0;
-            let p = before + (goal - before) * Math.min(1, (Math.min(delta, 50) / 1000) * FOLLOW);
-            if (Math.abs(goal - p) < 0.002) p = goal;
-            way.current[i] = p;
-            if (p !== goal) settled = false;
+            const flight = (way.current[i] ??= { p: 0, wait: 0, from: { x: 0, y: 0 } });
+            const due = Boolean(ready) && own.y + card.y < window.innerHeight * ARRIVE;
 
-            const air = Math.sin(Math.PI * p);
+            if (flight.p === 0) {
+              flight.wait = due ? flight.wait + seconds : 0;
+              if (!due || flight.wait < card.place * TURN) {
+                if (due) settled = false;
+                gsap.set(blossoms[i], { opacity: 0 });
+                return;
+              }
+              // It leaves the flower; when the flower is far up, it comes from just above the window.
+              // Without the first screen (Storybook) it starts at the top of the section.
+              flight.from = box
+                ? { x: box.x + box.width / 2 - own.x, y: Math.max(box.y + box.height / 2, -60) - own.y }
+                : { x: own.width / 2, y: 24 };
+            }
+
+            flight.p = gsap.utils.clamp(0, 1, flight.p + (due ? seconds / FLIGHT : -seconds / BACK));
+            const p = flight.p;
+            if (p !== (due ? 1 : 0)) settled = false;
+
+            const e = ease(p);
+            // Sideways it is over the card before it is down, so it settles from straight above.
+            const across = ease(Math.min(1, p / 0.8));
+            const x = flight.from.x + (card.x - flight.from.x) * across;
+            const y = flight.from.y + (card.y - 8 - flight.from.y) * e - Math.sin(Math.PI * p) * 70;
+            const open = ease(gsap.utils.clamp(0, 1, (p - 0.65) / 0.35));
+            // A slow rocking instead of turning over.
+            const turn = Math.sin(p * Math.PI * 2) * 24 * (i % 2 ? -1 : 1);
             const size = gsap.utils.clamp(0.6, 1.1, card.width / 380);
-            // Side to side over the way, towards the card.
-            const sway = Math.sin(p * Math.PI * 3) * Math.min(90, own.width * 0.12) * air * (i % 2 ? -1 : 1);
-            const x = from.x + (card.x - from.x) * gsap.parseEase("sine.inOut")(p) + sway;
-            const y = from.y + (card.y - 8 - from.y) * p;
-            const open = gsap.utils.clamp(0, 1, (p - 0.8) / 0.2);
-            const turn = p < 1 ? gsap.parseEase("sine.inOut")(p) * 360 : 0;
-            const tilt = 1 - 0.6 * air * Math.abs(Math.sin(p * 9));
-            const born = gsap.utils.clamp(0, 1, p / 0.18);
-            gsap.set(blossoms[i], { x, y, opacity: gsap.utils.clamp(0, 1, p / 0.05) * (p < 0.98 ? solid : 1) });
+            const born = ease(Math.min(1, p / 0.2));
+            gsap.set(blossoms[i], { x, y, opacity: Math.min(1, p / 0.1) });
             blossoms[i].firstElementChild?.setAttribute("transform", `rotate(${turn}) scale(${size * (0.3 + 0.7 * born)})`);
             blossoms[i].querySelectorAll("[data-leaf]").forEach((leaf, j) => {
-              const angle = (j - 2) * (10 + 28 * open);
-              leaf.setAttribute("transform", `rotate(${angle}) scale(${0.55 + (tilt - 0.55) * (1 - open) + 0.45 * open} ${0.65 + 0.15 * open})`);
+              const angle = (j - 2) * (14 + 24 * open);
+              leaf.setAttribute("transform", `rotate(${angle}) scale(${0.7 + 0.3 * open} ${0.7 + 0.1 * open})`);
             });
 
-            const down = p > 0.98;
+            const down = p > 0.97;
             if (down !== landed[i]) land(i, down);
           });
         };
