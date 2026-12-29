@@ -110,7 +110,7 @@ body {
  * so the screen does not blink. Not hidden without JavaScript or with reduced motion.
  * If the script does not arrive in 4 s, they are shown anyway.
  */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 600px) {
   [data-intro-root] [data-intro]:not([data-intro-done]) {
     visibility: hidden;
     animation: intro-failsafe 0s 4s forwards;

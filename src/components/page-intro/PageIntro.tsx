@@ -37,7 +37,7 @@ export function usePageIntro(root: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 600px)", () => {
         // Only what is still hidden: if the script came too late and CSS has already
         // shown an element, hiding it again would make the screen blink.
         const items = Array.from(root.current?.querySelectorAll<HTMLElement>("[data-intro]") ?? []).filter(
