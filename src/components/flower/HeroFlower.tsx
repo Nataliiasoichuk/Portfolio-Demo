@@ -123,7 +123,7 @@ export function HeroFlower({ className = "" }: { className?: string }) {
       <g transform="rotate(-42)">
         <Sepals tip={`${id}petal`} />
       </g>
-      <circle data-blossom-source="" cx="-38" cy="-42" r="1" fill="none" />
+      <circle data-blossom-source="" cx="0" cy="0" r="1" fill="none" />
     </svg>
   );
 }
