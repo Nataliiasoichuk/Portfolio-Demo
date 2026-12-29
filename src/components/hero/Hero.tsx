@@ -85,7 +85,7 @@ export default function Hero() {
         <div className="location__row">
           <Image className="location__dot" src={dot} alt="" width={8} height={8} />
           <p className="location__title">Open to work</p>
-          <p className="location__sub">Junior or intern role</p>
+          <p className="location__sub">Junior role</p>
         </div>
         <div className="location__row">
           <p className="location__title location__title--gap">Based in England, UK</p>
