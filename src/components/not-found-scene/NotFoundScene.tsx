@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Button } from "../button/Button";
+import { PETALS, petalPath, veinPath } from "../flower/shapes";
 
 // Rings on the water: half-width, half-height and opacity, from the closest one.
 const RINGS = [
@@ -12,27 +13,35 @@ const RINGS = [
   [156, 33, 0.22],
 ];
 
-// Petals of the bud, all growing from the point (180, 236): outline and the angle that keeps it closed in the bud.
-const PETALS = [
-  { d: "M180 236C132 220 108 172 116 112C154 134 180 176 180 236Z", closed: 19 },
-  { d: "M180 236C228 220 252 172 244 112C206 134 180 176 180 236Z", closed: -19 },
-  { d: "M180 236C148 208 140 156 160 92C184 128 194 182 180 236Z", closed: 9 },
-  { d: "M180 236C212 208 220 156 200 92C176 128 166 182 180 236Z", closed: -9 },
-  { d: "M180 236C148 188 148 128 180 64C212 128 212 188 180 236Z", closed: 0 },
-];
+// How open the bud is, from 0 (closed) to 1 (the flower of the first screen): at rest and while the
+// visitor points at a button.
+const REST = 0.18;
+const OPEN = 0.5;
+
+const round = (v: number) => Math.round(v * 1000) / 1000;
+
+/** The petal that opens to `angle` on the first screen, in a bud that stands upright. */
+function pose(angle: number, open: number) {
+  const lean = (angle + 55) * (0.12 + 0.88 * open);
+  return `rotate(${round(lean)}) scale(${round(0.3 + 0.7 * open)} ${round(0.62 + 0.38 * open)})`;
+}
+
+/** The attribute of every petal of the bud that is open this much. */
+const petals = (open: number) => ({ transform: (i: number) => pose(PETALS[i][0], open) });
 
 /**
- * The "Page not found" screen with a closed lotus bud that opens a little while the visitor points
- * at a button or focuses it. With reduced motion it is a still picture.
+ * The "Page not found" screen with the flower of the first screen still in bud. It opens a little
+ * while the visitor points at a button or focuses it. With reduced motion it is a still picture.
  */
 export function NotFoundScene() {
   const root = useRef<HTMLDivElement>(null);
+  const id = useId();
 
   // Plays once. The drawing in the markup is the last frame, so without motion nothing is hidden.
   useGSAP(
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-petal]", { rotation: (i: number) => PETALS[i].closed * 1.3, svgOrigin: "180 236", duration: 1.6, delay: 0.2, ease: "sine.inOut" });
+        gsap.fromTo("[data-petal]", { attr: petals(0) }, { attr: petals(REST), duration: 1.6, delay: 0.2, ease: "sine.inOut" });
         gsap.from("[data-bud]", { y: 16, opacity: 0, duration: 0.8, ease: "sine.out" });
       });
     },
@@ -43,13 +52,7 @@ export function NotFoundScene() {
   const { contextSafe } = useGSAP({ scope: root });
   const bloom = contextSafe((open: boolean) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.to("[data-petal]", {
-      rotation: (i: number) => PETALS[i].closed * (open ? 0.2 : 1),
-      svgOrigin: "180 236",
-      duration: 0.8,
-      ease: "sine.inOut",
-      overwrite: "auto",
-    });
+    gsap.to("[data-petal]", { attr: petals(open ? OPEN : REST), duration: 0.8, ease: "sine.inOut", overwrite: "auto" });
   });
 
   return (
@@ -77,21 +80,26 @@ export function NotFoundScene() {
           </div>
         </div>
         <div className="flex justify-center">
-          <svg viewBox="0 0 360 300" aria-hidden className="w-full max-w-page overflow-visible sm:w-2/3 lg:w-full">
+          <svg viewBox="-200 -295 400 395" aria-hidden className="w-full max-w-page overflow-visible sm:w-2/3 lg:w-full">
+            <defs>
+              <radialGradient id={id} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="300">
+                <stop offset=".05" style={{ stopColor: "var(--color-accent)" }} stopOpacity=".55" />
+                <stop offset=".55" style={{ stopColor: "var(--color-ink-muted)" }} stopOpacity=".14" />
+                <stop offset="1" style={{ stopColor: "var(--color-ink-muted)" }} stopOpacity=".2" />
+              </radialGradient>
+            </defs>
             <g data-bud="">
               {RINGS.map(([rx, ry, opacity]) => (
-                <ellipse key={rx} cx="180" cy="236" rx={rx} ry={ry} opacity={opacity} className="fill-none stroke-accent" />
+                <ellipse key={rx} cx="0" cy="62" rx={rx} ry={ry} opacity={opacity} className="fill-none stroke-accent" />
               ))}
-              <path d="M180 236V292" className="stroke-accent" />
-              {PETALS.map((petal) => (
-                <path
-                  key={petal.d}
-                  data-petal=""
-                  d={petal.d}
-                  transform={`rotate(${petal.closed} 180 236)`}
-                  className="fill-surface stroke-accent"
-                />
+              <path d="M0 0V62" strokeWidth="2" className="stroke-accent" />
+              {PETALS.map(([angle, length, width]) => (
+                <g key={angle} data-petal="" transform={pose(angle, REST)}>
+                  <path d={petalPath(length, width)} fill={`url(#${id})`} strokeWidth="1.2" vectorEffect="non-scaling-stroke" className="stroke-ink" strokeOpacity=".75" />
+                  <path d={veinPath(length, width)} fill="none" strokeWidth=".7" vectorEffect="non-scaling-stroke" className="stroke-ink" strokeOpacity=".35" />
+                </g>
               ))}
+              <path d="M-16 -6C-18 18 -6 26 0 26C6 26 18 18 16 -6C6 2 -6 2 -16 -6Z" className="fill-accent" />
             </g>
           </svg>
         </div>

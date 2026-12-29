@@ -3,6 +3,21 @@
 
 const n = (v: number) => Math.round(v * 10) / 10;
 
+// [angle when open, length, width]; the back petals first.
+export const PETALS: [number, number, number][] = [
+  [-12, 330, 72],
+  [12, 300, 66],
+  [-42, 315, 75],
+  [-100, 320, 64],
+  [-70, 345, 82],
+  [-118, 270, 54],
+  [-26, 268, 71],
+  [-86, 285, 74],
+  [-55, 250, 72],
+  [-38, 200, 54],
+  [-72, 205, 57],
+];
+
 export function petalPath(length: number, width: number) {
   const l = (k: number) => n(-length * k);
   const w = (k: number) => n(width * k);
