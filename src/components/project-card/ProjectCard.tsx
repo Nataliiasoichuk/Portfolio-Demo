@@ -26,7 +26,7 @@ export type ProjectCardProps = {
   priority?: boolean;
   /** Case page is not ready yet: shows "Case coming soon" and no link. */
   disabled?: boolean;
-  /** The drop of `DropRipples` can land on the cover. The cover then does not drift on scroll. */
+  /** A blossom of `Blossoms` can land on the cover. The cover then does not drift on scroll. */
   dropTarget?: boolean;
   className?: string;
 };

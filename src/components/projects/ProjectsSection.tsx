@@ -1,4 +1,4 @@
-import { DropRipples } from "../drop-ripples/DropRipples";
+import { Blossoms } from "../blossoms/Blossoms";
 import { Button } from "../button/Button";
 import { ProjectCard, type ProjectCardProps } from "../project-card/ProjectCard";
 
@@ -22,7 +22,7 @@ export type ProjectsSectionProps = {
 export function ProjectsSection({ projects = placeholders }: ProjectsSectionProps) {
   return (
     <section id="projects" className="relative px-6 py-section">
-      <DropRipples />
+      <Blossoms />
       <div className="mx-auto max-w-page">
         <header className="grid gap-6 lg:grid-cols-3 lg:items-end">
           <div className="flex flex-col gap-4 lg:col-span-2">

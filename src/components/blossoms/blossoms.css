@@ -1,0 +1,5 @@
+/* The small blossoms of the Projects section and the rings they leave on the cards (Blossoms). */
+.blossom { filter: drop-shadow(0 0 7px var(--color-accent)); }
+
+.ripple { fill: none; stroke: var(--color-accent); stroke-width: 1.6px; }
+.ripple__frame { filter: drop-shadow(0 0 8px var(--color-accent)); stroke-width: 2px; rx: var(--radius-card); }

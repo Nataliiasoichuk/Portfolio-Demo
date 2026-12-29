@@ -1,0 +1,16 @@
+/* The flower of the first screen (HeroFlower): pearl petals with a golden heart, from the tokens.
+   Its place on each artboard is set by the screen that shows it (hero.css). */
+.flower {
+  --flower-pearl: var(--color-ink);
+  --flower-water: color-mix(in srgb, var(--color-ink-muted) 80%, var(--color-accent));
+  --flower-gold: var(--color-accent);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Hidden until the script closes the bud, so the open flower does not flash. Without the script
+   in four seconds it shows as it is. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .flower:not([data-live]) { opacity: 0; animation: flower-show 0s 4s forwards; }
+}
+@keyframes flower-show { to { opacity: 1; } }

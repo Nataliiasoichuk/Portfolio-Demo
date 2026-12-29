@@ -7,7 +7,7 @@ import petalsStrip from "./assets/petals-dew-strip.jpg";
 import portrait from "./assets/portrait.jpg";
 import dot from "./assets/dot.svg";
 import { usePageIntro } from "../page-intro/PageIntro";
-import DewAnimation from "./DewAnimation";
+import { HeroFlower } from "../flower/HeroFlower";
 import "./hero.css";
 
 // Social links are placeholders until the real profile URLs are provided.
@@ -51,7 +51,7 @@ export default function Hero() {
 
   return (
     <div ref={root} className="hero" data-intro-root="">
-      <DewAnimation />
+      <HeroFlower className="hero__flower" />
       <div className="hero__fade" aria-hidden />
       <Image className="hero__leaf" src={petalsStrip} alt="" priority />
       <div className="hero__leaf-shade" aria-hidden />
