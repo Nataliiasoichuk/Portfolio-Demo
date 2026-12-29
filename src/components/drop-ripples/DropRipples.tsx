@@ -10,12 +10,12 @@ type Card = { x: number; y: number; width: number; height: number; place: number
 // On the stem the drop keeps to this height of the window while the page scrolls.
 const LINE = 0.72;
 // Slowest speed along the stem, in pixels per second; farther behind, it hurries.
-const SPEED = 800;
+const SPEED = 1200;
 const HURRY = 7;
 // A card gets the drop when its top reaches this height of the window. Cards in one row take turns:
 // each next one after this much more scroll, as a share of the window height.
 const ARRIVE = 0.78;
-const TURN = 0.4;
+const TURN = 0.2;
 // Seconds of the jump from the stem to a card and from card to card.
 const FLIGHT = 0.6;
 // How long the drop takes to fade in, ms.
@@ -24,6 +24,8 @@ const APPEAR = 600;
 const CLEAR = 16;
 // Cards with tops closer than this share a row.
 const SAME_ROW = 120;
+// How long the drop keeps being measured after the last scroll or resize, ms. Then it rests.
+const AWAKE = 1500;
 
 // The rings on the water: half-width, half-height and opacity, from the closest one.
 const RINGS = [
@@ -120,6 +122,13 @@ export function DropRipples() {
         const stem = document.querySelector<SVGPathElement>("[data-dew-route]");
         const rings = Array.from(svg.querySelectorAll<SVGGElement>("[data-card]"));
         let shown = 0;
+        // A resting drop is not measured again: that would be work in every frame for nothing.
+        let until = 0;
+        let moving = true;
+        const wake = () => (until = performance.now() + AWAKE);
+        wake();
+        window.addEventListener("scroll", wake, { passive: true });
+        window.addEventListener("resize", wake);
 
         const light = (i: number) => {
           gsap.fromTo(rings[i], { opacity: 0 }, { opacity: 1, duration: 0.2, overwrite: "auto" });
@@ -136,6 +145,7 @@ export function DropRipples() {
         const tick = (_time: number, delta: number) => {
           // Waits until the light of the first drop has run through the lotus.
           if (stem && !stem.dataset.settled) return;
+          if (!moving && !jump.current && shown >= 1 && performance.now() > until) return;
           const { start, end } = measureStem(svg, stem);
           const length = Math.max(1, end.y - start.y);
           const top = svg.getBoundingClientRect().top;
@@ -185,7 +195,7 @@ export function DropRipples() {
             angle = behind < 0 ? -90 : 90;
             if (wanted >= 0 && down.current >= 0.999) jump.current = { from: at, to: wanted, t: 0 };
           }
-          const moving = Math.hypot(at.x - last.current.x, at.y - last.current.y) > 0.5;
+          moving = Math.hypot(at.x - last.current.x, at.y - last.current.y) > 0.5;
           last.current = at;
 
           shown = Math.min(1, shown + delta / APPEAR);
@@ -199,7 +209,11 @@ export function DropRipples() {
         };
 
         gsap.ticker.add(tick);
-        return () => gsap.ticker.remove(tick);
+        return () => {
+          gsap.ticker.remove(tick);
+          window.removeEventListener("scroll", wake);
+          window.removeEventListener("resize", wake);
+        };
       });
     },
     { scope: ref, dependencies: [cards], revertOnUpdate: true },
