@@ -85,7 +85,7 @@ export default function Hero() {
         <div className="location__row">
           <Image className="location__dot" src={dot} alt="" width={8} height={8} />
           <p className="location__title">Open to work</p>
-          <p className="location__sub">Full-time junior role</p>
+          <p className="location__sub">Junior or intern role</p>
         </div>
         <div className="location__row">
           <p className="location__title location__title--gap">Based in England, UK</p>
@@ -98,13 +98,13 @@ export default function Hero() {
       <p className="hero__scroll">Scroll ↓</p>
 
       <h1 className="headline" data-intro="letters">
-        UX/UI Designer for <span className="headline__accent">Startups &amp; Small Businesses</span>
+        Junior UX/UI Designer <span className="headline__accent">with a business background</span>
       </h1>
 
       <section className="intro">
         <p className="intro__sub" data-intro="text">
-          Designing clear, structured web and mobile experiences, from user flows to developer-ready
-          prototypes.
+          20+ years in export operations, now designing web and mobile products. Keen to grow in a
+          startup or agency.
         </p>
         <div className="intro__buttons">
           <a className="btn btn--primary" href="#projects" data-intro="button">
