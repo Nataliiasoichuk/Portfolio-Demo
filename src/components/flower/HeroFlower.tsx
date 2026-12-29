@@ -3,7 +3,7 @@
 import { useId, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Sepals } from "./Sepals";
-import { PETALS, petalPath, veinPath } from "./shapes";
+import { PETALS, netPath, petalPath, veinPath } from "./shapes";
 import "./flower.css";
 
 const round = (v: number) => Math.round(v * 10) / 10;
@@ -104,7 +104,8 @@ export function HeroFlower({ className = "" }: { className?: string }) {
         <g key={angle} transform={`rotate(${angle})`}>
           <g data-petal="">
             <path d={petalPath(length, width)} fill={`url(#${id}petal)`} strokeWidth="1.2" style={{ stroke: "var(--flower-pearl)" }} strokeOpacity=".75" />
-            <path d={veinPath(length, width)} fill="none" strokeWidth=".7" style={{ stroke: "var(--flower-pearl)" }} strokeOpacity=".35" />
+            <path d={veinPath(length, width)} fill="none" strokeWidth=".8" style={{ stroke: "var(--flower-pearl)" }} strokeOpacity=".38" />
+            <path d={netPath(length, width)} fill="none" strokeWidth=".45" style={{ stroke: "var(--flower-pearl)" }} strokeOpacity=".3" />
           </g>
         </g>
       ))}

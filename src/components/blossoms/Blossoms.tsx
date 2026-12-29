@@ -176,7 +176,7 @@ export function Blossoms() {
             {PETAL_ANGLES.map((angle) => (
               <g key={angle} data-leaf="" transform={`rotate(${angle})`}>
                 <path d={petalPath(70, 22)} fill={`url(#${id})`} strokeWidth="1" style={{ stroke: "var(--color-ink)" }} />
-                <path d={veinPath(70, 22)} fill="none" strokeWidth=".5" style={{ stroke: "var(--color-ink)" }} strokeOpacity=".6" />
+                <path d={veinPath(70, 22, 5)} fill="none" strokeWidth=".5" style={{ stroke: "var(--color-ink)" }} strokeOpacity=".6" />
               </g>
             ))}
             <circle r="6" style={{ fill: "var(--color-accent)" }} />

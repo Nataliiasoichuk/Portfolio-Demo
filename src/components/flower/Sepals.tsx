@@ -31,7 +31,7 @@ export function Sepals({ tip }: { tip: string }) {
     <g>
       {SEPALS.map(([angle, length, width]) => (
         <g key={angle} transform={`rotate(${angle})`}>
-          <Petal d={petalPath(length, width)} veins={veinPath(length, width)} tip={tip} />
+          <Petal d={petalPath(length, width)} veins={veinPath(length, width, 7)} tip={tip} />
         </g>
       ))}
       <Petal d={FRONT} veins={FRONT_VEINS} tip={tip} />
