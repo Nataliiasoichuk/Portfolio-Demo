@@ -3,6 +3,7 @@
 import { useId, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Button } from "../button/Button";
+import { Sepals } from "../flower/Sepals";
 import { PETALS, petalPath, veinPath } from "../flower/shapes";
 
 // Rings on the water: half-width, half-height and opacity, from the closest one.
@@ -99,7 +100,7 @@ export function NotFoundScene() {
                   <path d={veinPath(length, width)} fill="none" strokeWidth=".7" vectorEffect="non-scaling-stroke" className="stroke-ink" strokeOpacity=".35" />
                 </g>
               ))}
-              <path d="M-16 -6C-18 18 -6 26 0 26C6 26 18 18 16 -6C6 2 -6 2 -16 -6Z" className="fill-accent" />
+              <Sepals tip={id} />
             </g>
           </svg>
         </div>

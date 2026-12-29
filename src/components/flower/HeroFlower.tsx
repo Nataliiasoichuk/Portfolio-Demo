@@ -2,6 +2,7 @@
 
 import { useId, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { Sepals } from "./Sepals";
 import { PETALS, petalPath, veinPath } from "./shapes";
 import "./flower.css";
 
@@ -90,7 +91,7 @@ export function HeroFlower({ className = "" }: { className?: string }) {
         </radialGradient>
       </defs>
 
-      <path d="M0 28C70 110 75 170 40 232" fill="none" strokeWidth="2" strokeLinecap="round" style={{ stroke: "var(--flower-gold)" }} />
+      <path d="M0 4C60 70 75 170 40 232" fill="none" strokeWidth="2" strokeLinecap="round" style={{ stroke: "var(--flower-gold)" }} />
       {[
         [70, 13, 0.6],
         [130, 24, 0.35],
@@ -117,7 +118,10 @@ export function HeroFlower({ className = "" }: { className?: string }) {
           </g>
         ))}
       </g>
-      <path d="M-18 -4C-20 30 6 36 14 34C22 12 12 -10 -18 -4Z" style={{ fill: "var(--flower-gold)" }} opacity=".9" />
+      {/* Leaning with the flower. */}
+      <g transform="rotate(-42)">
+        <Sepals tip={`${id}petal`} />
+      </g>
       <circle data-blossom-source="" cx="-16" cy="-12" r="1" fill="none" />
     </svg>
   );
