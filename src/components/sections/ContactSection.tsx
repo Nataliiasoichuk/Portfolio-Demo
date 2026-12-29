@@ -12,7 +12,7 @@ const email = "nataliiasoichuk@gmail.com";
  */
 export function ContactSection() {
   return (
-    <section id="contact" className="scroll-mt-8 px-6 py-section">
+    <section id="contact" className="scroll-mt-8 px-6 lg:px-offset py-section">
       <Line className="mx-auto max-w-page" />
       <div className="mx-auto grid max-w-page gap-block pt-block lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col gap-4 sm:w-4/5 lg:col-span-5 lg:w-auto">

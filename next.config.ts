@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
+  // Styled 404 for unknown addresses (app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   // The case files are read from disk when a cached page is refreshed on Vercel, so they must
   // travel with the deployed functions. Without this the refresh finds no cases.
   outputFileTracingIncludes: {

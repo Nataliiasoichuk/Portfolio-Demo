@@ -19,7 +19,7 @@ export function SiteHeader({ current, className = "" }: SiteHeaderProps) {
     { label: "Contact", href: "/#contact" },
   ];
   return (
-    <header className={`px-6 py-6 ${className}`}>
+    <header className={`px-6 lg:px-offset py-6 ${className}`}>
       <div className="mx-auto flex max-w-page items-center justify-between gap-6">
         <PageIntro>
           <Link

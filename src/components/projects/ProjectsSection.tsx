@@ -21,7 +21,7 @@ export type ProjectsSectionProps = {
  */
 export function ProjectsSection({ projects = placeholders }: ProjectsSectionProps) {
   return (
-    <section id="projects" className="relative px-6 py-section">
+    <section id="projects" className="relative px-6 lg:px-offset py-section">
       <Blossoms />
       <div className="mx-auto max-w-page">
         <header className="grid gap-6 lg:grid-cols-3 lg:items-end">

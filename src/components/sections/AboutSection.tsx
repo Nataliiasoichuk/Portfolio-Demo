@@ -8,7 +8,7 @@ import photo from "./assets/about-photo.jpg";
  */
 export function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-8 overflow-x-clip px-6 py-section">
+    <section id="about" className="scroll-mt-8 overflow-x-clip px-6 lg:px-offset py-section">
       <div className="mx-auto flex max-w-page flex-col gap-6">
         <p data-reveal="item" className="font-body text-label uppercase text-accent">04 — About</p>
         <h2 data-reveal="title" className="font-display text-title text-ink">About me</h2>

@@ -23,7 +23,7 @@ const steps = [
  */
 export function HowIThinkSection() {
   return (
-    <section id="how-i-think" className="scroll-mt-8 px-6 py-section">
+    <section id="how-i-think" className="scroll-mt-8 px-6 lg:px-offset py-section">
       <div className="mx-auto max-w-page">
         <header className="grid gap-6 lg:grid-cols-3 lg:items-end">
           <div className="flex flex-col gap-4 lg:col-span-2">

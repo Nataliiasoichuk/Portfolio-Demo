@@ -19,6 +19,8 @@ const FOLLOW = 4;
 // When the scroll has rested this long, blossoms still in the air fade so as not to cover the text.
 const REST = 1200;
 const FADED = 0.2;
+// Once everything has settled and faded, nothing is measured until the next scroll.
+const SLEEP = 2500;
 // Cards with tops closer than this share a row.
 const SAME_ROW = 120;
 
@@ -94,6 +96,7 @@ export function Blossoms() {
         let scrolled = window.scrollY;
         let still = 0;
         let solid = 1;
+        let settled = false;
 
         const land = (i: number, down: boolean) => {
           landed[i] = down;
@@ -112,6 +115,8 @@ export function Blossoms() {
         const tick = (_time: number, delta: number) => {
           still = window.scrollY === scrolled ? still + delta : 0;
           scrolled = window.scrollY;
+          // A resting blossom is not measured again: that would be work in every frame for nothing.
+          if (settled && still > SLEEP) return;
           solid += ((still > REST ? FADED : 1) - solid) * Math.min(1, delta / 250);
           // They wait for the flower to open.
           const ready = !source || source.ownerSVGElement?.dataset.open;
@@ -122,6 +127,7 @@ export function Blossoms() {
           // Without the first screen (Storybook) they start at the top of the section.
           const from = box ? { x: box.x + box.width / 2 - own.x, y: box.y + box.height / 2 - own.y } : { x: own.width / 2, y: 24 };
 
+          settled = Boolean(ready);
           cards.forEach((card, i) => {
             const arrival = Math.max(START + 1, top + card.y - height * ARRIVE + card.place * height * TURN);
             const goal = ready ? gsap.utils.clamp(0, 1, (window.scrollY - START) / (arrival - START)) : 0;
@@ -129,6 +135,7 @@ export function Blossoms() {
             let p = before + (goal - before) * Math.min(1, (Math.min(delta, 50) / 1000) * FOLLOW);
             if (Math.abs(goal - p) < 0.002) p = goal;
             way.current[i] = p;
+            if (p !== goal) settled = false;
 
             const air = Math.sin(Math.PI * p);
             const size = gsap.utils.clamp(0.6, 1.1, card.width / 380);
