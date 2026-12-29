@@ -19,7 +19,7 @@ export function ContactSection() {
           <p data-reveal="item" className="font-body text-label uppercase text-accent">05 — Contact</p>
           <h2 data-reveal="title" className="font-display text-title text-ink">Get in touch</h2>
           <p data-reveal="item" className="mt-2 font-body text-button text-ink">
-            Currently open to Junior UX/UI Designer opportunities, internships, and freelance collaborations.
+            Currently open to Junior UX/UI Designer opportunities, paid internships, and freelance collaborations.
           </p>
           <p data-reveal="item" className="font-body text-body text-ink-muted">
             Looking for a junior UX/UI designer, or want to talk about a project? Leave a message and I’ll reply
