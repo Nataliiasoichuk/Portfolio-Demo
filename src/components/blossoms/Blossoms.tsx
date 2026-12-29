@@ -24,12 +24,6 @@ const SLEEP = 2500;
 // Cards with tops closer than this share a row.
 const SAME_ROW = 120;
 
-// The rings on the water: half-width, half-height and opacity, from the closest one.
-const RINGS = [
-  [40, 8, 0.8],
-  [72, 15, 0.5],
-  [108, 23, 0.25],
-];
 const PETAL_ANGLES = [-72, -36, 0, 36, 72];
 
 /** Position inside `root` without transforms: cards that are still sliding in do not count. */
@@ -51,7 +45,7 @@ function measureCards(root: HTMLElement): Card[] {
 /**
  * The small blossoms of the Projects section. They are born at the foot of the flower of the first
  * screen (`[data-blossom-source]`), one for each card, fly down turning as the page scrolls, and
- * open on their cards, where rings spread as on water. Scrolling back takes them home. Cards are the
+ * open on their cards, whose frames light up. Scrolling back takes them home. Cards are the
  * elements with `data-drop-target` in the parent, which must be `relative`. Hidden with reduced
  * motion.
  */
@@ -91,25 +85,17 @@ export function Blossoms() {
         if (!svg || cards.length === 0) return;
         const source = document.querySelector<SVGCircleElement>("[data-blossom-source]");
         const blossoms = Array.from(svg.querySelectorAll<SVGGElement>("[data-blossom]"));
-        const rings = Array.from(svg.querySelectorAll<SVGGElement>("[data-card]"));
+        const frames = Array.from(svg.querySelectorAll<SVGRectElement>("[data-card]"));
         const landed = cards.map(() => false);
         let scrolled = window.scrollY;
         let still = 0;
         let solid = 1;
         let settled = false;
 
+        // The frame of the card lights up while its blossom is on it.
         const land = (i: number, down: boolean) => {
           landed[i] = down;
-          if (!down) {
-            gsap.to(rings[i], { opacity: 0, duration: 0.3, overwrite: "auto" });
-            return;
-          }
-          gsap.fromTo(rings[i], { opacity: 0 }, { opacity: 1, duration: 0.2, overwrite: "auto" });
-          gsap.fromTo(
-            rings[i].querySelectorAll("ellipse"),
-            { scale: 0.2, transformOrigin: "50% 50%" },
-            { scale: 1, duration: 1, stagger: 0.16, ease: "power2.out", overwrite: "auto" },
-          );
+          gsap.to(frames[i], { opacity: down ? 1 : 0, duration: 0.3, overwrite: "auto" });
         };
 
         const tick = (_time: number, delta: number) => {
@@ -174,17 +160,9 @@ export function Blossoms() {
           <stop offset="1" style={{ stopColor: "var(--color-ink)" }} stopOpacity=".45" />
         </linearGradient>
       </defs>
-      {cards.map((c, i) => {
-        const size = Math.min(1.15, Math.max(0.8, c.width / 350));
-        return (
-          <g key={i} data-card="" className="ripple" opacity={0}>
-            <rect className="ripple__frame" x={c.x - c.width / 2} y={c.y} width={c.width} height={c.height} />
-            {RINGS.map(([rx, ry, opacity]) => (
-              <ellipse key={rx} cx={c.x} cy={c.y} rx={rx * size} ry={ry * size} opacity={opacity} />
-            ))}
-          </g>
-        );
-      })}
+      {cards.map((c, i) => (
+        <rect key={i} data-card="" className="card-frame" x={c.x - c.width / 2} y={c.y} width={c.width} height={c.height} opacity={0} />
+      ))}
       {cards.map((_, i) => (
         <g key={i} data-blossom="" className="blossom" opacity={0}>
           <g>
