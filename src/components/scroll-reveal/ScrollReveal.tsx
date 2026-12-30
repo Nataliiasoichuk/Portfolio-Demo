@@ -59,7 +59,8 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
         });
 
         const show = (el: HTMLElement, delay: number) => {
-          el.setAttribute("data-revealed", "");
+          // Not an empty value: the `dataset.revealed` checks would read it as "not shown".
+          el.setAttribute("data-revealed", "true");
           const kind = el.dataset.reveal as RevealKind;
           if (kind === "title") {
             // 0.5 s a word plus 0.25 s between the first and the last: 750 ms in all.

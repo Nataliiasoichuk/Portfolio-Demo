@@ -31,15 +31,15 @@ export default async function WorkPage() {
               Study projects. Each case shows the problem, my design process and the result.
             </p>
           </header>
-          <Line className="mt-block" />
-          {/* Cards on the first screen are visible at once; those further down appear on scroll. */}
-          {work.length > 0 ? (
-            <div data-reveal-below-only="" className="contents">
+          {/* On the first screen the line and the cards are visible at once; cards further down appear on scroll. */}
+          <div data-reveal-below-only="" className="contents">
+            <Line className="mt-block" />
+            {work.length > 0 ? (
               <WorkGrid items={work.map(toCard)} priorityCount={3} className="mt-block" />
-            </div>
-          ) : (
-            <p className="mt-block font-body text-body text-ink-muted">New cases are coming soon.</p>
-          )}
+            ) : (
+              <p className="mt-block font-body text-body text-ink-muted">New cases are coming soon.</p>
+            )}
+          </div>
         </div>
       </section>
     </PageIntro>
