@@ -74,6 +74,12 @@ async function Case({ params }: Props) {
 
   return (
     <>
+      {/*
+       * Next.js scrolls a new page to the top only if it can measure it, and the animation wrappers
+       * below have no box (`display: contents`). This empty mark at the top of the document gives it
+       * one, so a case opens at the top. Back and Forward keep their own scroll position.
+       */}
+      <div aria-hidden className="absolute top-0" />
       {previewCase ? <PreviewBar draft={previewCase.draft} exitTo={`/work/${slug}`} /> : null}
       {/* The key replays the intro and rebuilds the title when another case opens. */}
       <ScrollReveal key={`reveal:${slug}:${summary.name}`}>
