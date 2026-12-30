@@ -101,6 +101,20 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
           );
         });
 
+        // What is on the screen must not wait for a scroll: a START point above the top of the
+        // page is clamped to 0, which an unscrolled page never passes.
+        const showOnScreen = () =>
+          reveal(
+            waiting.filter((el) => {
+              // Where the element belongs, without the offset it starts its animation from.
+              const top = el.getBoundingClientRect().top - Number(gsap.getProperty(el, "y"));
+              return el.getClientRects().length > 0 && top < window.innerHeight;
+            }),
+          );
+        // One frame later, so that a new page is already scrolled to its place.
+        const firstLook = requestAnimationFrame(showOnScreen);
+        window.addEventListener("resize", showOnScreen);
+
         // The last elements of a page may never reach the START point: show them at the bottom.
         const atBottom = () => {
           if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) return;
@@ -113,11 +127,16 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
         let timer = 0;
         const observer = new ResizeObserver(() => {
           window.clearTimeout(timer);
-          timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+          timer = window.setTimeout(() => {
+            ScrollTrigger.refresh();
+            showOnScreen();
+          }, 200);
         });
         observer.observe(document.body);
 
         return () => {
+          cancelAnimationFrame(firstLook);
+          window.removeEventListener("resize", showOnScreen);
           window.removeEventListener("scroll", atBottom);
           observer.disconnect();
           window.clearTimeout(timer);
