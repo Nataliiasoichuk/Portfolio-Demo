@@ -32,8 +32,11 @@ export default async function WorkPage() {
             </p>
           </header>
           <Line className="mt-block" />
+          {/* Cards on the first screen are visible at once; those further down appear on scroll. */}
           {work.length > 0 ? (
-            <WorkGrid items={work.map(toCard)} priorityCount={3} className="mt-block" />
+            <div data-reveal-below-only="" className="contents">
+              <WorkGrid items={work.map(toCard)} priorityCount={3} className="mt-block" />
+            </div>
           ) : (
             <p className="mt-block font-body text-body text-ink-muted">New cases are coming soon.</p>
           )}

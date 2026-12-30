@@ -117,9 +117,13 @@ body {
   }
 }
 
-/* The same wait for scroll animations (src/components/scroll-reveal). */
+/*
+ * The same wait for scroll animations (src/components/scroll-reveal). Inside
+ * `data-reveal-below-only` nothing waits hidden: what is on the screen when the page opens
+ * stays visible, and only what is further down animates.
+ */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal-root] [data-reveal]:not([data-reveal-ready]) {
+  [data-reveal-root] [data-reveal]:not([data-reveal-ready], [data-reveal-below-only] *) {
     visibility: hidden;
     animation: intro-failsafe 0s 4s forwards;
   }
