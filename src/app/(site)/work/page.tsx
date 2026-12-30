@@ -18,6 +18,9 @@ export const metadata: Metadata = {
 export default async function WorkPage() {
   const work = await getPublishedWork();
   return (
+    <>
+    {/* Gives Next.js a box to measure, so the page opens at the top (see `[slug]/page.tsx`). */}
+    <div aria-hidden className="absolute top-0" />
     <ScrollReveal>
     <PageIntro>
       <section className="px-6 lg:px-offset pb-section pt-8">
@@ -44,5 +47,6 @@ export default async function WorkPage() {
       </section>
     </PageIntro>
     </ScrollReveal>
+    </>
   );
 }
